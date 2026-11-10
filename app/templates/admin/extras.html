@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %}
+{% block title %}Bordas e adicionais{% endblock %}
+{% block help %}
+<ul>
+  <li>Em <b>Onde aparece</b>, desmarque os tamanhos ou categorias em que um tipo de borda não deve ser oferecido (ex.: Vulcão fora do Broto).</li>
+  <li><b>Bordas</b>: o cliente escolhe uma ao montar a pizza. <b>Adicionais</b>: ingredientes extras pagos.</li>
+  <li>Mude preços ou nomes e toque em <b>Salvar</b> no fim da página. Para criar, use os quadros no fim.</li>
+  <li>Desmarcar “à venda” esconde do site sem apagar.</li>
+</ul>
+{% endblock %}
+{% block content %}
+<h1>Bordas e adicionais</h1>
+<form method="post" id="extras" data-track>
+  {{ csrf() }}
+  <h2>Bordas recheadas</h2>
+  {% for grp in groups %}
+  {% set gi = loop.index0 %}
+  <section class="card border-group">
+    <label class="grow group-name">Tipo de borda<input name="grp-name-{{ gi }}" value="{{ grp.name }}" maxlength="40" required></label>
+    <input type="hidden" name="grp-ids-{{ gi }}" value="{{ grp.borders|map(attribute='id')|join(',') }}">
+    <fieldset class="where">
+      <legend>Onde aparece</legend>
+      <div class="where-row"><span class="where-label">Tamanhos:</span>
+        {% for s in sizes %}<label class="check"><input type="checkbox" name="grp-size-{{ gi }}" value="{{ s }}" {{ 'checked' if s not in grp.rules.no_sizes }}> {{ s }}</label>{% endfor %}
+      </div>
+      <div class="where-row"><span class="where-label">Categorias:</span>
+        {% for c in lines %}<label class="check"><input type="checkbox" name="grp-cat-{{ gi }}" value="{{ c.slug }}" {{ 'checked' if c.slug not in grp.rules.no_categories }}> {{ c.name }}</label>{% endfor %}
+      </div>
+      <p class="hint">Desmarque onde esta borda não deve ser oferecida. Ex.: tire “Broto” para não ter {{ grp.name }} em pizza broto.</p>
+    </fieldset>
+    <h4>Recheios</h4>
+    {% for b in grp.borders %}
+    <div class="row {{ 'off' if not b.active }}">
+      <label class="grow">Recheio<input name="border-name-{{ b.id }}" value="{{ b.name }}" maxlength="60" required></label>
+      <label class="money">Preço<input name="border-price-{{ b.id }}" value="{{ b.price|money_input }}" inputmode="decimal" required></label>
+      <label class="check"><input type="checkbox" name="border-active-{{ b.id }}" {{ 'checked' if b.active }}> à venda</label>
+      <button class="ghost small icon" form="del-border-{{ b.id }}">Excluir</button>
+    </div>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  <section class="card">
+    <h2>Adicionais</h2>
+    <p class="hint">Aparecem só nas categorias em que você marcou “o cliente pode pedir adicionais” (Cardápio → abrir a categoria → Configurações).</p>
+    {% for a in addons %}
+    <div class="row {{ 'off' if not a.active }}">
+      <label class="check"><input type="checkbox" name="addon-active-{{ a.id }}" {{ 'checked' if a.active }}> à venda</label>
+      <label class="grow">Nome<input name="addon-name-{{ a.id }}" value="{{ a.name }}" maxlength="80" required></label>
+      <label class="money">Inteira<input name="addon-whole-{{ a.id }}" value="{{ a.price_whole|money_input }}" inputmode="decimal" required></label>
+      <label class="money">Broto<input name="addon-half-{{ a.id }}" value="{{ a.price_half|money_input }}" inputmode="decimal" required></label>
+      <button class="ghost small icon" form="del-addon-{{ a.id }}">Excluir</button>
+    </div>
+    {% endfor %}
+  </section>
+  <div class="savebar"><button class="primary">Salvar bordas e adicionais</button></div>
+</form>
+{% for b in borders %}<form id="del-border-{{ b.id }}" method="post" action="{{ url_for('admin.border_delete', border_id=b.id) }}" data-msg="Excluir a borda {{ b.group_name }} — {{ b.name }}?" onsubmit="return confirm(this.dataset.msg)">{{ csrf() }}</form>{% endfor %}
+{% for a in addons %}<form id="del-addon-{{ a.id }}" method="post" action="{{ url_for('admin.addon_delete', addon_id=a.id) }}" data-msg="Excluir o adicional {{ a.name }}?" onsubmit="return confirm(this.dataset.msg)">{{ csrf() }}</form>{% endfor %}
+
+<div class="two">
+  <section class="card">
+    <h2>Nova borda</h2>
+    <form method="post" action="{{ url_for('admin.border_new') }}" data-track>
+      {{ csrf() }}
+      <div class="row">
+        <label class="grow">Tipo<input name="group" maxlength="40" required placeholder="Ex.: Borda Tradicional" list="border-groups"></label>
+        <label class="grow">Recheio<input name="name" maxlength="60" required placeholder="Ex.: Cheddar"></label>
+        <label class="money">Preço<input name="price" inputmode="decimal" required placeholder="0,00"></label>
+      </div>
+      <datalist id="border-groups">{% for g in borders|map(attribute='group_name')|unique %}<option value="{{ g }}">{% endfor %}</datalist>
+      <button class="primary small">Criar borda</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Novo adicional</h2>
+    <form method="post" action="{{ url_for('admin.addon_new') }}" data-track>
+      {{ csrf() }}
+      <div class="row">
+        <label class="grow">Nome<input name="name" maxlength="80" required placeholder="Ex.: Cheddar"></label>
+        <label class="money">Inteira<input name="price_whole" inputmode="decimal" required placeholder="0,00"></label>
+        <label class="money">Broto<input name="price_half" inputmode="decimal" required placeholder="0,00"></label>
+      </div>
+      <button class="primary small">Criar adicional</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

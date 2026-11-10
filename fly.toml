@@ -1,0 +1,38 @@
+# Troque "app" pelo nome do seu app no Fly (fly apps create <nome>)
+app = "pizzaria-delivery"
+primary_region = "gru"
+
+[build]
+
+[env]
+  PORT = "8080"
+  # banco SQLite dentro do volume persistente montado em /data
+  DATABASE_URL = "sqlite:////data/app.db"
+  # fotos enviadas pelo painel, no mesmo volume (entram nos snapshots)
+  UPLOAD_FOLDER = "/data/uploads"
+  # loja aberta em "/" (a raiz do site redireciona para /<slug>/)
+  # DEFAULT_TENANT_SLUG = "demo"
+  # vídeo "como pedir" do site (arquivo em /data/uploads); sem a linha, o botão não aparece
+  # HOWTO_VIDEO = "como-pedir.mp4"
+
+# disco persistente: sobrevive a deploys e reinícios. O Fly tira uma cópia
+# (snapshot) por dia; aqui ficam guardadas as dos últimos 14 dias.
+[mounts]
+  source = "app_data"
+  destination = "/data"
+  initial_size = "1gb"
+  snapshot_retention = 14
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # um único servidor sempre ligado: o volume pertence a uma máquina só,
+  # e o cliente não espera o servidor "acordar" para ver o cardápio
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

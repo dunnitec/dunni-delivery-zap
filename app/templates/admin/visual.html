@@ -1,0 +1,134 @@
+{% extends "admin/base.html" %}
+{% block title %}Visual{% endblock %}
+{% block help %}
+<ul>
+  <li><b>Banners</b> são as imagens grandes do topo do site, que passam sozinhas. Use imagens bem largas (1600 × 550).</li>
+  <li>As setas mudam a ordem. <b>Remover</b> tira o banner do site.</li>
+</ul>
+{% endblock %}
+{% block content %}
+<h1>Aparência do site</h1>
+
+<form method="post" action="{{ url_for('admin.visual_site') }}" class="card" id="site" data-track>
+  {{ csrf() }}
+  <h2>Como o site funciona</h2>
+  <p class="hint">Mude e salve: o site muda na hora. <a href="{{ url_for('public.menu', slug=tenant.slug) }}" target="_blank" rel="noopener">Ver o site ›</a></p>
+
+  <h3>Cores</h3>
+  <div class="kind-choices">
+    <label class="kind-choice"><input type="radio" name="theme" value="escuro" {{ 'checked' if site.theme == 'escuro' }}><span class="kind-icon" aria-hidden="true">🌙</span><b>Fundo escuro</b><small>Preto, como o site é hoje.</small></label>
+    <label class="kind-choice"><input type="radio" name="theme" value="claro" {{ 'checked' if site.theme == 'claro' }}><span class="kind-icon" aria-hidden="true">☀️</span><b>Fundo claro</b><small>Branco e bege claro.</small></label>
+  </div>
+  <div class="row">
+    <label class="color-pick">Cor dos botões e destaques<input type="color" name="color" value="{{ site.color }}"></label>
+    <span class="hint">Escolha uma cor forte, que apareça bem no fundo escolhido.</span>
+  </div>
+
+  <h3>Nome da pizzaria no topo</h3>
+  <div class="row">
+    <label class="grow">Fonte do nome<select name="font" id="font-pick">{% for key, f in fonts.items() %}<option value="{{ key }}" {{ 'selected' if site.font == key }}>{{ f[0] }}</option>{% endfor %}</select></label>
+    <p class="font-preview grow2" id="font-preview">{{ tenant.name }}</p>
+  </div>
+
+  <h3>Cardápio</h3>
+  <div class="kind-choices">
+    <label class="kind-choice"><input type="radio" name="layout" value="grade" {{ 'checked' if site.layout == 'grade' }}><span class="kind-icon" aria-hidden="true">▦</span><b>Em grade</b><small>Dois itens por linha no computador.</small></label>
+    <label class="kind-choice"><input type="radio" name="layout" value="lista" {{ 'checked' if site.layout == 'lista' }}><span class="kind-icon" aria-hidden="true">☰</span><b>Em lista</b><small>Um item por linha, mais largo.</small></label>
+  </div>
+  <label class="check"><input type="checkbox" name="show_filter" {{ 'checked' if site.show_filter }}> mostrar a caixa <b>“Filtrar cardápio”</b> em cima das categorias</label>
+  <label class="check"><input type="checkbox" name="show_infobar" {{ 'checked' if site.show_infobar }}> mostrar a barra <b>aberto/fechado · entrega · pagamento</b> embaixo dos banners</label>
+  <label class="check"><input type="checkbox" name="flavor_photos" {{ 'checked' if site.flavor_photos }}> mostrar a <b>foto de cada sabor</b> na hora de escolher</label>
+  <p class="hint">A ordem das categorias no site muda na aba <a href="{{ url_for('admin.menu') }}">Cardápio</a> (arraste ou use as setas).</p>
+
+  <h3>Pizza de 2 sabores ou mais</h3>
+  <div class="kind-choices">
+    <label class="kind-choice"><input type="radio" name="flavors" value="one" {{ 'checked' if site.flavors_one_page }}><span class="kind-icon" aria-hidden="true">☑</span><b>Todos numa tela</b><small>O cliente marca os sabores na mesma lista.</small></label>
+    <label class="kind-choice"><input type="radio" name="flavors" value="steps" {{ 'checked' if not site.flavors_one_page }}><span class="kind-icon" aria-hidden="true">➜</span><b>Um sabor por tela</b><small>Escolhe o 1º, avança, escolhe o 2º.</small></label>
+  </div>
+
+  <h3>Bordas recheadas</h3>
+  <label class="check"><input type="checkbox" name="borders_grouped" {{ 'checked' if site.borders_grouped }}> separar por tipo (Tradicional, Caracol, Vulcão…): o cliente toca no tipo para ver os sabores</label>
+
+  <h3>Mais uma pizza?</h3>
+  <label class="check"><input type="checkbox" name="ask_more" {{ 'checked' if site.ask_more }}> depois da borda, perguntar <b>“Quer pedir mais alguma pizza?”</b>: no Sim, a pizza vai para a cesta e o cliente escolhe a próxima; no Não, segue para a bebida e o pagamento</label>
+
+  <h3>Bebida junto com a pizza</h3>
+  <label class="check"><input type="checkbox" name="offer_drink" {{ 'checked' if site.offer_drink }}> depois da borda, perguntar <b>“Quer uma bebida?”</b> e mostrar as bebidas do cardápio (o cliente pode pular)</label>
+
+  <div class="savebar"><button class="primary">Salvar como o site funciona</button>
+    <button class="ghost" name="reset" value="1" onclick="return confirm('Voltar todas estas opções ao padrão?')">Voltar ao padrão</button></div>
+</form>
+
+<section class="card">
+  <h2>Ícone do app no celular</h2>
+  <p class="hint">É o ícone que aparece na tela do celular de quem instala o site como app. Use o logo em quadrado, de preferência com 512 × 512 pixels ou mais.</p>
+  <div class="row">
+    <img class="app-icon-preview" src="{{ url_for('public.app_icon', slug=tenant.slug, size=192) }}?v={{ tenant.app_icon or 'padrao' }}" alt="Ícone atual do app" width="96" height="96">
+    <form method="post" action="{{ url_for('admin.app_icon_upload') }}" enctype="multipart/form-data">{{ csrf() }}<label class="file">{{ 'Trocar ícone' if tenant.app_icon else 'Pôr o logo como ícone' }}<input type="file" name="photo" accept="image/*" onchange="this.form.submit()"></label></form>
+    {% if tenant.app_icon %}<form method="post" action="{{ url_for('admin.app_icon_remove') }}">{{ csrf() }}<button class="ghost small">Tirar ícone</button></form>{% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Foto do topo do site</h2>
+  <p class="hint">Fica atrás do nome da pizzaria, no alto do site. Uma foto larga e escura funciona melhor (ex.: pizza com queijo puxando).</p>
+  {% if tenant.hero_image %}<img class="bg-preview" src="{{ url_for('public.uploaded_file', name=tenant.hero_image) }}" alt="Foto do topo atual">{% endif %}
+  <div class="row">
+    <form method="post" action="{{ url_for('admin.hero_upload') }}" enctype="multipart/form-data">{{ csrf() }}<label class="file">{{ 'Trocar foto do topo' if tenant.hero_image else 'Pôr foto do topo' }}<input type="file" name="photo" accept="image/*" onchange="this.form.submit()"></label></form>
+    {% if tenant.hero_image %}<form method="post" action="{{ url_for('admin.hero_remove') }}">{{ csrf() }}<button class="ghost small">Tirar foto do topo</button></form>{% endif %}
+  </div>
+  <p class="hint">A frase embaixo do nome (ex.: “A melhor pizzaria da cidade”) fica na aba <a href="{{ url_for('admin.store') }}">Loja</a>.</p>
+</section>
+
+<section class="card">
+  <h2>Banners do carrossel</h2>
+  <p class="hint">Aparecem no topo do site, na ordem abaixo. Tamanho ideal: 1600 × 550 pixels (bem mais largo que alto).</p>
+  {% if not banners %}<p class="flash ok">O site está mostrando os banners padrão. Ao enviar o primeiro banner aqui, o carrossel passa a usar só os desta lista.</p>{% endif %}
+  <div class="banner-list">
+    {% for b in banners %}
+    <div class="banner-item">
+      <img src="{{ url_for('public.uploaded_file', name=b.image) }}" alt="Banner {{ loop.index }}">
+      <div class="banner-tools">
+        <span>{{ loop.index }}º</span>
+        <form method="post" action="{{ url_for('admin.banner_move', banner_id=b.id) }}">{{ csrf() }}<input type="hidden" name="dir" value="up"><button class="ghost small" {{ 'disabled' if loop.first }} aria-label="Mover para cima">↑</button></form>
+        <form method="post" action="{{ url_for('admin.banner_move', banner_id=b.id) }}">{{ csrf() }}<input type="hidden" name="dir" value="down"><button class="ghost small" {{ 'disabled' if loop.last }} aria-label="Mover para baixo">↓</button></form>
+        <form method="post" action="{{ url_for('admin.banner_delete', banner_id=b.id) }}" data-msg="Remover este banner do carrossel?" onsubmit="return confirm(this.dataset.msg)">{{ csrf() }}<button class="ghost small">Remover</button></form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <form method="post" action="{{ url_for('admin.banner_new') }}" enctype="multipart/form-data">
+    {{ csrf() }}
+    <label class="file">Adicionar banner<input type="file" name="photo" accept="image/*" onchange="this.form.submit()"></label>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Imagem de fundo</h2>
+  <p class="hint">Fica atrás do cardápio no computador (no celular o fundo é liso).</p>
+  {% if tenant.background_image %}
+  <img class="bg-preview" src="{{ url_for('public.uploaded_file', name=tenant.background_image) }}" alt="Fundo atual">
+  <form method="post" action="{{ url_for('admin.background_remove') }}">{{ csrf() }}<button class="ghost small">Voltar ao fundo padrão</button></form>
+  {% endif %}
+  <form method="post" action="{{ url_for('admin.background_upload') }}" enctype="multipart/form-data">
+    {{ csrf() }}
+    <label class="file">{{ 'Trocar fundo' if tenant.background_image else 'Enviar fundo' }}<input type="file" name="photo" accept="image/*" onchange="this.form.submit()"></label>
+  </form>
+</section>
+<script>
+  // prévia da fonte do nome, sem salvar
+  (function () {
+    const pick = document.getElementById("font-pick"), box = document.getElementById("font-preview");
+    const urls = { {% for key, f in fonts.items() %}{{ key|tojson }}: [{{ f[1]|tojson }}, {{ f[2]|tojson }}],{% endfor %} };
+    function show() {
+      const [family, param] = urls[pick.value];
+      if (param && !document.getElementById("gf-" + pick.value)) {
+        const l = document.createElement("link"); l.id = "gf-" + pick.value; l.rel = "stylesheet";
+        l.href = "https://fonts.googleapis.com/css2?family=" + param + "&display=swap"; document.head.appendChild(l);
+      }
+      box.style.fontFamily = family + ", sans-serif";
+    }
+    pick.addEventListener("change", show); show();
+  })();
+</script>
+{% endblock %}

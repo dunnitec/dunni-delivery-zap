@@ -1,0 +1,81 @@
+{% extends "admin/base.html" %}
+{% block title %}Pedidos{% endblock %}
+{% block help %}
+<ul>
+  <li>Todo pedido feito no site aparece aqui como <b>pendente</b>. A lista atualiza sozinha.</li>
+  <li>Quando a mensagem do cliente chegar no WhatsApp, toque em <b>Confirmar</b>: o cupom sai na impressora. Se ela nunca chegar, toque em <b>Cancelar</b>.</li>
+  <li>Pedido para <b>entrega</b>: depois de pronto, use <b>Mandar para entrega</b>. Retirada ou mesa: toque em <b>Entregue ao cliente</b>.</li>
+  <li><b>Tela de retirada (TV)</b>: abra numa TV ou monitor da loja. O número do pedido aparece em “Preparando” quando você confirma e passa para “Pronto” quando você toca em <b>Avisar que está pronto</b>.</li>
+  <li>Toque em <b>Ativar som</b> uma vez para ouvir um aviso quando chegar pedido novo (o celular precisa ficar nesta tela).</li>
+</ul>
+{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Pedidos</h1>
+  {% if has_feature('balcao') %}<a class="button primary" href="{{ url_for('admin.order_new') }}">+ Novo pedido (balcão, mesa, telefone)</a>{% endif %}
+  <a class="button ghost" href="{{ url_for('admin.pickup_tv') }}" target="_blank" rel="noopener" title="Abra numa TV ou monitor da loja: mostra os pedidos de retirada preparando e prontos">📺 Tela de retirada (TV)</a>
+</div>
+<div id="live" class="live card" data-poll="{{ url_for('admin.orders_poll') }}" data-latest="{{ latest_id }}">
+  <button type="button" class="sound ghost small">🔕 Ativar som de novos pedidos</button>
+  <span class="live-status" role="status" aria-live="polite">A lista atualiza sozinha a cada 15 segundos.</span>
+</div>
+<p class="hint">O pedido entra aqui quando o cliente clica em finalizar. Confirme quando a mensagem chegar no WhatsApp; cancele os que nunca chegaram.</p>
+<div class="filters">
+  <a href="{{ url_for('admin.orders') }}" class="{{ 'cur' if not status }}">Todos</a>
+  {% for key, label in statuses.items() %}<a href="{{ url_for('admin.orders', status=key) }}" class="{{ 'cur' if status == key }}">{{ label }}</a>{% endfor %}
+</div>
+
+<div id="orders-list">
+{% for o in orders %}
+<article class="card order {{ o.status }}">
+  <div class="order-head">
+    <b>#{{ o.ticket }}</b>
+    <span>{{ (o.created_at|local_time).strftime('%d/%m %H:%M') if o.created_at }}</span>
+    <span class="status">{{ statuses[o.status] }}</span>
+    <span class="tag">{{ channel_labels[o.channel] }}{% if o.table_label %} {{ o.table_label }}{% endif %}</span>
+    <span class="tag {{ 'tag-delivery' if o.delivery }}">{{ 'Entrega' if o.delivery else 'Retirada / no local' }}</span>
+    {% if o.eta_at and o.status in ('pendente', 'confirmado', 'saiu') %}<span class="tag tag-eta">Previsão {{ o.eta_text() }}</span>{% endif %}
+    {% if o.dispatch %}<span class="tag">Comanda {{ o.dispatch.number }} · {{ o.dispatch.courier.name }}</span>{% endif %}
+    <b class="total">{{ o.total|brl }}</b>
+  </div>
+  <p><b>{{ o.customer_name }}</b> · {{ o.customer_phone|any_phone }}</p>
+  <p class="addr">{% if o.residence_text() %}<b>{{ o.residence_text() }}</b> · {% endif %}{% if o.street %}{{ o.street }}, {{ o.number }}{% if o.complement %} · {{ o.complement }}{% endif %} · {% endif %}{{ o.neighborhood_name }}{% if o.reference %} · Ref.: {{ o.reference }}{% endif %}</p>
+  <ul>
+    {% for i in o.items %}
+    {% set v = i|item_view %}
+    <li><b>{{ i.quantity }}x {{ v.head }}</b>{% if v.tag %} <span class="tag">{{ v.tag }}</span>{% endif %}{% for extra in v.lines %}<br><b class="more-flavor">{{ extra }}</b>{% endfor %}
+      <br><small>{{ i|size_text }}{% if i.border_name %} · Borda {{ i.border_name }}{% endif %}{% if i.addon_names %} · {{ i.addon_names }}{% endif %}{% if i.extras %} · Acompanha: {{ i.extras }}{% endif %}{% if i.notes %} · Obs.: {{ i.notes }}{% endif %} — {{ i.line_total|brl }}{% if i.promo_name %} <span class="tag promo">Promoção: {{ i.promo_name }}</span>{% endif %}</small></li>
+    {% endfor %}
+  </ul>
+  {% if o.discount %}<p class="addr"><span class="tag tag-disc">{% if o.first_order %}1º pedido{% endif %}{% if o.first_order and o.loyalty_reward %} + {% endif %}{% if o.loyalty_reward %}🎁 Pizza grátis (fidelidade){% endif %}</span> Desconto de {{ o.discount|brl }} já descontado do total.</p>{% endif %}
+  <p class="addr">Pagamento: {{ o.payment_method or '—' }}{% if o.change_for %} · troco para {{ o.change_for|brl }}{% endif %}{% if o.split_people %} · <b>dividir a conta em {{ o.split_text() }}</b>{% endif %} · Entrega: {% if o.fee_pending %}<b>a combinar</b>{% else %}{{ o.delivery_fee|brl }}{% endif %}{% if o.distance_km is not none %} ({{ '%.1f'|format(o.distance_km)|replace('.', ',') }} km){% endif %}</p>
+  {% if o.payment_method == 'Pix' and o.channel == 'site' and o.status != 'cancelado' %}
+  <form method="post" action="{{ url_for('admin.order_pix', order_id=o.id) }}" class="pix-line">
+    {{ csrf() }}<input type="hidden" name="filter" value="{{ status or '' }}">
+    {% if o.pix_paid_at %}<span class="tag tag-pix-ok">✓ Pix recebido</span> <button class="link small">desfazer</button>
+    {% else %}<span class="tag tag-pix">Pix pelo site: confira no app do banco</span> <button class="primary small">Pix recebido</button>{% endif %}
+  </form>
+  {% endif %}
+  <form method="post" action="{{ url_for('admin.order_status', order_id=o.id) }}" class="actions">
+    {{ csrf() }}
+    <input type="hidden" name="filter" value="{{ status or '' }}">
+    {% if o.status == 'pendente' %}<button name="status" value="confirmado" class="primary small">Confirmar{{ ' e imprimir' if tenant.auto_print }}</button>{% endif %}
+    {% if o.status == 'confirmado' and not o.delivery and o.channel != 'mesa' %}
+      {% set wa = ready_link(tenant, o) %}
+      {% if o.ready_at %}<span class="tag tag-pix-ok">✓ Cliente avisado às {{ (o.ready_at|local_time).strftime('%H:%M') }}</span>{% endif %}
+      {% if wa %}<a class="button {{ 'ghost' if o.ready_at else 'primary' }} small" href="{{ wa }}" target="_blank" rel="noopener" data-ready="{{ url_for('admin.order_ready', order_id=o.id) }}">📣 {{ 'Avisar de novo' if o.ready_at else 'Avisar que está pronto' }}</a>
+      {% elif not o.ready_at %}<button formaction="{{ url_for('admin.order_ready', order_id=o.id) }}" class="primary small">📣 Avisar que está pronto</button>{% endif %}
+    {% endif %}
+    {% if o.status == 'confirmado' and not o.delivery %}<button name="status" value="entregue" class="primary small">Entregue ao cliente</button>{% endif %}
+    {% if o.status == 'confirmado' and o.delivery and has_feature('motoboys') %}<a class="button primary small" href="{{ url_for('admin.dispatches') }}">Mandar para entrega ›</a>{% endif %}
+    {% if o.status in ('pendente', 'confirmado') %}<button name="status" value="cancelado" class="ghost small" onclick="return confirm('Cancelar o pedido #{{ o.ticket }}? O cliente recebe o aviso de cancelado.')">Cancelar</button>{% endif %}
+    {% if o.status in ('cancelado', 'entregue') %}<button name="status" value="confirmado" class="ghost small">Voltar para confirmado</button>{% endif %}
+    <a class="button ghost small" href="{{ url_for('admin.order_label', order_id=o.id) }}" target="_blank" rel="noopener">{{ 'Reimprimir' if o.printed_at else 'Imprimir' }}</a>
+  </form>
+</article>
+{% else %}
+<p class="card empty">Nenhum pedido{{ ' ' ~ status if status }} por enquanto.</p>
+{% endfor %}
+</div>
+{% if print_id %}<iframe class="print-frame" src="{{ url_for('admin.order_label', order_id=print_id, auto=1) }}" title="Impressão do pedido" aria-hidden="true"></iframe>{% endif %}
+{% endblock %}

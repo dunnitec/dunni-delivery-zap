@@ -1,0 +1,1586 @@
+{
+  "tenant": {
+    "slug": "demo",
+    "name": "Pizzaria Modelo",
+    "address": "Rua Exemplo, 100 - Centro",
+    "instagram": "pizzariamodelo",
+    "whatsapp": "5511900000000",
+    "schedule_text": "Segunda: fechado\nTerça a domingo: 18:00 às 23:00",
+    "accepted_payments": "Dinheiro,Pix,Débito,Crédito",
+    "eta": "40-50 min"
+  },
+  "categories": [
+    {
+      "name": "Pizzas Promocionais",
+      "slug": "promocionais",
+      "kind": "pizza",
+      "products": [
+        {
+          "name": "Calabresa Acebolada",
+          "description": "Molho especial, calabresa fatiada, cebola, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 29.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Milho c/ Catupiry",
+          "description": "Molho especial, milho, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 35.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Brócolis c/ Catupiry",
+          "description": "Molho especial, brócolis destiado, catupiry, alho frito e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 35.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Brócolis c/ Mussarela",
+          "description": "Molho especial, brócolis destiado, mussarela, alho frito, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 35.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Milho c/ Mussarela",
+          "description": "Molho especial, milho, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 35.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Mussarela",
+          "description": "Molho especial, mussarela, tomate, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 35.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Calabresa Especial",
+          "description": "Molho especial, calabresa ralada, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 35.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Toscana",
+          "description": "Molho especial, calabresa ralada, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 35.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Presunto e Milho",
+          "description": "Molho especial, presunto, tomate fatiado, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 35.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Bauru",
+          "description": "Molho especial, presunto, mussarela, tomate fatiado, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 35.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Calabresa c/ Mussarela",
+          "description": "Molho especial, calabresa fatiada, cebola, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Bacon",
+          "description": "Molho especial, bacon, mussarela, cebola, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Caipira",
+          "description": "Molho especial, frango desfiado, milho, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Palmito c/ Catupiry",
+          "description": "Molho especial, palmito, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Palmito c/ Mussarela",
+          "description": "Molho especial, palmito, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Dois Queijos",
+          "description": "Molho especial, catupiry, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Portuguesa",
+          "description": "Molho especial, presunto, mussarela, ovo, milho, cebola, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Lombo c/ Mussarela",
+          "description": "Molho especial, lombo fatiado, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Lombo c/ Catupiry",
+          "description": "Molho especial, lombo fatiado, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Frango c/ Catupiry",
+          "description": "Molho especial, frango desfiado, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Frango c/ Mussarela",
+          "description": "Molho especial, frango desfiado, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 37.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "X-Tudo",
+          "description": "Molho especial, lombo fatiado, ovo, catupiry, bacon, mussarela e orégano",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 39.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Marguerita",
+          "description": "Molho especial, mussarela, parmesão, manjericão, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 39.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Especial de Frango",
+          "description": "Molho especial, frango desfiado, catupiry, bacon, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 42.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Atum",
+          "description": "Molho especial, lombo fatiado, bacon, ovo, catupiry, calabresa ralada, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 44.99,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Americana",
+          "description": "Molho especial, presunto, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Grande (8 pedaços)",
+              "price": 34.99,
+              "max_flavors": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pizzas Premium",
+      "slug": "premium",
+      "kind": "pizza",
+      "allows_addons": true,
+      "products": [
+        {
+          "name": "Paulista",
+          "description": "Molho especial, catupiry, palmito, bacon, cebola, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 65.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Peperone",
+          "description": "Molho especial, mussarela, peperone, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 67.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Portuguesa Premium",
+          "description": "Molho especial, mussarela, presunto, palmito, ovo, cebola, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 65.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Quatro Queijos",
+          "description": "Molho especial, mussarela, catupiry, provolone, gorgonzola, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 38.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 68.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Toscana Premium",
+          "description": "Molho especial, mussarela com calabresa ralada, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 35.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 55.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Três Queijos",
+          "description": "Molho especial, mussarela, catupiry, provolone e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 37.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 65.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Veneza",
+          "description": "Molho especial, catupiry, brócolis, bacon, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 63.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Moda do Chef",
+          "description": "Molho especial, mussarela, tomate, cebola, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 35.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 55.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Vegetariana",
+          "description": "Molho especial, mussarela, brócolis, palmito, tomate, cebola, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 30.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 55.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Marguerita Premium",
+          "description": "Molho especial, mussarela, parmesão, manjericão, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 37.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 65.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Brócolis Especial",
+          "description": "Molho especial, mussarela, presunto, bacon, catupiry, ovo, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 75.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Alho Frito",
+          "description": "Molho especial, mussarela, alho frito, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 35.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 55.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "X-Tudo Premium",
+          "description": "Molho especial, lombo canadense, catupiry, ovo, bacon, mussarela e azeitinas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 38.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 70.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Moda da Casa",
+          "description": "Molho especial, frango, calabresa, bacon, catupiry, mussarela, tomate, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 42.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 77.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Especial de Frango Premium",
+          "description": "Molho especial, frango, catupiry, bacon, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 37.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 68.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Atum Premium",
+          "description": "Molho especial, lombo canadense, catupiry, bacon, ovo, calabresa ralada, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 41.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 76.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Especial da Casa",
+          "description": "Mussarela, catupiry, provolone, bacon, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 45.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 75.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Monte a Sua",
+          "description": "Molho especial, mussarela, 4 ingredientes de sua preferência, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 50.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 86.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Calabresa com Catupiry",
+          "description": "Molho especial, calabresa, catupiry, cebola, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 60.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Cinco Queijos",
+          "description": "Molho especial, mussarela, catupiry, provolone, gorgonzola, parmesão, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 44.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 82.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Dois Queijos Premium",
+          "description": "Molho especial, mussarela, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 35.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 57.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Doritos",
+          "description": "Molho especial, mussarela, cheddar, bacon, doritos, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 39.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 69.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Fiorentina",
+          "description": "Molho especial, mussarela, presunto, catupiry, bacon, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 42.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 65.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Frango com Bacon",
+          "description": "Molho especial, frango, mussarela, bacon, milho, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 41.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 69.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Frango com Calabresa",
+          "description": "Molho especial, mussarela, frango, calabresa, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 43.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 68.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Frango Catupiry",
+          "description": "Molho especial, frango, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 60.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Frango Especial",
+          "description": "Molho especial, mussarela, frango, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 42.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 65.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Calabresa com Bacon",
+          "description": "Molho especial, calabresa, bacon, catupiry, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 67.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Frango Simples",
+          "description": "Molho especial, frango com mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 36.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 58.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Frango Xadrez",
+          "description": "Molho especial, mussarela, frango, catupiry, cheddar, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 68.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Lombo Especial",
+          "description": "Molho especial, mussarela, lombo canadense, cebola, milho, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 68.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Milho Premium",
+          "description": "Molho especial, milho, mussarela, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 35.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 55.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Milho com Catupiry Premium",
+          "description": "Molho especial, milho, catupiry, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 30.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 55.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Rúcula com Tomate Seco",
+          "description": "Molho especial, mussarela, bacon, milho, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 38.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 60.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Peperone Especial",
+          "description": "Molho especial, peperone, provolone, parmesão e orégano",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 40.5,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 73.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Mussarela com Tomate",
+          "description": "Molho especial, mussarela, tomate fatiado e orégano",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 37.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 58.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Napolitana",
+          "description": "Molho especial, mussarela, tomate, parmesão, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 38.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 65.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Palmito Premium",
+          "description": "Molho especial, mussarela, palmito, cebola, tomate, orégano e azeitonas",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 38.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 65.0,
+              "max_flavors": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pizzas Doces",
+      "slug": "doces",
+      "kind": "doce",
+      "products": [
+        {
+          "name": "Dois Chocolates",
+          "description": "Chocolate ao leite e chocolate branco",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 38.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 57.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Oreo",
+          "description": "Chocolate ao leite, bolacha oreo e leite condensado",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 35.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 55.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Brigadeiro",
+          "description": "Chocolate ao leite e granulado",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 32.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 53.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Chocolate com Morango",
+          "description": "Chocolate ao leite e confete",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 35.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 55.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Chocolate Branco",
+          "description": "Banana, chocolate branco forneado e leite condensado",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 37.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 57.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Banana com Mussarela",
+          "description": "Banana, mussarela, canela e leite condensado",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 37.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 57.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Banana com Canela",
+          "description": "Banana, chocolate ao leite e leite condensado",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 35.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 57.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Prestígio",
+          "description": "Chocolate ao leite, coco e leite condensado",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 32.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 55.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Romeu e Julieta",
+          "description": "Chocolate ao leite, morango, leite condensado",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 38.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 57.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Nuttela",
+          "description": "Nuttela e leite condensado. Opções de adicionais: morango, confete, granulado e ovomaltine",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 41.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 65.0,
+              "max_flavors": 2
+            }
+          ]
+        },
+        {
+          "name": "Doce de Leite",
+          "description": "Chocolate ao leite, ovomaltine, morango e chocolate branco",
+          "variants": [
+            {
+              "label": "Broto",
+              "price": 37.0,
+              "max_flavors": 1
+            },
+            {
+              "label": "Inteira",
+              "price": 61.0,
+              "max_flavors": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Combo Pizza Gigante",
+      "slug": "metro",
+      "kind": "metro",
+      "combo": {
+        "sources": [
+          "premium"
+        ],
+        "extras": [
+          "1 Refrigerante 2L",
+          "Borda Caracol de Catupiry",
+          "1 Broto Brigadeiro"
+        ],
+        "choice_label": "",
+        "choice_options": ""
+      },
+      "products": [
+        {
+          "name": "Pizza Gigante (4 sabores)",
+          "description": "Pizza de 70 cm com 4 sabores à sua escolha do cardápio Premium e borda fixa caracol de catupiry. Preço fixo do combo.",
+          "variants": [
+            {
+              "label": "Combo",
+              "price": 169.99,
+              "max_flavors": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "addons": [
+    {
+      "name": "Calabresa",
+      "price_whole": 16.0,
+      "price_half": 8.0
+    },
+    {
+      "name": "Bacon",
+      "price_whole": 20.0,
+      "price_half": 13.0
+    },
+    {
+      "name": "Presunto",
+      "price_whole": 17.0,
+      "price_half": 10.0
+    },
+    {
+      "name": "Milho",
+      "price_whole": 10.0,
+      "price_half": 7.0
+    },
+    {
+      "name": "Ovo",
+      "price_whole": 8.0,
+      "price_half": 5.0
+    },
+    {
+      "name": "Catupiry",
+      "price_whole": 20.0,
+      "price_half": 12.0
+    },
+    {
+      "name": "Cheddar",
+      "price_whole": 20.0,
+      "price_half": 12.0
+    },
+    {
+      "name": "Palmito",
+      "price_whole": 15.0,
+      "price_half": 10.0
+    },
+    {
+      "name": "Tomate",
+      "price_whole": 8.0,
+      "price_half": 5.0
+    },
+    {
+      "name": "Mussarela",
+      "price_whole": 18.0,
+      "price_half": 10.0
+    },
+    {
+      "name": "Provolone",
+      "price_whole": 20.0,
+      "price_half": 12.0
+    },
+    {
+      "name": "Parmesão",
+      "price_whole": 20.0,
+      "price_half": 12.0
+    },
+    {
+      "name": "Gorgonzola",
+      "price_whole": 20.0,
+      "price_half": 12.0
+    },
+    {
+      "name": "Cebola",
+      "price_whole": 5.0,
+      "price_half": 3.0
+    },
+    {
+      "name": "Atum",
+      "price_whole": 16.0,
+      "price_half": 10.0
+    },
+    {
+      "name": "Frango",
+      "price_whole": 16.0,
+      "price_half": 10.0
+    },
+    {
+      "name": "Lombo Canadense",
+      "price_whole": 15.0,
+      "price_half": 10.0
+    }
+  ],
+  "borders": [
+    {
+      "group": "Borda Vulcão",
+      "name": "Catupiry",
+      "price": 18.0
+    },
+    {
+      "group": "Borda Vulcão",
+      "name": "Cheddar",
+      "price": 18.0
+    },
+    {
+      "group": "Borda Vulcão",
+      "name": "Mussarela com Bacon",
+      "price": 24.0
+    },
+    {
+      "group": "Borda Vulcão",
+      "name": "Chocolate ao Leite",
+      "price": 22.0
+    },
+    {
+      "group": "Borda Vulcão",
+      "name": "Chocolate Branco ao Leite",
+      "price": 22.0
+    },
+    {
+      "group": "Borda Caracol",
+      "name": "Catupiry",
+      "price": 18.0
+    },
+    {
+      "group": "Borda Caracol",
+      "name": "Cheddar",
+      "price": 18.0
+    },
+    {
+      "group": "Borda Tradicional",
+      "name": "Catupiry",
+      "price": 15.0
+    },
+    {
+      "group": "Borda Tradicional",
+      "name": "Cheddar",
+      "price": 15.0
+    },
+    {
+      "group": "Borda Tradicional",
+      "name": "Mussarela",
+      "price": 18.0
+    },
+    {
+      "group": "Borda Tradicional",
+      "name": "Mussarela com Bacon",
+      "price": 23.0
+    },
+    {
+      "group": "Borda Tradicional",
+      "name": "Chocolate ao Leite",
+      "price": 20.0
+    }
+  ],
+  "neighborhoods": [
+    {
+      "name": "Bairro Alto",
+      "fee": 7.0
+    },
+    {
+      "name": "Vila Nova",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 03",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 04",
+      "fee": 5.0
+    },
+    {
+      "name": "Bairro 05",
+      "fee": 8.0
+    },
+    {
+      "name": "Bairro 06",
+      "fee": 12.0
+    },
+    {
+      "name": "Bairro 07",
+      "fee": 8.0
+    },
+    {
+      "name": "Bairro 08",
+      "fee": 4.0
+    },
+    {
+      "name": "Bairro 09",
+      "fee": 5.0
+    },
+    {
+      "name": "Bairro 10",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 11",
+      "fee": 8.0
+    },
+    {
+      "name": "Bairro 12",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 13",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 14",
+      "fee": 10.0
+    },
+    {
+      "name": "Bairro 15",
+      "fee": 10.0
+    },
+    {
+      "name": "Bairro 16",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 17",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 18",
+      "fee": 10.0
+    },
+    {
+      "name": "Centro",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 20",
+      "fee": 10.0
+    },
+    {
+      "name": "Bairro 21",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 22",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 23",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 24",
+      "fee": 5.0
+    },
+    {
+      "name": "Bairro 25",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 26",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 27",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 28",
+      "fee": 4.0
+    },
+    {
+      "name": "Bairro 29",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 30",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 31",
+      "fee": 15.0
+    },
+    {
+      "name": "Bairro 32",
+      "fee": 5.0
+    },
+    {
+      "name": "Bairro 33",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 34",
+      "fee": 10.0
+    },
+    {
+      "name": "Bairro 35",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 36",
+      "fee": 8.0
+    },
+    {
+      "name": "Bairro 37",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 38",
+      "fee": 5.0
+    },
+    {
+      "name": "Bairro 39",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 40",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 41",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 42",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 43",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 44",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 45",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 46",
+      "fee": 5.0
+    },
+    {
+      "name": "Bairro 47",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 48",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 49",
+      "fee": 4.0
+    },
+    {
+      "name": "Bairro 50",
+      "fee": 4.0
+    },
+    {
+      "name": "Bairro 51",
+      "fee": 4.0
+    },
+    {
+      "name": "Bairro 52",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 53",
+      "fee": 7.09
+    },
+    {
+      "name": "Bairro 54",
+      "fee": 18.0
+    },
+    {
+      "name": "Bairro 55",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 56",
+      "fee": 5.0
+    },
+    {
+      "name": "Bairro 57",
+      "fee": 10.0
+    },
+    {
+      "name": "Bairro 58",
+      "fee": 10.0
+    },
+    {
+      "name": "Bairro 59",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 60",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 61",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 62",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 63",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 64",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 65",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 66",
+      "fee": 7.0
+    },
+    {
+      "name": "Bairro 67",
+      "fee": 6.0
+    },
+    {
+      "name": "Bairro 68",
+      "fee": 5.0
+    }
+  ],
+  "hours": {
+    "1": null,
+    "2": [
+      1080,
+      1310
+    ],
+    "3": [
+      1080,
+      1310
+    ],
+    "4": [
+      1080,
+      1310
+    ],
+    "5": [
+      1080,
+      1360
+    ],
+    "6": [
+      1080,
+      1360
+    ],
+    "0": [
+      1080,
+      1310
+    ]
+  }
+}

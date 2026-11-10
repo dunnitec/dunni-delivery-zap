@@ -1,0 +1,81 @@
+{
+  "tenant": {
+    "slug": "demo",
+    "name": "Pizzaria Modelo",
+    "address": "Rua Exemplo, 100 - Centro, Cidade/UF",
+    "instagram": "pizzariamodelo",
+    "whatsapp": "5511999999999",
+    "schedule_text": "Segunda: fechado\nTerça a domingo: 18:00 às 23:00",
+    "accepted_payments": "Dinheiro,Pix,Débito,Crédito",
+    "eta": "40-50 min",
+    "notices": ["Pizza meio a meio é cobrada pelo valor do sabor mais caro."]
+  },
+  "categories": [
+    {
+      "name": "Pizzas Tradicionais",
+      "slug": "tradicionais",
+      "kind": "pizza",
+      "allows_addons": true,
+      "products": [
+        {"name": "Mussarela", "description": "Molho de tomate, mussarela, tomate e orégano",
+         "variants": [{"label": "Broto (4 pedaços)", "price": 30.0, "max_flavors": 1},
+                      {"label": "Grande (8 pedaços)", "price": 50.0, "max_flavors": 2}]},
+        {"name": "Calabresa", "description": "Molho de tomate, calabresa fatiada, cebola e orégano",
+         "variants": [{"label": "Broto (4 pedaços)", "price": 32.0, "max_flavors": 1},
+                      {"label": "Grande (8 pedaços)", "price": 52.0, "max_flavors": 2}]},
+        {"name": "Margherita", "description": "Molho de tomate, mussarela, tomate e manjericão",
+         "variants": [{"label": "Broto (4 pedaços)", "price": 32.0, "max_flavors": 1},
+                      {"label": "Grande (8 pedaços)", "price": 54.0, "max_flavors": 2}]},
+        {"name": "Portuguesa", "description": "Molho de tomate, mussarela, presunto, ovo, cebola e ervilha",
+         "variants": [{"label": "Broto (4 pedaços)", "price": 34.0, "max_flavors": 1},
+                      {"label": "Grande (8 pedaços)", "price": 56.0, "max_flavors": 2}]},
+        {"name": "Frango com Catupiry", "description": "Molho de tomate, frango desfiado, catupiry e orégano",
+         "variants": [{"label": "Broto (4 pedaços)", "price": 34.0, "max_flavors": 1},
+                      {"label": "Grande (8 pedaços)", "price": 56.0, "max_flavors": 2}]},
+        {"name": "Quatro Queijos", "description": "Molho de tomate, mussarela, provolone, parmesão e catupiry",
+         "variants": [{"label": "Broto (4 pedaços)", "price": 36.0, "max_flavors": 1},
+                      {"label": "Grande (8 pedaços)", "price": 58.0, "max_flavors": 2}]}
+      ]
+    },
+    {
+      "name": "Pizzas Doces",
+      "slug": "doces",
+      "kind": "doce",
+      "products": [
+        {"name": "Chocolate", "description": "Chocolate ao leite e granulado",
+         "variants": [{"label": "Broto (4 pedaços)", "price": 32.0, "max_flavors": 1},
+                      {"label": "Grande (8 pedaços)", "price": 52.0, "max_flavors": 2}]},
+        {"name": "Romeu e Julieta", "description": "Mussarela e goiabada",
+         "variants": [{"label": "Broto (4 pedaços)", "price": 32.0, "max_flavors": 1},
+                      {"label": "Grande (8 pedaços)", "price": 52.0, "max_flavors": 2}]}
+      ]
+    },
+    {
+      "name": "Bebidas",
+      "slug": "bebidas",
+      "kind": "bebida",
+      "products": [
+        {"name": "Refrigerante", "description": "",
+         "variants": [{"label": "Lata 350 ml", "price": 6.0}, {"label": "Garrafa 2 L", "price": 14.0}]},
+        {"name": "Água", "description": "",
+         "variants": [{"label": "500 ml", "price": 4.0}]}
+      ]
+    }
+  ],
+  "addons": [
+    {"name": "Bacon", "price_whole": 8.0, "price_half": 4.0},
+    {"name": "Catupiry", "price_whole": 8.0, "price_half": 4.0},
+    {"name": "Cheddar", "price_whole": 8.0, "price_half": 4.0}
+  ],
+  "borders": [
+    {"group": "Borda Recheada", "name": "Catupiry", "price": 12.0},
+    {"group": "Borda Recheada", "name": "Cheddar", "price": 12.0},
+    {"group": "Borda Recheada", "name": "Chocolate", "price": 14.0}
+  ],
+  "neighborhoods": [
+    {"name": "Centro", "fee": 5.0},
+    {"name": "Bairro Exemplo 1", "fee": 7.0},
+    {"name": "Bairro Exemplo 2", "fee": 9.0}
+  ],
+  "hours": {"0": [1080, 1380], "1": null, "2": [1080, 1380], "3": [1080, 1380], "4": [1080, 1380], "5": [1080, 1380], "6": [1080, 1380]}
+}

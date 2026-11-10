@@ -1,0 +1,141 @@
+{% extends "admin/base.html" %}
+{% block title %}Entrega{% endblock %}
+{% block help %}
+<ul>
+  <li><b>Por bairro:</b> cada bairro tem sua taxa. O cliente escolhe o bairro e a taxa entra no total. Bairro fora da lista fica “a confirmar”.</li>
+  <li><b>Por distância:</b> o cliente digita o CEP e o site calcula os km até a pizzaria × o seu preço por km. A distância é estimada (linha reta + 30% pelas ruas).</li>
+  <li>Endereço que o mapa não acha fica com a entrega “a confirmar” — você combina pelo WhatsApp.</li>
+</ul>
+{% endblock %}
+{% block content %}
+{% set t = g.tenant %}
+{% set km = t.delivery_mode == 'km' %}
+<h1>Entrega</h1>
+
+<form method="post" action="{{ url_for('admin.delivery_mode') }}" class="card" data-track id="mode-form">
+  {{ csrf() }}
+  <h2>Como cobrar a entrega</h2>
+  <div class="kind-choices">
+    <label class="kind-choice"><input type="radio" name="delivery_mode" value="bairro" {{ 'checked' if not km }}><span class="kind-icon" aria-hidden="true">🏘️</span><b>Por bairro</b><small>Uma taxa para cada bairro, da lista abaixo.</small></label>
+    {% if has_feature('km') %}<label class="kind-choice"><input type="radio" name="delivery_mode" value="km" {{ 'checked' if km }}><span class="kind-icon" aria-hidden="true">📍</span><b>Por distância</b><small>O cliente digita o CEP e paga pelos km até a pizzaria.</small></label>
+    {% else %}<div class="kind-choice disabled" aria-disabled="true"><span class="kind-icon" aria-hidden="true">📍</span><b>Por distância</b><small>O cliente digita o CEP e paga pelos km. Disponível em um plano maior.</small></div>{% endif %}
+  </div>
+
+  <div id="km-fields" {{ 'hidden' if not km }}>
+    {% macro km_value(v) %}{{ ('%.1f'|format(v)).replace('.0', '').replace('.', ',') if v else '' }}{% endmacro %}
+    <h3>Taxa fixa para perto <span class="hint">opcional</span></h3>
+    <div class="row">
+      <label class="money">Até (km)<input name="km_base_km" value="{{ km_value(t.km_base_km) }}" inputmode="decimal" placeholder="ex.: 1"></label>
+      <label class="money">Taxa fixa (R$)<input name="km_base_fee" value="{{ t.km_base_fee|money_input if t.km_base_fee is not none else '' }}" inputmode="decimal" placeholder="ex.: 4,00"></label>
+      <p class="hint grow2">Ex.: até 1 km cobra R$ 4,00. Passou disso, a taxa fixa sai e cobra só pelo km. Em branco = sempre pelo km.</p>
+    </div>
+    {% if km_near %}
+    <h3>Preço por km para perto <span class="hint">opcional</span></h3>
+    <div class="row">
+      <label class="money">Até (km)<input name="km_near_km" value="{{ km_value(t.km_near_km) }}" inputmode="decimal" placeholder="ex.: 4"></label>
+      <label class="money">Preço por km (R$)<input name="km_near_price" value="{{ t.km_near_price|money_input if t.km_near_price else '' }}" inputmode="decimal" placeholder="ex.: 2,10"></label>
+      <p class="hint grow2">Ex.: até 4 km cobra R$ 2,10 por km. Passou de 4 km, todos os km saem pelo preço de baixo. Em branco = não usa.</p>
+    </div>
+    {% endif %}
+    <h3>Acima disso</h3>
+    <div class="row">
+      <label class="money">Preço por km (R$)<input name="km_price" value="{{ t.km_price|money_input if t.km_price else '' }}" inputmode="decimal" placeholder="2,00"></label>
+      <label class="money">Entrega até (km) <span class="hint">opcional</span><input name="km_max" value="{{ km_value(t.km_max) }}" inputmode="decimal" placeholder="sem limite"></label>
+    </div>
+    <p class="hint" id="km-example"></p>
+  </div>
+
+  <div id="map-fields">
+    <h3>Onde fica a pizzaria no mapa</h3>
+    <p class="hint" id="map-why" {{ 'hidden' if km }}>Opcional na entrega por bairro: com a pizzaria no mapa, o cupom mostra quantos km o motoboy vai rodar até o cliente.</p>
+    <div class="row">
+      <label class="money">CEP da pizzaria<input name="store_cep" value="{{ (t.store_cep[:5] ~ '-' ~ t.store_cep[5:]) if t.store_cep else '' }}" inputmode="numeric" maxlength="9" placeholder="00000-000"></label>
+      <label class="money">Número<input name="store_number" value="{{ t.store_number or '' }}" maxlength="20" placeholder="ex.: 134"></label>
+      <p class="hint grow2">Com o CEP e o número achamos a pizzaria no mapa com mais exatidão.</p>
+    </div>
+    {% if t.store_lat is not none %}
+    <p>📍 Localizada{% if t.store_city %} em <b>{{ t.store_city }}{% if t.store_uf %} - {{ t.store_uf }}{% endif %}</b>{% endif %}.
+      <a href="https://www.google.com/maps?q={{ t.store_lat }},{{ t.store_lng }}" target="_blank" rel="noopener">Conferir no mapa ›</a></p>
+    <label class="check"><input type="checkbox" name="relocate"> procurar de novo (pelo CEP e número)</label>
+    {% else %}
+    <p class="hint" id="map-auto" {{ 'hidden' if not km }}>Ao salvar, procuramos a pizzaria no mapa pelo CEP e número (ou pelo endereço da aba Loja: <b>{{ t.address or 'sem endereço' }}</b>).</p>
+    <label class="check" id="map-find" {{ 'hidden' if km }}><input type="checkbox" name="relocate"> pôr a pizzaria no mapa (pelo CEP e número)</label>
+    {% endif %}
+    <details class="coords"><summary>O mapa errou o lugar? Colar a localização do Google Maps</summary>
+      <p class="hint">No Google Maps, toque e segure em cima da pizzaria. Aparecem dois números, ex.: <b>-23.2641, -47.2995</b>. Copie e cole aqui.</p>
+      <label class="grow">Coordenadas<input name="store_coords" placeholder="-23.2641, -47.2995" autocomplete="off"></label>
+    </details>
+  </div>
+  <div class="savebar"><button class="primary">Salvar forma de cobrar</button></div>
+</form>
+
+<form method="post" action="{{ url_for('admin.delivery_residence') }}" class="card" data-track>
+  {{ csrf() }}
+  <h2>Casa, apartamento ou condomínio</h2>
+  <p class="hint">O cliente escolhe o tipo de endereço ao finalizar. Se quiser, cobre a mais quando o motoboy precisa subir no prédio ou passar pela portaria. Em branco = sem acréscimo.</p>
+  <div class="row">
+    <label class="money">Apartamento (+R$)<input name="fee_apartment" value="{{ t.fee_apartment|money_input if t.fee_apartment else '' }}" inputmode="decimal" placeholder="0,00"></label>
+    <label class="money">Condomínio (+R$)<input name="fee_condo" value="{{ t.fee_condo|money_input if t.fee_condo else '' }}" inputmode="decimal" placeholder="0,00"></label>
+    <button class="primary small">Salvar acréscimos</button>
+  </div>
+</form>
+
+{% if km %}
+<p class="hint">A lista de bairros não é usada enquanto a entrega for <b>por distância</b>. Ela continua guardada caso você volte para “Por bairro”.</p>
+{% else %}
+<section class="card">
+  <h2>Adicionar bairro</h2>
+  <form method="post" action="{{ url_for('admin.delivery_new') }}" class="row" data-track>
+    {{ csrf() }}
+    <label class="grow">Bairro<input name="name" maxlength="120" required></label>
+    <label class="money">Taxa<input name="fee" inputmode="decimal" placeholder="0,00" required></label>
+    <button class="primary small">Adicionar</button>
+  </form>
+</section>
+
+<form method="post" class="card" data-track>
+  {{ csrf() }}
+  <h2>Bairros atendidos</h2>
+  <p class="hint">Bairro fora da lista (ou desmarcado) aparece para o cliente como “taxa a confirmar”.</p>
+  <div class="search-bar inline-search"><label class="grow">Buscar bairro<input id="search" type="search" autocomplete="off" data-items=".hood" data-sections=".none"></label><span id="search-count" class="hint" aria-live="polite"></span></div>
+  {% for h in hoods %}
+  <div class="row hood {{ 'off' if not h.active }}" data-name="{{ h.name }}">
+    <label class="check"><input type="checkbox" name="active-{{ h.id }}" {{ 'checked' if h.active }}> atende</label>
+    <label class="grow">Bairro<input name="name-{{ h.id }}" value="{{ h.name }}" maxlength="120" required></label>
+    <label class="money">Taxa<input name="fee-{{ h.id }}" value="{{ h.fee|money_input }}" inputmode="decimal" required></label>
+    <button class="ghost small icon" form="del-hood-{{ h.id }}">Excluir</button>
+  </div>
+  {% endfor %}
+  <div class="savebar"><button class="primary">Salvar bairros</button></div>
+</form>
+{% for h in hoods %}<form id="del-hood-{{ h.id }}" method="post" action="{{ url_for('admin.delivery_delete', hood_id=h.id) }}" data-msg="Excluir o bairro {{ h.name }}? Se for só por um tempo, prefira desmarcar “atende”." onsubmit="return confirm(this.dataset.msg)">{{ csrf() }}</form>{% endfor %}
+{% endif %}
+
+<script>
+  (function () {
+    const form = document.getElementById("mode-form"), box = document.getElementById("km-fields");
+    const num = (v) => { v = String(v || "").trim(); return v === "" ? null : Number(v.includes(",") ? v.replace(/\./g, "").replace(",", ".") : v); };
+    const money = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+    function update() {
+      const km = form.delivery_mode.value === "km";
+      box.hidden = !km;
+      document.getElementById("map-why").hidden = km;
+      const auto = document.getElementById("map-auto"), find = document.getElementById("map-find");
+      if (auto) auto.hidden = !km;
+      if (find) find.hidden = km;
+      form.km_price.required = km;
+      const price = num(form.km_price.value), baseKm = num(form.km_base_km.value), baseFee = num(form.km_base_fee.value);
+      const nearKm = form.km_near_km ? num(form.km_near_km.value) : null, nearPrice = form.km_near_price ? num(form.km_near_price.value) : null;
+      const ex = document.getElementById("km-example");
+      if (!price) { ex.textContent = ""; return; }
+      // mesma regra do servidor (services/geo.py km_fee)
+      const fee = (d) => baseKm && baseFee !== null && d <= baseKm ? baseFee : Math.round(d * (nearKm && nearPrice && d <= nearKm ? nearPrice : price) * 100) / 100;
+      const kms = [...new Set([baseKm || 1, (baseKm || 1) + 0.5, 3, 6, ...(nearKm ? [nearKm, nearKm + 1] : [])])].sort((a, b) => a - b);
+      ex.textContent = "Exemplo: " + kms.map((d) => `${String(d).replace(".", ",")} km = ${money(fee(d))}`).join(" · ") + ".";
+    }
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    update();
+  })();
+</script>
+{% endblock %}

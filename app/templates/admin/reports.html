@@ -1,0 +1,68 @@
+{% extends "admin/base.html" %}
+{% import "admin/reports/_macros.html" as m %}
+{% block title %}Relatórios{% endblock %}
+{% block help %}
+<ul>
+  <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
+  <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="{{ url_for('admin.costs') }}">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
+</ul>
+{% endblock %}
+{% block content %}
+{% set args = {'tipo': kind, 'inicio': start.isoformat(), 'fim': end.isoformat()} if kind != 'fechamento' else {'tipo': kind, 'dia': end.isoformat()} %}
+<h1>Relatórios</h1>
+
+<nav class="report-kinds no-print" aria-label="Qual relatório">
+  {% for k, name, hint, feature in kinds %}
+  <a href="{{ url_for('admin.reports', tipo=k, inicio=start.isoformat() if k != 'fechamento' else None, fim=end.isoformat() if k != 'fechamento' else None, dia=end.isoformat() if k == 'fechamento' else None) }}"
+     class="{{ 'cur' if k == kind }} {{ 'locked' if feature and not has_feature(feature) }}" {{ 'aria-current=page' if k == kind }}>
+    <b>{{ name }}</b><small>{{ hint }}</small>
+  </a>
+  {% endfor %}
+</nav>
+
+<div class="no-print">
+{% if kind == 'fechamento' %}
+<div class="day-nav">
+  <a class="button ghost small" href="{{ url_for('admin.reports', tipo='fechamento', dia=prev_day.isoformat()) }}" aria-label="Dia anterior">‹</a>
+  <form method="get" class="day-pick"><input type="hidden" name="tipo" value="fechamento">
+    <input type="date" name="dia" value="{{ end.isoformat() }}" max="{{ today.isoformat() }}" aria-label="Escolher o dia" onchange="this.form.submit()">
+    <button class="ghost small">Ver dia</button>
+  </form>
+  {% if next_day %}<a class="button ghost small" href="{{ url_for('admin.reports', tipo='fechamento', dia=next_day.isoformat()) }}" aria-label="Próximo dia">›</a>{% else %}<span class="button ghost small" aria-hidden="true" style="visibility:hidden">›</span>{% endif %}
+</div>
+{% else %}
+<div class="filters">
+  {% for label, a, b in presets %}
+  <a href="{{ url_for('admin.reports', tipo=kind, inicio=a.isoformat(), fim=b.isoformat()) }}" class="{{ 'cur' if a == start and b == end }}">{{ label }}</a>
+  {% endfor %}
+</div>
+<form method="get" class="card row period">
+  <input type="hidden" name="tipo" value="{{ kind }}">
+  <label class="time">De<input type="date" name="inicio" value="{{ start.isoformat() }}"></label>
+  <label class="time">Até<input type="date" name="fim" value="{{ end.isoformat() }}"></label>
+  <button class="primary small">Ver período</button>
+</form>
+{% endif %}
+</div>
+
+<div class="report-head">
+  <h2 class="period-title">{{ kind_name }} · {{ period }}</h2>
+  {% if not locked %}
+  <div class="no-print report-actions">
+    <a class="button ghost small" href="{{ url_for('admin.reports', formato='csv', **args) }}">Baixar planilha</a>
+    <button type="button" class="ghost small" onclick="print()">Imprimir</button>
+  </div>
+  {% endif %}
+</div>
+
+{% if locked %}
+<section class="card">
+  <p><b>Este relatório não faz parte do seu plano.</b></p>
+  <p class="hint">Ele aparece num plano maior. Os outros relatórios continuam liberados.</p>
+</section>
+{% else %}
+{% include "admin/reports/" ~ kind ~ ".html" %}
+{% endif %}
+{% endblock %}

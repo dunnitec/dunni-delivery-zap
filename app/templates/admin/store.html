@@ -1,0 +1,135 @@
+{% extends "admin/base.html" %}
+{% block title %}Loja{% endblock %}
+{% block help %}
+<ul>
+  <li>Aqui ficam nome, endereço, formas de pagamento, recados do topo do site, pedido mínimo e o <b>horário</b>.</li>
+  <li>O site abre e fecha sozinho no horário. Para abrir ou fechar na hora, use a tela <b>Início</b>.</li>
+  <li>Depois de mudar, toque em <b>Salvar dados da loja</b> no fim da página.</li>
+</ul>
+{% endblock %}
+{% block content %}
+<h1>Loja</h1>
+<form method="post" data-track>
+  {{ csrf() }}
+  <section class="card">
+    <h2>Dados da loja</h2>
+    <div class="row">
+      <label class="grow">Nome<input name="name" value="{{ tenant.name }}" maxlength="120" required></label>
+      <label class="grow">Tipo de loja<select name="business_type">{% for key, t in business_types.items() %}<option value="{{ key }}" {{ 'selected' if key == biz.key }}>{{ t.label }}</option>{% endfor %}</select></label>
+      <label class="grow">Instagram<input name="instagram" value="{{ tenant.instagram or '' }}" maxlength="120" placeholder="suapizzaria"></label>
+    </div>
+    <div class="row"><label class="grow2">Frase embaixo do nome, no topo do site<input name="slogan" value="{{ tenant.slogan or '' }}" maxlength="120" placeholder="Ex.: A melhor pizzaria da cidade"></label></div>
+    <div class="row"><label class="grow2">Endereço (aparece no site e na retirada)<input name="address" value="{{ tenant.address or '' }}" maxlength="255"></label></div>
+  </section>
+
+  <section class="card">
+    <h2>Pagamento e pedido</h2>
+    <fieldset>
+      <legend>Formas de pagamento aceitas na entrega</legend>
+      {% for p in payment_options %}<label class="check"><input type="checkbox" name="payments" value="{{ p }}" {{ 'checked' if p in payments }}> {{ p }}</label>{% endfor %}
+    </fieldset>
+    <div class="row">
+      <label class="grow">Outras formas, separadas por vírgula<input name="other_payments" value="{{ other_payments }}" placeholder="Ex.: Vale-refeição"></label>
+      <label class="money">Pedido mínimo<input name="min_order" value="{{ tenant.min_order|money_input if tenant.min_order else '' }}" inputmode="decimal" placeholder="sem mínimo"></label>
+    </div>
+    <p class="hint">Pedido mínimo vale para o valor das pizzas, sem a taxa de entrega. Deixe em branco para não ter mínimo.</p>
+  </section>
+
+  <section class="card" id="pix">
+    <h2>Pix pelo site (QR Code)</h2>
+    <p class="hint">Quando o cliente escolhe Pix no site, ele recebe na hora o QR Code e o “Pix copia e cola” com o valor exato do pedido, para pagar no app do banco. O dinheiro cai direto na sua conta, sem taxa. Confira no app do banco e marque <b>Pix recebido</b> na aba Pedidos.</p>
+    <div class="row">
+      <label class="grow">Tipo da chave<select name="pix_key_type">
+        {% for k, label in pix_types.items() %}<option value="{{ k }}" {{ 'selected' if k == (tenant.pix_key_type or 'email') }}>{{ label }}</option>{% endfor %}
+      </select></label>
+      <label class="grow2">Chave Pix<input name="pix_key" value="{{ tenant.pix_key or '' }}" maxlength="80" placeholder="Deixe em branco para não usar Pix pelo site"></label>
+    </div>
+    <div class="row">
+      <label class="grow2">Nome no código Pix (opcional)<input name="pix_name" value="{{ tenant.pix_name or '' }}" maxlength="25" placeholder="{{ tenant.name[:25] }}"></label>
+      <label class="grow">Cidade<input name="pix_city" value="{{ tenant.pix_city or '' }}" maxlength="15" placeholder="Ex.: Campinas"></label>
+    </div>
+    {% if tenant.pix_key and 'Pix' not in payments %}<p class="flash error">A chave está salva, mas “Pix” está desmarcado nas formas de pagamento acima: o cliente não vai ver a opção.</p>{% endif %}
+    <p class="hint">Na hora de pagar, o app do banco do cliente mostra o nome do titular da conta da chave. Confira se a chave está certa: um erro aqui manda o dinheiro para outra pessoa.</p>
+  </section>
+
+  <section class="card">
+    <h2>Impressora</h2>
+    <div class="row">
+      <label class="grow">Papel da impressora<select name="label_size">
+        {% for key, name in label_sizes.items() %}<option value="{{ key }}" {{ 'selected' if key == label_size }}>{{ name }}</option>{% endfor %}
+      </select></label>
+      <label class="check"><input type="checkbox" name="auto_print" {{ 'checked' if tenant.auto_print }}> imprimir sozinho ao confirmar o pedido</label>
+    </div>
+    <div class="row">
+      <label class="grow">Tamanho da letra do cupom<select name="receipt_font">
+        {% for n in receipt_fonts %}<option value="{{ n }}" {{ 'selected' if n == tenant.receipt_font }}>{{ n }}%{{ ' (normal)' if n == 100 else (' — menor' if n < 100 else ' — maior') }}</option>{% endfor %}
+      </select></label>
+      <label class="check"><input type="checkbox" name="print_dispatch" {{ 'checked' if tenant.print_dispatch }}> imprimir também a comanda do motoboy ao mandar para entrega</label>
+    </div>
+    <p class="hint">Letra grande demais faz o cupom ficar comprido; pequena demais fica difícil de ler. Vá ajustando e confira num pedido de teste (botão Imprimir do pedido).</p>
+    <h3>Para o cupom sair direto, sem a janela de impressão</h3>
+    <p class="hint">O site não escolhe a impressora: o cupom vai para a <b>impressora padrão do Windows</b> do computador da loja. Sem estes passos, o navegador abre a janela de impressão e pede para confirmar. Faça uma vez, no computador da loja:</p>
+    <ol class="setup">
+      <li>No Windows, abra <b>Configurações → Impressoras</b> e marque a impressora de cupom como <b>padrão</b>. Se aparecer “Permitir que o Windows gerencie minha impressora padrão”, desligue.</li>
+      <li><a class="button ghost small" href="{{ url_for('admin.print_shortcut') }}">Baixar o atalho do painel</a> e salve o arquivo na <b>área de trabalho</b>.</li>
+      <li>Dê dois cliques no arquivo. Se o Windows avisar, toque em <b>Mais informações → Executar assim mesmo</b>.</li>
+      <li>Entre no painel na janela que abrir (só nessa primeira vez) e confirme um pedido de teste.</li>
+      <li>Daqui em diante, <b>abra o painel sempre por esse arquivo</b>. Aberto de outro jeito, a janela de impressão volta a aparecer.</li>
+    </ol>
+    <details>
+      <summary>Impressora ainda não instalada ou cupom saindo errado</summary>
+      <ol class="setup">
+        <li>Instale o driver da impressora no computador. Para a <b>Bematech MP-4200 HS</b>: site da Elgin/Bematech → Suporte → Drivers → “MP-4200 HS” (Windows). Ligue a impressora no USB.</li>
+        <li>No Windows: <b>Configurações → Impressoras</b>, abra a impressora → <b>Preferências de impressão</b>: papel <b>80 mm</b> (rolo) e <b>corte automático</b> (guilhotina) no fim do documento.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Recados no topo do cardápio</h2>
+    <label class="grow2">Um recado por linha (até 10)<textarea name="notices" rows="4">{{ tenant.notices or '' }}</textarea></label>
+    <p class="hint">O recado do combo é escrito sozinho a partir das regras do combo.</p>
+  </section>
+  <section class="card">
+    <h2>Aberta ou fechada</h2>
+    <p class="hint">Com a loja fechada o cliente vê o cardápio, mas não consegue finalizar o pedido.</p>
+    <label class="radio"><input type="radio" name="status" value="auto" {{ 'checked' if status == 'auto' }}> Seguir o horário de atendimento abaixo</label>
+    <label class="radio"><input type="radio" name="status" value="open" {{ 'checked' if status == 'open' }}> Aberta agora — fica aberta até você mudar aqui</label>
+    <label class="radio"><input type="radio" name="status" value="closed" {{ 'checked' if status == 'closed' }}> Fechada agora — fica fechada até você mudar aqui</label>
+  </section>
+
+  <section class="card">
+    <h2>Horário de atendimento</h2>
+    {% if tenant.is_open_override is not none %}<p class="flash error">Agora a loja está <b>{{ 'ABERTA' if tenant.is_open_override else 'FECHADA' }} por você</b> (opção acima). O horário abaixo é salvo, mas só volta a valer quando você marcar <b>“Seguir o horário”</b> lá em cima.</p>{% endif %}
+    <p class="hint">Dia marcado como <b>fechado</b> guarda o horário: dá para trocar a hora agora e ela vale quando você desmarcar “fechado”.</p>
+    <p class="hint">Fecha <b>depois da meia-noite</b>? É só pôr a hora normalmente (ex.: abre 18:00, fecha 01:00): o sistema entende que fecha na madrugada do dia seguinte (até as 06:00).</p>
+    {% for d in days %}
+    <div class="row {{ 'day-closed' if d.closed }}">
+      <span class="grow name">{{ d.name }}</span>
+      <label class="check"><input type="checkbox" name="closed-{{ d.n }}" {{ 'checked' if d.closed }}> fechado</label>
+      <label class="time">Abre<input type="time" name="open-{{ d.n }}" value="{{ d.open }}"></label>
+      <label class="time">Fecha<input type="time" name="close-{{ d.n }}" value="{{ d.close }}"></label>
+      <small class="next-day" hidden>fecha de madrugada, no dia seguinte</small>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <h2>Atendimento</h2>
+    <div class="row">
+      <label class="money">Entrega: mínimo (min)<input name="eta_min_minutes" type="number" min="5" max="180" value="{{ tenant.eta_min_minutes or '' }}" placeholder="opcional"></label>
+      <label class="money">Entrega: máximo (min)<input name="eta_minutes" type="number" min="5" max="180" value="{{ tenant.eta_minutes }}" required></label>
+      <label class="money">Retirada: mínimo (min)<input name="pickup_min_minutes" type="number" min="5" max="180" value="{{ tenant.pickup_min_minutes or '' }}" placeholder="opcional"></label>
+      <label class="money">Retirada: máximo (min)<input name="pickup_minutes" type="number" min="5" max="180" value="{{ tenant.pickup_minutes }}" required></label>
+    </div>
+    <p class="hint">Com mínimo e máximo o cliente vê “40 a 60 min” e a previsão “19:40 a 20:00”. Deixe o mínimo vazio para mostrar um tempo só.</p>
+    <div class="row">
+      <label class="grow">WhatsApp que recebe os pedidos (55 + DDD + número)<input name="whatsapp" value="{{ tenant.whatsapp or '' }}" inputmode="numeric" required></label>
+    </div>
+  </section>
+  <div class="savebar"><button class="primary">Salvar dados da loja</button></div>
+</form>
+<script>
+document.querySelectorAll('input[name^="closed-"]').forEach((cb) => cb.addEventListener("change", () => cb.closest(".row").classList.toggle("day-closed", cb.checked)));
+</script>
+{% endblock %}

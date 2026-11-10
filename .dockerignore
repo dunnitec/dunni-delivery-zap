@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
+instance/
+.env
+.git/
+*-previa.html
+*.bundle
+tests/
+.pytest_cache/

@@ -1,0 +1,48 @@
+{% extends "admin/base.html" %}
+{% block title %}Clientes{% endblock %}
+{% block help %}
+<ul>
+  <li>Quem faz um pedido entra aqui sozinho, pelo telefone. Não precisa cadastrar ninguém.</li>
+  <li><b>Cadastro no site</b> é quando o próprio cliente cria uma senha no site para ver os pedidos e participar da fidelidade (aba Fidelidade).</li>
+  <li>Cliente esqueceu a senha? Toque em <b>Gerar senha nova</b> e mande a senha que aparecer pelo WhatsApp.</li>
+  <li>Toque no telefone para abrir a conversa no WhatsApp.</li>
+  <li>Se um cliente pedir para apagar os dados dele (LGPD), use <b>Apagar dados</b>.</li>
+</ul>
+{% endblock %}
+{% block content %}
+<h1>Clientes</h1>
+<p class="hint">O cliente é cadastrado sozinho no primeiro pedido, pelo telefone. Pedidos e total gasto contam só os confirmados.</p>
+<form method="get" class="card row">
+  <label class="grow">Buscar por nome ou telefone<input name="q" value="{{ q }}" placeholder="Ex.: Maria ou 99999" autocomplete="off"></label>
+  <button class="primary small">Buscar</button>
+  {% if q %}<a href="{{ url_for('admin.customers') }}" class="clear">Limpar</a>{% endif %}
+</form>
+<p class="hint">{{ total }} cliente(s){{ ' encontrado(s)' if q }}{% if total > rows|length %} · mostrando os {{ rows|length }} mais recentes{% endif %}.</p>
+
+{% for row in rows %}
+{% set c = row.customer %}
+<article class="card customer">
+  <div class="cust-head">
+    <b>{{ c.name }}</b>{% if c.registered_at %} <span class="tag tag-reg">Cadastro no site</span>{% endif %}
+    <a href="https://wa.me/55{{ c.phone_key }}" target="_blank" rel="noopener">{{ c.phone_key|phone }}</a>
+  </div>
+  {% for lc in loyalty_cards(c) %}<p class="cust-loyalty">Cartão {{ lc.name }}: <b>{{ lc.filled }}/{{ lc.goal }}</b> selos · {{ lc.total_stamps }} pizza(s) no total{% if lc.rewards %} · <b class="gift">{{ lc.rewards }} grátis para usar</b>{% endif %}</p>{% endfor %}
+  {% if c.street %}<p class="addr">{% if c.residence in ('apartamento', 'condominio') %}{{ 'Apartamento' if c.residence == 'apartamento' else 'Condomínio' }}{% if c.building %} {{ c.building }}{% endif %} · {% endif %}{{ c.street }}, {{ c.number }}{% if c.complement %} · {{ c.complement }}{% endif %} · {{ c.neighborhood }}</p>{% endif %}
+  <div class="cust-stats">
+    <span><b>{{ row.orders }}</b> pedido(s)</span>
+    <span><b>{{ row.spent|brl }}</b> gasto</span>
+    <span>Último pedido: {{ (row.last_order|local_time).strftime('%d/%m/%Y') if row.last_order else '—' }}</span>
+  </div>
+  <form method="post" action="{{ url_for('admin.customer_erase', customer_id=c.id) }}"
+        data-msg="Apagar os dados de {{ c.name }}? Nome, telefone e endereço saem do cadastro e dos pedidos dele. Os valores continuam nos relatórios. Não dá para desfazer."
+        onsubmit="return confirm(this.dataset.msg)">
+    {{ csrf() }}<button class="ghost small">Apagar dados (LGPD)</button>
+  </form>
+  {% if c.registered_at %}<form method="post" action="{{ url_for('admin.customer_new_pin', customer_id=c.id) }}"
+        data-msg="Gerar uma senha nova para {{ c.name }}? A senha antiga deixa de funcionar." onsubmit="return confirm(this.dataset.msg)">
+    {{ csrf() }}<button class="ghost small">Gerar senha nova</button></form>{% endif %}
+</article>
+{% else %}
+<p class="card empty">{{ 'Nenhum cliente encontrado.' if q else 'Ainda não há clientes. Eles aparecem aqui depois do primeiro pedido.' }}</p>
+{% endfor %}
+{% endblock %}
