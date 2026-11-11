@@ -68,21 +68,13 @@ def test_expense_rejects_bad_input(panel, tenant):
     assert Expense.query.count() == 0
 
 
-def test_staff_and_essential_plan_cannot_open(client, tenant):
+def test_staff_cannot_open_finance(client, tenant):
     staff = make_admin(tenant, username="caixa")
     staff.role = "funcionario"
     db.session.commit()
     login(client, username="caixa")
     assert client.get("/demo/admin/contas").status_code in (302, 403)
     assert client.get("/demo/admin/equipe").status_code in (302, 403)
-
-
-def test_essential_plan_hides_finance(panel, tenant):
-    tenant.plan = "essencial"
-    db.session.commit()
-    r = panel.get("/demo/admin/contas")
-    assert r.status_code != 200 or "Contas" not in r.get_data(as_text=True).split("<h1>")[1][:20]
-    assert ">Contas<" not in panel.get("/demo/admin/pedidos").get_data(as_text=True)
 
 
 # ---------- motoboys ----------

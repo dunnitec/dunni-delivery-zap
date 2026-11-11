@@ -79,10 +79,8 @@ def copy_menu(source, target):
             db.session.add(_clone(row, tenant_id=target.id))
 
 
-def create_tenant(name, slug, whatsapp, plan, owner_username="dono", copy_from=None):
+def create_tenant(name, slug, whatsapp, owner_username="dono", copy_from=None):
     """Cria a pizzaria e o usuário do dono. Devolve (loja, senha provisória do dono)."""
-    from app.services.plans import PLANS
-
     name = " ".join(str(name or "").split())
     if not 2 <= len(name) <= 120:
         raise SetupError("Informe o nome da pizzaria.")
@@ -90,13 +88,11 @@ def create_tenant(name, slug, whatsapp, plan, owner_username="dono", copy_from=N
     whatsapp = re.sub(r"\D", "", str(whatsapp or ""))
     if not re.fullmatch(r"55\d{10,11}", whatsapp):
         raise SetupError("WhatsApp inválido. Use 55 + DDD + número, ex.: 5511999999999.")
-    if plan not in PLANS:
-        raise SetupError("Escolha o plano.")
     owner_username = str(owner_username or "").strip().lower() or "dono"
     if not re.fullmatch(r"[a-z0-9._-]{3,60}", owner_username):
         raise SetupError("Usuário do dono inválido: use de 3 a 60 letras minúsculas, números, ponto ou hífen.")
 
-    tenant = Tenant(name=name, slug=slug, whatsapp=whatsapp, plan=plan, active=True,
+    tenant = Tenant(name=name, slug=slug, whatsapp=whatsapp, active=True,
                     hours_json=json.dumps(DEFAULT_HOURS))
     db.session.add(tenant)
     db.session.flush()

@@ -9,13 +9,7 @@
 
 <form method="post" class="card">
   {{ csrf() }}
-  <h2>Plano e situação</h2>
-  <label>Plano
-    <select name="plan">
-      {% for key, p in plans.items() %}<option value="{{ key }}" {{ 'selected' if t.plan == key }}>{{ p.name }}</option>{% endfor %}
-    </select>
-  </label>
-  <p class="hint">No <b>Essencial</b> somem do site e do painel: {{ features.values()|join('; ') }}. O que a pizzaria já cadastrou fica guardado e volta se ela passar para o Completo.</p>
+  <h2>Situação</h2>
   <label class="radio"><input type="radio" name="active" value="1" {{ 'checked' if t.active }}> <b>No ar</b> — site recebendo pedidos e painel funcionando</label>
   <label class="radio"><input type="radio" name="active" value="0" {{ 'checked' if not t.active }}> <b>Suspensa</b> — site mostra “temporariamente fora do ar” e o painel do dono fica bloqueado (nada é apagado)</label>
   <label>Anotações internas (só você vê)<textarea name="platform_notes" rows="4" maxlength="4000" placeholder="Contato, valor combinado, dia do vencimento…">{{ t.platform_notes or '' }}</textarea></label>

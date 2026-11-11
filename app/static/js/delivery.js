@@ -543,7 +543,7 @@ renderCart();
 /* ---------- conta do cliente: cadastro pelo telefone, histórico, cartões fidelidade e 1º pedido ---------- */
 let ACC=null, AFTER_LOGIN=null; // ACC = dados da conta logada (GET /api/conta)
 async function accApi(path,body){
-  if(!DATA.account_url)return {ok:false,logged:false}; // plano sem cadastro de cliente
+  if(!DATA.account_url)return {ok:false,logged:false}; // loja sem cadastro de cliente
   try{
     const r=await fetch(DATA.account_url+path,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined,credentials:"same-origin"});
     return await r.json();

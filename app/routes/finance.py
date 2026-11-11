@@ -1,6 +1,6 @@
-"""Contas (vendido − gastos) e Equipe (pagamento de motoboys e funcionários). Só o dono; plano com “financeiro”.
+"""Contas (vendido − gastos) e Equipe (pagamento de motoboys e funcionários). Só o dono.
 
-Mesmo blueprint do painel (login, CSRF, regras de funcionário e de plano em app/routes/admin.py).
+Mesmo blueprint do painel (login, CSRF, regras de funcionário em app/routes/admin.py).
 """
 
 from datetime import timedelta

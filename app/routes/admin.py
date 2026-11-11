@@ -37,8 +37,6 @@ from app.routes.public import get_tenant_or_404
 from app.services.hours import STORE_TZ, is_open, local_time, status_text, wait_text, work_day
 from app.services.business import TYPES as BUSINESS_TYPES
 from app.services.business import biz, kind_order
-from app.services.plans import blocked_feature
-from app.services.plans import has as has_feature
 from app.services.menu_data import DAILY_KINDS, WEEKDAYS
 from app.services.customers import erase_customer
 from app.services.money import brl, parse_money
@@ -109,15 +107,8 @@ def _require_login():
     user = db.session.get(AdminUser, session.get("admin_id") or 0)
     if user and user.tenant_id == g.tenant.id and session.get("admin_key") == _session_key(user):
         g.admin = user
-        if user.role != "dono" and not has_feature(g.tenant, "funcionarios"):
-            session.clear()
-            flash("O plano da loja não tem acesso para funcionários. Fale com o dono.", "error")
-            return redirect(url_for("admin.login"))
         if user.role != "dono" and request.endpoint not in STAFF_ENDPOINTS:
             abort(403)
-        if blocked_feature(g.tenant, request.endpoint):
-            flash("Esta função não faz parte do seu plano. Para usar, fale com quem te vendeu o sistema.", "error")
-            return redirect(url_for("admin.index"))
     elif request.endpoint != "admin.login":
         return redirect(url_for("admin.login"))
 
@@ -139,8 +130,7 @@ def _template_context():
     return {"tenant": g.tenant, "admin": g.admin, "store_open": is_open(g.tenant),
             "is_owner": bool(g.admin and g.admin.role == "dono"), "pending_count": pending, "kinds": KINDS,
             "biz": biz(g.tenant), "kind_order": kind_order(g.tenant), "business_types": BUSINESS_TYPES,
-            "has_feature": lambda feature: has_feature(g.tenant, feature), "wait_text": wait_text,
-            "blocked_tab": lambda endpoint: blocked_feature(g.tenant, endpoint)}
+            "wait_text": wait_text}
 
 
 def _price(text, what, positive=False):
@@ -228,7 +218,7 @@ def index():
 
     return render_template(
         "admin/home.html", today=today, report=sales_report(g.tenant, today, today), sold_out=sold_out,
-        closing=closing(g.tenant, today, has_feature(g.tenant, "financeiro")),
+        closing=closing(g.tenant, today),
         steps=steps, status_line=status_text(g.tenant), promos_running=running_count(g.tenant),
     )
 
@@ -584,18 +574,18 @@ def _period_label(start, end):
     return f"{start.strftime('%d/%m/%Y')} a {end.strftime('%d/%m/%Y')}"
 
 
-# relatórios que o dono escolhe: (chave, nome, explicação, função do plano que precisa)
+# relatórios que o dono escolhe: (chave, nome, explicação)
 REPORT_KINDS = [
-    ("resumo", "Resumo", "Vendido, pedidos, ticket médio e comparação com o período anterior", None),
-    ("fechamento", "Fechamento do dia", "Quanto vendeu no dia, em quê, dinheiro na gaveta e o que sobrou", None),
-    ("lucro", "Lucro real", "Faturamento, custo dos produtos, taxas, gastos, margem e markup", None),
-    ("produtos", "Produtos (curva ABC)", "O que mais vende e o que mais dá lucro", None),
-    ("vendas", "Vendas por horário e canal", "Horários, dias da semana, site × balcão, bairros", None),
-    ("pagamentos", "Pagamentos e descontos", "Pix, cartão, dinheiro, taxa da maquininha e promoções", None),
-    ("clientes", "Clientes", "Novos, que voltaram, os que mais compram e os sumidos", "clientes"),
-    ("entregas", "Entregas e motoboys", "Entregas, km, tempo médio, taxas cobradas × pagas", None),
-    ("gastos", "Gastos e equipe", "Gastos por tipo e o que cada motoboy e funcionário recebeu", "financeiro"),
-    ("cancelados", "Cancelados", "Pedidos cancelados e pendentes no período", None),
+    ("resumo", "Resumo", "Vendido, pedidos, ticket médio e comparação com o período anterior"),
+    ("fechamento", "Fechamento do dia", "Quanto vendeu no dia, em quê, dinheiro na gaveta e o que sobrou"),
+    ("lucro", "Lucro real", "Faturamento, custo dos produtos, taxas, gastos, margem e markup"),
+    ("produtos", "Produtos (curva ABC)", "O que mais vende e o que mais dá lucro"),
+    ("vendas", "Vendas por horário e canal", "Horários, dias da semana, site × balcão, bairros"),
+    ("pagamentos", "Pagamentos e descontos", "Pix, cartão, dinheiro, taxa da maquininha e promoções"),
+    ("clientes", "Clientes", "Novos, que voltaram, os que mais compram e os sumidos"),
+    ("entregas", "Entregas e motoboys", "Entregas, km, tempo médio, taxas cobradas × pagas"),
+    ("gastos", "Gastos e equipe", "Gastos por tipo e o que cada motoboy e funcionário recebeu"),
+    ("cancelados", "Cancelados", "Pedidos cancelados e pendentes no período"),
 ]
 WEEKDAY_SHORT = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
 
@@ -603,17 +593,16 @@ WEEKDAY_SHORT = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
 def _report_data(kind, tenant, start, end):
     from app.services import report_book as book
 
-    money = has_feature(tenant, "financeiro")
     if kind == "resumo":
         span = (end - start).days + 1
         b_start, b_end = start - timedelta(days=span), start - timedelta(days=1)
         return {"r": sales_report(tenant, start, end), "before": sales_report(tenant, b_start, b_end),
-                "p": book.profit(tenant, start, end, money), "p_before": book.profit(tenant, b_start, b_end, money),
+                "p": book.profit(tenant, start, end), "p_before": book.profit(tenant, b_start, b_end),
                 "compare": book.compare, "before_label": _period_label(b_start, b_end)}
     if kind == "fechamento":
-        return {"c": book.closing(tenant, end, money)}
+        return {"c": book.closing(tenant, end)}
     if kind == "lucro":
-        return {"p": book.profit(tenant, start, end, money)}
+        return {"p": book.profit(tenant, start, end)}
     if kind == "produtos":
         return {"pr": book.products(tenant, start, end)}
     if kind == "vendas":
@@ -643,7 +632,7 @@ def closing_label():
 
     today = work_day(g.tenant)
     day = min(_date(request.args.get("dia")) or today, today)
-    return render_template("admin/closing_label.html", c=closing(g.tenant, day, has_feature(g.tenant, "financeiro")),
+    return render_template("admin/closing_label.html", c=closing(g.tenant, day),
                            printed_at=datetime.now(STORE_TZ).strftime("%d/%m/%Y %H:%M"))
 
 
@@ -728,9 +717,8 @@ def reports():
         ("Mês passado", last_month_end.replace(day=1), last_month_end),
         ("Este ano", today.replace(month=1, day=1), today),
     ]
-    kinds = {k: (name, hint, feature) for k, name, hint, feature in REPORT_KINDS}
+    kinds = {k: (name, hint) for k, name, hint in REPORT_KINDS}
     kind = request.args.get("tipo") if request.args.get("tipo") in kinds else "resumo"
-    locked = bool(kinds[kind][2]) and not has_feature(g.tenant, kinds[kind][2])
     if kind == "fechamento":  # um dia só
         start = end = min(_date(request.args.get("dia") or request.args.get("fim")) or today, today)
     else:
@@ -739,8 +727,8 @@ def reports():
         if end < start:
             start, end = end, start
         end = min(end, start + timedelta(days=366))  # no máximo um ano por consulta
-    data = {} if locked else _report_data(kind, g.tenant, start, end)
-    if request.args.get("formato") == "csv" and not locked:
+    data = _report_data(kind, g.tenant, start, end)
+    if request.args.get("formato") == "csv":
         header, rows = _report_csv(kind, data)
         return _csv_response(f"{kind}-{start.isoformat()}-a-{end.isoformat()}", header, rows)
     cal = {}
@@ -751,7 +739,7 @@ def reports():
                "prev_month": (cal_month - timedelta(days=1)).replace(day=1),
                "next_month": (cal_month + timedelta(days=32)).replace(day=1)}
     return render_template(
-        "admin/reports.html", kind=kind, kinds=REPORT_KINDS, kind_name=kinds[kind][0], locked=locked,
+        "admin/reports.html", kind=kind, kinds=REPORT_KINDS, kind_name=kinds[kind][0],
         start=start, end=end, period=_period_label(start, end), presets=presets, today=today,
         prev_day=start - timedelta(days=1), next_day=end + timedelta(days=1) if end < today else None,
         **data, **cal,
@@ -1040,8 +1028,6 @@ def delivery_mode():
     try:
         if mode not in ("bairro", "km"):
             raise FormError("Escolha como cobrar a entrega.")
-        if mode == "km" and not has_feature(tenant, "km"):
-            raise FormError("A entrega por distância (km) não faz parte do seu plano.")
         if mode == "km":
             tenant.km_price = _price(form.get("km_price"), "o preço por km", positive=True)
             tenant.km_base_km = _optional_km(form.get("km_base_km"), "na distância da taxa fixa")

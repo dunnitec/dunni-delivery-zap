@@ -284,10 +284,8 @@ def km_fee(tenant, km):
 
 
 def km_on(tenant):
-    """Frete por distância ligado: escolhido na aba Entrega e liberado no plano."""
-    from app.services.plans import has
-
-    return tenant.delivery_mode == "km" and has(tenant, "km")
+    """Frete por distância ligado: escolhido na aba Entrega."""
+    return tenant.delivery_mode == "km"
 
 
 def locate_customer(tenant, cep="", street="", neighborhood="", number=""):

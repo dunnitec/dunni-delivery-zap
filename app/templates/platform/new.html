@@ -10,12 +10,6 @@
   </label>
   <p class="hint">Só letras minúsculas, números e hífen. Não dá para trocar depois sem quebrar o link que os clientes já salvaram.</p>
   <label>WhatsApp que recebe os pedidos<input name="whatsapp" inputmode="numeric" required value="{{ form.get('whatsapp', '') }}" placeholder="5511999999999"></label>
-  <label>Plano
-    <select name="plan">
-      {% for key, p in plans.items() %}<option value="{{ key }}" {{ 'selected' if form.get('plan', 'completo') == key }}>{{ p.name }}</option>{% endfor %}
-    </select>
-  </label>
-  <p class="hint">O <b>Completo</b> inclui: {{ features.values()|join('; ') }}. O <b>Essencial</b> tem todo o resto (cardápio, pedidos, Pix, balcão, motoboy, relatórios).</p>
   <label>Cardápio inicial
     <select name="copy_from">
       <option value="">Começar vazio (a pizzaria cadastra tudo)</option>

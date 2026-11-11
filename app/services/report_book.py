@@ -58,8 +58,8 @@ def _expenses(tenant, start, end):
 
 # ---------- lucro real ----------
 
-def profit(tenant, start, end, with_expenses=True, orders=None):
-    """Números da DRE do período. with_expenses=False (plano sem Contas): para no lucro bruto."""
+def profit(tenant, start, end, orders=None):
+    """Números da DRE do período."""
     orders = orders if orders is not None else orders_in(tenant, start, end)
     sold_orders = [o for o in orders if o.status in SOLD_STATUSES]
     menu = Menu(tenant)
@@ -81,12 +81,12 @@ def profit(tenant, start, end, with_expenses=True, orders=None):
             covered_sales += i.line_total
     item_sales = covered_sales + uncovered_sales
 
-    expenses = _expenses(tenant, start, end) if with_expenses else []
+    expenses = _expenses(tenant, start, end)
     by_category = defaultdict(lambda: ZERO)
     for e in expenses:
         by_category[e.category] += e.amount
     purchases = sum((by_category[k] for k in PURCHASES), ZERO)
-    mode = "ficha" if covered_sales or not with_expenses else "compras"
+    mode = "ficha" if covered_sales else "compras"
     cmv = cost if mode == "ficha" else purchases
     operating = {k: v for k, v in by_category.items() if k not in PURCHASES}  # compras: no custo ou só comparação
     operating_total = sum(operating.values(), ZERO)
@@ -102,7 +102,6 @@ def profit(tenant, start, end, with_expenses=True, orders=None):
         "markup": float(covered_sales / cost) if cost else None,
         "cmv_share": _pct(cmv, product_sales),
         "gross_profit": _q(gross_profit), "gross_margin": _pct(gross_profit, sold),
-        "with_expenses": with_expenses,
         "operating": sorted(({"key": k, "label": EXPENSE_CATEGORIES.get(k, k), "total": v}
                              for k, v in operating.items()), key=lambda r: -r["total"]),
         "operating_total": operating_total, "net": _q(net), "net_margin": _pct(net, sold),
@@ -113,10 +112,10 @@ def profit(tenant, start, end, with_expenses=True, orders=None):
 
 # ---------- fechamento do dia ----------
 
-def closing(tenant, day, with_expenses=True):
+def closing(tenant, day):
     """Fechamento de caixa de um dia: quanto vendeu, em quê, quanto entrou na gaveta, gastos e o que sobrou."""
     orders = orders_in(tenant, day, day)
-    p = profit(tenant, day, day, with_expenses, orders)
+    p = profit(tenant, day, day, orders=orders)
     sold_orders = [o for o in orders if o.status in SOLD_STATUSES]
     by_payment = defaultdict(lambda: {"orders": 0, "total": ZERO})
     for o in sold_orders:
@@ -124,7 +123,7 @@ def closing(tenant, day, with_expenses=True):
         g["orders"] += 1
         g["total"] += o.total
     cash_in = by_payment.get("Dinheiro", {}).get("total", ZERO)
-    paid_out = sum((e.amount for e in _expenses(tenant, day, day)), ZERO) if with_expenses else ZERO
+    paid_out = sum((e.amount for e in _expenses(tenant, day, day)), ZERO)
     by_channel = defaultdict(lambda: {"orders": 0, "total": ZERO})
     for o in sold_orders:
         g = by_channel[CHANNELS.get(o.channel, o.channel)]
@@ -153,8 +152,7 @@ def closing(tenant, day, with_expenses=True):
     other_lines = defaultdict(int)
     for i in other_items:
         other_lines[i.category_name or "Outros"] += i.quantity
-    ingredients = (sum((e.amount for e in _expenses(tenant, day, day) if e.category == "mercado"), ZERO)
-                   if with_expenses else None)
+    ingredients = sum((e.amount for e in _expenses(tenant, day, day) if e.category == "mercado"), ZERO)
     return {
         **p, "day": day, "main_label": biz(tenant)["sold"], "payment_lines": payment_lines, "pizza_lines": pizza_lines, "ingredients": ingredients,
         "pizza_total": sum(i.quantity for i in pizza_items),

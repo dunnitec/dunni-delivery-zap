@@ -3,11 +3,8 @@
   <div class="kpi"><span>Vendido</span><b>{{ r.revenue|brl }}</b>{{ m.delta(compare(r.revenue, before.revenue)) }}</div>
   <div class="kpi"><span>Pedidos</span><b>{{ r.orders }}</b>{{ m.delta(compare(r.orders, before.orders)) }}</div>
   <div class="kpi"><span>Ticket médio</span><b>{{ r.avg_ticket|brl }}</b>{{ m.delta(compare(r.avg_ticket, before.avg_ticket)) }}</div>
-  {% if p.with_expenses %}
-  <div class="kpi {{ 'kpi-ok' if p.net >= 0 else 'kpi-bad' }}"><span>Lucro real</span><b>{{ p.net|brl }}</b>{{ m.delta(compare(p.net, p_before.net)) }}</div>
-  {% else %}
-  <div class="kpi"><span>{{ biz.plural }}</span><b>{{ r.pizzas }}</b>{{ m.delta(compare(r.pizzas, before.pizzas)) }}</div>
-  {% endif %}
+    <div class="kpi {{ 'kpi-ok' if p.net >= 0 else 'kpi-bad' }}"><span>Lucro real</span><b>{{ p.net|brl }}</b>{{ m.delta(compare(p.net, p_before.net)) }}</div>
+  
 </div>
 <p class="hint">
   Comparando com {{ before_label }}. Inclui {{ r.delivery_fees|brl }} de taxas de entrega.

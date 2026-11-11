@@ -19,7 +19,6 @@ from app.services.hours import local_time
 from app.services.loyalty import cards, first_order_eligible, first_order_text
 from app.services.order_display import item_view
 from app.services.pix import for_order
-from app.services.plans import has as has_feature
 from app.services.throttle import customer_logins
 
 account_bp = Blueprint("account", __name__)
@@ -42,18 +41,6 @@ def new_pin_error(pin):
     if weak_pin(pin):
         return "Essa senha é fácil de adivinhar. Evite números repetidos ou em sequência (ex.: 111111, 123456)."
     return None
-
-
-# rotas que dependem do plano da loja (services/plans.py); o acompanhamento do pedido vale em todos
-PLAN_ENDPOINTS = {"account.me": "fidelidade", "account.register": "fidelidade", "account.login": "fidelidade",
-                  "account.change_pin": "fidelidade", "account.push_subscribe": "app"}
-
-
-@account_bp.before_request
-def _check_plan():
-    feature = PLAN_ENDPOINTS.get(request.endpoint)
-    if feature and not has_feature(get_tenant_or_404((request.view_args or {}).get("slug")), feature):
-        return _error("Esta função não está disponível nesta loja.", 404)
 
 
 def _cookie_name(tenant):
@@ -241,10 +228,6 @@ def track_steps(order):
 @account_bp.route("/<slug>/pedido/<token>")
 def track(slug, token):
     tenant = get_tenant_or_404(slug)
-    from app.services.plans import has
-
-    if not has(tenant, "rastreio"):
-        abort(404)
     order = Order.query.filter_by(tenant_id=tenant.id, track_token=token).first_or_404()
     show_pix = (order.payment_method == "Pix" and order.channel == "site" and not order.pix_paid_at
                 and order.status != "cancelado" and not order.fee_pending)

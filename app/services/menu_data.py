@@ -85,7 +85,6 @@ def data_from_db(tenant, order_url, assets):
     from flask import current_app
 
     from app.services.loyalty import first_order_on, first_order_text
-    from app.services.plans import has as has_feature
     from app.services.loyalty import public_info as loyalty_public
     from app.services.promotions import badge, best_price, describe, running
 
@@ -166,16 +165,15 @@ def data_from_db(tenant, order_url, assets):
         "coupons": showcase(tenant),  # vitrine de cupons (services/coupons.py)
         "first_order": ({"type": tenant.first_order_type, "value": float(tenant.first_order_value),
                          "text": first_order_text(tenant)} if first_order_on(tenant) else None),
-        # cadastro do cliente só no plano com fidelidade (services/plans.py); vazio = site sem “Entrar”
-        "account_url": f"/{tenant.slug}/api/conta" if has_feature(tenant, "fidelidade") else "",
+        "account_url": f"/{tenant.slug}/api/conta",
         # frete por distância: o checkout pede o CEP e consulta quote_url (services/geo.py)
         "km": {"quote_url": f"/{tenant.slug}/api/frete", "price": float(tenant.km_price or 0),
                "max": float(tenant.km_max) if tenant.km_max else None}
         if km_on(tenant) else None,
         # app no celular e avisos (Web Push); sem chave VAPID os avisos ficam desligados
-        "app": has_feature(tenant, "app"),
+        "app": True,
         "push_key": (current_app.config.get("VAPID_PUBLIC_KEY", "") if current_app.config.get("VAPID_PRIVATE_KEY")
-                     and has_feature(tenant, "app") else ""),
+                     else ""),
         "notices": [line.strip() for line in (tenant.notices or "").splitlines() if line.strip()],
         "min_order": float(tenant.min_order or 0),
         # como o site aparece (Aparência → Como o site funciona) e acréscimo por tipo de endereço (Entrega)

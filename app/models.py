@@ -60,7 +60,7 @@ class AdminUser(db.Model):
 
 
 class PlatformAdmin(db.Model):
-    """Quem administra a plataforma (/plataforma/): cria pizzarias, muda plano, suspende. O dono da loja não entra aqui."""
+    """Quem administra a plataforma (/plataforma/): cria pizzarias, suspende. O dono da loja não entra aqui."""
 
     __tablename__ = "platform_admins"
 
@@ -151,8 +151,7 @@ class Tenant(db.Model):
     fee_apartment = db.Column(db.Numeric(8, 2))
     fee_condo = db.Column(db.Numeric(8, 2))
     site_options = db.Column(db.Text)  # JSON: como o site aparece e funciona (services/site_options.py)
-    # plataforma (só /plataforma/ muda): plano contratado e loja no ar ou suspensa (ver services/plans.py)
-    plan = db.Column(db.String(20), nullable=False, default="completo", server_default="completo")
+    # plataforma (só /plataforma/ muda): loja no ar ou suspensa
     active = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
     platform_notes = db.Column(db.Text)  # anotações internas: contato, valor combinado, vencimento
     created_at = db.Column(db.DateTime, default=utcnow)

@@ -12,7 +12,7 @@
 {% block content %}
 <div class="page-head">
   <h1>Pedidos</h1>
-  {% if has_feature('balcao') %}<a class="button primary" href="{{ url_for('admin.order_new') }}">+ Novo pedido (balcão, mesa, telefone)</a>{% endif %}
+  <a class="button primary" href="{{ url_for('admin.order_new') }}">+ Novo pedido (balcão, mesa, telefone)</a>
   <a class="button ghost" href="{{ url_for('admin.pickup_tv') }}" target="_blank" rel="noopener" title="Abra numa TV ou monitor da loja: mostra os pedidos de retirada preparando e prontos">📺 Tela de retirada (TV)</a>
 </div>
 <div id="live" class="live card" data-poll="{{ url_for('admin.orders_poll') }}" data-latest="{{ latest_id }}">
@@ -67,7 +67,7 @@
       {% elif not o.ready_at %}<button formaction="{{ url_for('admin.order_ready', order_id=o.id) }}" class="primary small">📣 Avisar que está pronto</button>{% endif %}
     {% endif %}
     {% if o.status == 'confirmado' and not o.delivery %}<button name="status" value="entregue" class="primary small">Entregue ao cliente</button>{% endif %}
-    {% if o.status == 'confirmado' and o.delivery and has_feature('motoboys') %}<a class="button primary small" href="{{ url_for('admin.dispatches') }}">Mandar para entrega ›</a>{% endif %}
+    {% if o.status == 'confirmado' and o.delivery %}<a class="button primary small" href="{{ url_for('admin.dispatches') }}">Mandar para entrega ›</a>{% endif %}
     {% if o.status in ('pendente', 'confirmado') %}<button name="status" value="cancelado" class="ghost small" onclick="return confirm('Cancelar o pedido #{{ o.ticket }}? O cliente recebe o aviso de cancelado.')">Cancelar</button>{% endif %}
     {% if o.status in ('cancelado', 'entregue') %}<button name="status" value="confirmado" class="ghost small">Voltar para confirmado</button>{% endif %}
     <a class="button ghost small" href="{{ url_for('admin.order_label', order_id=o.id) }}" target="_blank" rel="noopener">{{ 'Reimprimir' if o.printed_at else 'Imprimir' }}</a>

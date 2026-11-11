@@ -10,7 +10,6 @@ from app.extensions import db
 from app.models import Coupon, Customer, Order
 from app.services.hours import work_day
 from app.services.money import brl
-from app.services.plans import has as has_feature
 from app.services.pricing import OrderError
 
 CENT = Decimal("0.01")
@@ -62,8 +61,6 @@ def public(coupon):
 
 def showcase(tenant):
     """Cupons da vitrine do site: só os que estão valendo agora."""
-    if not has_feature(tenant, "promocoes"):
-        return []
     today = work_day(tenant)
     rows = Coupon.query.filter_by(tenant_id=tenant.id, show_on_site=True, active=True).order_by(Coupon.id.desc()).all()
     return [public(c) for c in rows if status(c, today)[0] == "ok"]
@@ -72,7 +69,7 @@ def showcase(tenant):
 def check(tenant, code, subtotal, phone_key=None):
     """Devolve o cupom, ou levanta OrderError com a mensagem para o cliente."""
     code = normalize(code)
-    coupon = Coupon.query.filter_by(tenant_id=tenant.id, code=code).first() if code and has_feature(tenant, "promocoes") else None
+    coupon = Coupon.query.filter_by(tenant_id=tenant.id, code=code).first() if code else None
     if not coupon or not coupon.active:
         raise OrderError("Cupom não encontrado. Confira o código.")
     state, _ = status(coupon, work_day(tenant))

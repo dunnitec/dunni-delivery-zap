@@ -36,7 +36,7 @@ Testes: `python -m pytest`. Eles usam a loja fictícia de `tests/fixtures/cardap
 
 Há dois caminhos:
 
-1. **Pelo painel da plataforma** (`/plataforma/`): crie a loja, escolha o plano e, se quiser,
+1. **Pelo painel da plataforma** (`/plataforma/`): crie a loja e, se quiser,
    copie o cardápio de outra loja. O sistema gera a senha provisória do dono.
 2. **Por arquivo**: copie `data/exemplo/cardapio.json` para `data/<slug>/cardapio.json`, edite
    e rode `python seed.py data/<slug>/cardapio.json`, depois `flask create-admin <slug> <usuario>`.
@@ -61,8 +61,7 @@ telefone; cardápio, estoque, fotos e visual do site; entrega; promoções, cupo
 avisos; motoboys e comandas; contas, equipe e custos; relatórios (fechamento, lucro, curva ABC,
 pagamentos, clientes, entregas, cancelados) com exportação CSV; usuários dono e funcionário.
 
-**Painel da plataforma**: cria lojas, define o plano (Essencial ou Completo, ver
-`app/services/plans.py`), suspende lojas e redefine a senha do dono.
+**Painel da plataforma**: cria lojas, suspende e reativa lojas e redefine a senha do dono.
 
 **Segurança**: senhas só como hash, bloqueio após senhas erradas, CSRF em todo formulário, cada
 usuário acessa só a própria loja, e preços sempre recalculados no servidor.

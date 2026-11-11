@@ -14,9 +14,9 @@
 <h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
-  {% for k, name, hint, feature in kinds %}
+  {% for k, name, hint in kinds %}
   <a href="{{ url_for('admin.reports', tipo=k, inicio=start.isoformat() if k != 'fechamento' else None, fim=end.isoformat() if k != 'fechamento' else None, dia=end.isoformat() if k == 'fechamento' else None) }}"
-     class="{{ 'cur' if k == kind }} {{ 'locked' if feature and not has_feature(feature) }}" {{ 'aria-current=page' if k == kind }}>
+     class="{{ 'cur' if k == kind }}" {{ 'aria-current=page' if k == kind }}>
     <b>{{ name }}</b><small>{{ hint }}</small>
   </a>
   {% endfor %}
@@ -49,20 +49,12 @@
 
 <div class="report-head">
   <h2 class="period-title">{{ kind_name }} · {{ period }}</h2>
-  {% if not locked %}
-  <div class="no-print report-actions">
+    <div class="no-print report-actions">
     <a class="button ghost small" href="{{ url_for('admin.reports', formato='csv', **args) }}">Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
   </div>
-  {% endif %}
+  
 </div>
 
-{% if locked %}
-<section class="card">
-  <p><b>Este relatório não faz parte do seu plano.</b></p>
-  <p class="hint">Ele aparece num plano maior. Os outros relatórios continuam liberados.</p>
-</section>
-{% else %}
 {% include "admin/reports/" ~ kind ~ ".html" %}
-{% endif %}
 {% endblock %}

@@ -1,4 +1,4 @@
-"""Painel da plataforma (/plataforma/): nova pizzaria, planos e suspensão. O dono da loja não entra aqui."""
+"""Painel da plataforma (/plataforma/): nova pizzaria e suspensão. O dono da loja não entra aqui."""
 import re
 
 import pytest
@@ -27,7 +27,7 @@ def platform(app):
 
 
 def new_store(client, **over):
-    data = {"name": "Pizzaria do João", "slug": "", "whatsapp": "5511988887777", "plan": "completo",
+    data = {"name": "Pizzaria do João", "slug": "", "whatsapp": "5511988887777",
             "owner_username": "dono", "copy_from": ""}
     data.update(over)
     return client.post("/plataforma/lojas/nova", data=data)
@@ -70,7 +70,7 @@ def test_new_store_with_copied_menu_and_owner_login(platform, client, tenant):
     assert r.status_code == 200
     html = r.get_data(as_text=True)
     t = Tenant.query.filter_by(slug="pizzaria-do-joao").one()
-    assert (t.plan, t.active, t.whatsapp) == ("completo", True, "5511988887777")
+    assert (t.active, t.whatsapp) == (True, "5511988887777")
     assert Category.query.filter_by(tenant_id=t.id).count() == Category.query.filter_by(tenant_id=tenant.id).count()
     assert Product.query.filter_by(tenant_id=t.id).count() == Product.query.filter_by(tenant_id=tenant.id).count()
     joao_prices = sorted(float(v.price) for v in ProductVariant.query.join(Product).filter(Product.tenant_id == t.id))
@@ -139,51 +139,21 @@ def test_open_store_panel_as_owner(platform):
     assert platform.get("/joao/admin/").status_code == 200
 
 
-# ---------- planos ----------
+# ---------- situação da loja ----------
 
-def set_plan(platform, tenant, plan, active="1"):
-    platform.post(f"/plataforma/lojas/{tenant.id}", data={"plan": plan, "active": active, "platform_notes": "vence dia 10"})
+def set_status(platform, tenant, active="1"):
+    platform.post(f"/plataforma/lojas/{tenant.id}", data={"active": active, "platform_notes": "vence dia 10"})
     db.session.expire_all()
-
-
-def test_essential_plan_hides_complete_features(platform, panel, tenant, app):
-    promo(tenant)
-    db.session.add(LoyaltyProgram(tenant_id=tenant.id, name="Promocional", goal=10, active=True,
-                                  reward_category_id=Category.query.filter_by(slug="premium").one().id))
-    tenant.first_order_enabled = True
-    db.session.commit()
-    set_plan(platform, tenant, "essencial")
-    assert (tenant.plan, tenant.platform_notes) == ("essencial", "vence dia 10")
-
-    # painel da loja: abas somem e as telas voltam para o Início
-    home = panel.get("/demo/admin/").get_data(as_text=True)
-    assert ">Promoções<" not in home and ">Fidelidade<" not in home and ">Avisos<" not in home
-    for path in ("/demo/admin/promocoes", "/demo/admin/fidelidade", "/demo/admin/avisos"):
-        assert panel.get(path).headers["Location"].endswith("/demo/admin/")
-
-    # site: sem promoção, sem cadastro, sem app
-    with app.test_request_context():
-        d = data_from_db(tenant, "/x", {})
-    assert d["promotions"] == [] and d["loyalty"] == [] and d["first_order"] is None
-    assert d["account_url"] == "" and d["app"] is False and d["push_key"] == ""
-    assert panel.post("/demo/api/conta/cadastro", json={"name": "Ana", "phone": "11999990000", "pin": "482913"}).status_code == 404
-    assert push.send(tenant, [object()], "t", "b", "/") == 0
-
-    # volta para o Completo: tudo reaparece (nada foi apagado)
-    set_plan(platform, tenant, "completo")
-    with app.test_request_context():
-        d = data_from_db(tenant, "/x", {})
-    assert d["promotions"] and d["first_order"] and d["account_url"] and d["app"] is True
-
 
 # ---------- suspensão ----------
 
 def test_suspended_store_is_off_the_air(platform, panel, tenant):
-    set_plan(platform, tenant, "completo", active="0")
+    set_status(platform, tenant, active="0")
+    assert tenant.platform_notes == "vence dia 10"
     r = panel.get("/demo/")
     assert r.status_code == 503 and "fora do ar" in r.get_data(as_text=True)
     assert panel.post("/demo/api/pedido", json={}).status_code == 503
     assert panel.get("/demo/admin/").status_code == 503
     assert "Suspensa" in platform.get("/plataforma/").get_data(as_text=True)
-    set_plan(platform, tenant, "completo", active="1")
+    set_status(platform, tenant, active="1")
     assert panel.get("/demo/").status_code == 200

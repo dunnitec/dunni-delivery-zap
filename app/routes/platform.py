@@ -1,4 +1,4 @@
-"""Painel da plataforma (/plataforma/): quem vende o sistema cria pizzarias, muda o plano e suspende.
+"""Painel da plataforma (/plataforma/): quem vende o sistema cria pizzarias, suspende lojas.
 
 O dono da pizzaria não tem acesso: o login é outro (PlatformAdmin, criado com `flask create-platform-admin`).
 """
@@ -11,7 +11,6 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.extensions import db
 from app.models import MIN_PASSWORD_LENGTH, SOLD_STATUSES, AdminUser, Order, PlatformAdmin, Tenant, utcnow
-from app.services.plans import FEATURES, PLANS
 from app.services.tenant_setup import SetupError, create_tenant, reset_owner_password
 from app.services.throttle import admin_logins
 
@@ -44,7 +43,7 @@ def _no_cache(response):
 
 @platform_bp.context_processor
 def _template_context():
-    return {"me": g.get("platform_admin"), "plans": PLANS, "features": FEATURES}
+    return {"me": g.get("platform_admin")}
 
 
 def _tenant_or_404(tenant_id):
@@ -130,7 +129,7 @@ def tenant_new():
         form = request.form
         source = db.session.get(Tenant, int(form["copy_from"])) if form.get("copy_from", "").isdigit() else None
         try:
-            tenant, password = create_tenant(form.get("name"), form.get("slug"), form.get("whatsapp"), form.get("plan"),
+            tenant, password = create_tenant(form.get("name"), form.get("slug"), form.get("whatsapp"),
                                              form.get("owner_username"), copy_from=source)
         except SetupError as e:
             db.session.rollback()
@@ -147,13 +146,10 @@ def tenant_edit(tenant_id):
     tenant = _tenant_or_404(tenant_id)
     if request.method == "POST":
         form = request.form
-        if form.get("plan") in PLANS:
-            tenant.plan = form["plan"]
         tenant.active = form.get("active") == "1"
         tenant.platform_notes = form.get("platform_notes", "").strip()[:4000] or None
         db.session.commit()
-        flash(f"{tenant.name}: {'no ar' if tenant.active else 'SUSPENSA (site e painel fora do ar)'}, "
-              f"plano {PLANS[tenant.plan]['name']}.", "ok")
+        flash(f"{tenant.name}: {'no ar' if tenant.active else 'SUSPENSA (site e painel fora do ar)'}.", "ok")
         return redirect(url_for("platform.tenant_edit", tenant_id=tenant.id))
     owners = AdminUser.query.filter_by(tenant_id=tenant.id).order_by(AdminUser.role, AdminUser.username).all()
     return render_template("platform/edit.html", t=tenant, users=owners)

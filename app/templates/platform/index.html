@@ -13,7 +13,6 @@
     <h2><a href="{{ url_for('platform.tenant_edit', tenant_id=r.t.id) }}">{{ r.t.name }}</a></h2>
     <p class="hint">
       <a href="{{ url_for('public.menu', slug=r.t.slug) }}" target="_blank" rel="noopener">/{{ r.t.slug }}/ ↗</a>
-      · Plano <b>{{ plans[r.t.plan].name if r.t.plan in plans else r.t.plan }}</b>
       · {% if r.t.active %}<span class="ok-txt">No ar</span>{% else %}<b class="err-txt">Suspensa</b>{% endif %}
     </p>
   </div>

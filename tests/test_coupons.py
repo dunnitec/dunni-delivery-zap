@@ -187,19 +187,6 @@ def test_staff_cannot_open_coupons(client, tenant):
     login(client, username="caixa")
     assert client.get("/demo/admin/cupons").status_code == 403
 
-
-def test_plan_without_promos_blocks_coupons(client, panel, tenant, open_store):
-    make(tenant)
-    tenant.plan = "essencial"
-    db.session.commit()
-    from app.services.plans import has
-    if has(tenant, "promocoes"):
-        pytest.skip("plano essencial tem promoções")
-    assert send(client).status_code == 400
-    assert data_from_db(tenant, "/x", {})["coupons"] == []
-    assert panel.get("/demo/admin/cupons").status_code == 302
-
-
 # ---------- cupom x desconto do 1º pedido: não juntam, vale o maior ----------
 
 def first_order_account(client, tenant, percent):
