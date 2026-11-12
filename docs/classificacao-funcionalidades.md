@@ -3,7 +3,7 @@
 Base: [levantamento-funcionalidades.md](levantamento-funcionalidades.md) (155 funcionalidades). Esta classificação cruza **o que o mercado oferece** (pesquisa em sites e páginas de produto de concorrentes), **o que o único cliente real pediu** (histórico do projeto) e **o impacto na operação de uma pizzaria**.
 
 > **Atualização (12/11/2026):** as decisões de produto em [decisoes-produto.md](decisoes-produto.md) mudam parte desta
-> classificação (público = qualquer delivery, aviso por WhatsApp, gestão financeira, frete por km e motoboys ficam).
+> classificação (público = qualquer delivery; gestão financeira, frete por km e motoboys ficam; WhatsApp continua gratuito, sem API).
 > Esta página continua sendo a leitura do mercado feita antes dessas decisões.
 
 ## 1. Resumo

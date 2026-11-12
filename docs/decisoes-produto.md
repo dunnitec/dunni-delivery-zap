@@ -4,33 +4,41 @@ Registro das decisões tomadas sobre o escopo do produto. Elas **valem por cima*
 [classificacao-funcionalidades.md](classificacao-funcionalidades.md), que continua sendo a leitura do mercado
 feita antes das decisões.
 
-Data: 12/11/2026.
+Data: 12/11/2026 (D2 revista no mesmo dia).
 
 ## 1. Decisões
 
 | # | Pergunta | Decisão | Efeito na classificação |
 |---|---|---|---|
 | D1 | Público-alvo | **Qualquer delivery** (pizzaria, lanchonete, açaí, restaurante, doceria) | S-17, S-18 e P-29 sobem de Opcional para **Relevante**. Os tipos de loja ficam. |
-| D2 | Canal para avisar o cliente | **WhatsApp**, pela tecnologia oficial e atual do mercado (seção 2) | Aviso de status (P-14) vira **Essencial**, agora por WhatsApp. O bloco de Web Push (S-34, P-42, P-43) passa a ser **substituído** por WhatsApp. |
+| D2 | Canal para avisar o cliente | **WhatsApp gratuito, como já funciona hoje** (links wa.me). **Sem a API paga da Meta.** Os avisos automáticos continuam pelo Web Push. | Nenhuma mudança na classificação. Ver seção 2. |
 | D3 | Gestão financeira | **Fica**. Agrega na decisão do cliente de contratar | P-55 e P-64 a P-72 sobem de Opcional para **Relevante** (diferencial de venda). |
 | D4 | Frete por km | **Fica**. É mais certeiro que o frete por bairro | Sem mudança: S-23, P-46 a P-49 e X-03 continuam como estão. |
 | D5 | Entregas e motoboys | **Ficam** | Sem mudança: P-17 a P-21 continuam Relevantes. |
 | D6 | Repositório | **Privado**: `dunnitec/dunni-delivery` é o único repositório do produto | — |
 
-### Itens afetados pela D2 (WhatsApp no lugar do push)
+## 2. WhatsApp: decisão final (D2)
 
-| ID | Hoje | Depois |
+**Decisão:** não usar a API oficial da Meta. O sistema continua com o WhatsApp **gratuito**, do jeito que já funciona:
+
+| Situação | Como funciona hoje | Custo |
 |---|---|---|
-| S-32 | Acompanhamento por link | Continua. O link passa a ir na mensagem de WhatsApp. |
-| S-33 | App instalável (PWA) | A decidir. Sem o push, o PWA perde o principal motivo de existir. |
-| S-34 | Avisos por Web Push | Sai, substituído pelo WhatsApp. |
-| P-13 | "Avisar que está pronto" (push + abre o WhatsApp do cliente) | Vira mensagem automática de WhatsApp. |
-| P-14 | Aviso automático a cada mudança do pedido (push) | **Essencial**, por WhatsApp (modelo de utilidade). |
-| P-42 | Campanhas de push agendadas | Vira campanha por WhatsApp (modelo de marketing, mais caro, ver seção 2). |
-| P-43 | Agendador interno das campanhas | Continua, agora disparando WhatsApp. |
-| P-88 | Ícone do app no celular | Segue a decisão sobre o PWA (S-33). |
+| Cliente envia o pedido | O site grava o pedido e abre o WhatsApp da loja com a mensagem pronta (link `wa.me`). O cliente toca em Enviar. | Grátis |
+| Loja avisa "pedido pronto" (retirada) | No painel, o botão abre o WhatsApp do cliente com a mensagem pronta. Quem atende toca em Enviar. | Grátis |
+| Avisos automáticos (confirmado, saiu, cancelado, Pix recebido, fidelidade, campanhas) | Web Push no celular de quem ativou os avisos no site. | Grátis |
 
-## 2. WhatsApp: precisa de API? É pago?
+**O que isso significa na prática:**
+- Nenhuma mensagem de WhatsApp sai **sozinha**. Toda mensagem por `wa.me` depende de alguém tocar em Enviar (o cliente ou quem atende).
+- O único aviso **automático** gratuito é o Web Push. No iPhone ele só funciona com o site instalado na tela de início.
+- Não usar APIs não oficiais (Z-API, Evolution API e similares) para automatizar o WhatsApp de graça: elas vão contra
+  os termos da Meta e podem levar ao banimento do número da loja (seção 2.1 do estudo abaixo).
+- Se no futuro o produto precisar de aviso automático por WhatsApp, o estudo abaixo mostra o caminho e o custo.
+
+## 2A. Estudo de referência: API oficial do WhatsApp (não adotada)
+
+Mantido para consulta, caso a decisão seja revista.
+
+### Precisa de API? É pago?
 
 **Resposta curta:** sim, precisa da **API oficial da Meta (WhatsApp Business Platform / Cloud API)**, e ela é
 **paga por mensagem enviada**. Não há mensalidade da Meta. O custo para um delivery é baixo porque os avisos de
@@ -79,7 +87,7 @@ os modelos (aviso de pedido é utilidade, não marketing) e usar marketing com m
 Quem paga a Meta: cada loja tem sua conta (WABA) com cartão cadastrado, ou o Dunni Delivery centraliza e repassa no preço.
 Essa escolha é comercial e precisa ser decidida antes de implementar.
 
-### 2.6. Pendências para decidir antes de implementar
+### 2.6. Pendências se a API for adotada no futuro
 1. Integração direta com a Meta ou via BSP.
 2. Quem paga as mensagens: a loja direto à Meta ou o Dunni Delivery repassando.
 3. Quais avisos automáticos cada loja recebe por padrão.
