@@ -97,7 +97,8 @@ def test_site_page_has_new_header_and_cart_bar(client, tenant):
     db.session.commit()
     html = client.get("/demo/").get_data(as_text=True)
     assert 'class="brand"' in html and "A melhor pizzaria da" in html and 'id="mbar-count"' in html
-    assert 'id="catsel"' in html and 'id="cats"' in html  # o script do cardápio continua achando os pontos de montagem
+    # o script do cardápio acha os pontos de montagem: categorias (lateral e chips), cardápio e comanda
+    assert 'id="nav"' in html and 'id="chips"' in html and 'id="cats"' in html and 'id="ticket"' in html
 
 
 def test_panel_pages_show_look_fields(panel):

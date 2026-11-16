@@ -50,7 +50,7 @@ def test_site_options_saved_from_panel(panel, tenant):
                     "show_infobar": False, "flavor_photos": False, "offer_drink": False, "ask_more": False}
     html = panel.get("/demo/").get_data(as_text=True)
     assert 'class="layout-lista theme-escuro"' in html and "--red:#1e88e5" in html
-    assert '<label class="filter" hidden>' in html and '<div class="infobar" hidden>' in html
+    assert '<label class="filter" hidden>' in html and '<div class="wrap infobar" hidden>' in html
     panel.post("/demo/admin/visual/site", data={"reset": "1"})
     assert options(db.session.get(Tenant, tenant.id)) == DEFAULTS
 
@@ -68,7 +68,7 @@ def test_light_theme_and_font(panel, tenant):
                                                 "show_filter": "on", "flavor_photos": "on", "layout": "grade"})
     html = panel.get("/demo/").get_data(as_text=True)
     assert "theme-claro" in html and "family=Lobster" in html and '.brand-name{font-family:"Lobster"' in html
-    assert '<div class="infobar">' in html
+    assert '<div class="wrap infobar">' in html
     assert panel.get("/demo/admin/visual").status_code == 200
 
 
