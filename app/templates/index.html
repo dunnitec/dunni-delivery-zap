@@ -65,12 +65,15 @@
   <div id="acc-card"></div>
 </div>
 
-<nav class="chips" id="chips" aria-label="Categorias"></nav>
 <div class="wrap page">
-  <nav class="nav" id="nav" aria-label="Categorias"></nav>
   <main class="main">
-    <label class="filter"{% if not d.site.show_filter %} hidden{% endif %}><span class="sr">Buscar no cardápio</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Buscar sabor ou item" oninput="filterMenu()"></label>
-    <p class="no-hit" id="no-hit" hidden>Nada encontrado com esse nome. Tente outra palavra.</p>
+    {# como no iFood: busca no cardápio e, ao lado, o seletor de categorias; fica preso no topo ao rolar #}
+    <div class="menu-bar" id="menu-bar">
+      <label class="filter"{% if not d.site.show_filter %} hidden{% endif %}><span class="sr">Buscar no cardápio</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Buscar no cardápio" autocomplete="off" enterkeyhint="search" oninput="filterMenu()"></label>
+      <label class="cat-pick"><span class="sr">Ir para a categoria</span><select id="cat-sel" onchange="pickCat(this.value)"><option value="">Categorias</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+    </div>
+    <p class="search-info" id="search-info" role="status" aria-live="polite" hidden></p>
+    <div class="no-hit" id="no-hit" hidden><b>Nada encontrado no cardápio</b><span>Confira o nome ou procure por outra palavra, como um ingrediente.</span><button type="button" onclick="clearSearch()">Limpar a busca</button></div>
     <div id="cats"><div id="daily"></div></div>
   </main>
   <aside class="side" aria-label="Seu pedido"><div class="ticket" id="ticket"></div></aside>

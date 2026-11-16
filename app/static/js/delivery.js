@@ -99,6 +99,9 @@ document.addEventListener("click",e=>{const p=$("#pop-h");if(p&&!p.hidden&&!e.ta
 /* ---------- cardápio em tabela ---------- */
 const PROMOS=DATA.promotions||[];
 const promoOf=p=>p.variants.find(v=>v.promo);
+// busca sem acento e sem maiúscula: “acai” acha “Açaí”, “calabresa” acha “Calabresa”
+const norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const findText=(c,p,extra)=>esc(norm([p.name,p.description,extra,c.name].filter(Boolean).join(" ")));
 const DAILY=DATA.categories.flatMap(c=>c.products.filter(p=>p.daily&&p.variants.length).map(p=>({c,p,v:p.variants[0]})));
 function comboOf(c){const x=c.combo||{};return {sources:x.sources||[],extras:x.extras||[],choice_label:x.choice_label||"",choice_options:x.choice_options||[]};}
 function lineName(slug){const c=DATA.categories.find(c=>c.slug===slug);return c?c.name.replace(/^Pizzas? /i,""):slug;}
@@ -119,7 +122,7 @@ const CATS=[]; // seções visíveis: {slug, name, count}
   const box=$("#cats");let html="";
   if(DAILY.length){
     CATS.push({slug:"hoje",name:"Só hoje",count:DAILY.length});
-    html+=`<section class="cat" id="cat-hoje" data-slug="hoje" aria-labelledby="h-hoje"><div class="cat-h"><div><h2 id="h-hoje">Só hoje</h2><p>Itens que valem só neste dia da semana. Um toque põe no pedido.</p></div></div><div class="tw"><table><thead><tr><th scope="col">Item</th><th scope="col">Preço</th></tr></thead><tbody>${DAILY.map(({c,p,v})=>`<tr data-name="${esc(p.name.toLowerCase())}">${itemCell(c,p,v.label,p.description)}${priceBtn(c,p,v.label,' data-daily="1"')}</tr>`).join("")}</tbody></table></div></section>`;
+    html+=`<section class="cat" id="cat-hoje" data-slug="hoje" aria-labelledby="h-hoje"><div class="cat-h"><div><h2 id="h-hoje">Só hoje</h2><p>Itens que valem só neste dia da semana. Um toque põe no pedido.</p></div></div><div class="tw"><table><thead><tr><th scope="col">Item</th><th scope="col">Preço</th></tr></thead><tbody>${DAILY.map(({c,p,v})=>`<tr data-name="${findText(c,p,"so hoje")}">${itemCell(c,p,v.label,p.description)}${priceBtn(c,p,v.label,' data-daily="1"')}</tr>`).join("")}</tbody></table></div></section>`;
   }
   DATA.categories.forEach(c=>{
     const items=c.products.filter(p=>!p.daily&&p.variants.length);if(!items.length)return;
@@ -128,35 +131,49 @@ const CATS=[]; // seções visíveis: {slug, name, count}
     if(c.kind==="metro"){
       const p=items[0],v=p.variants[0],ex=comboOf(c).extras;
       sub=comboNote(c);head=`<th scope="col">Combo</th><th scope="col">Preço</th>`;
-      rows=`<tr data-name="${esc(p.name.toLowerCase())}">${itemCell(c,p,v.label,(p.description||"")+(ex.length?` Acompanha: ${ex.join(", ")}.`:""))}${priceBtn(c,p,v.label)}</tr>`;
+      rows=`<tr data-name="${findText(c,p,ex.join(" "))}">${itemCell(c,p,v.label,(p.description||"")+(ex.length?` Acompanha: ${ex.join(", ")}.`:""))}${priceBtn(c,p,v.label)}</tr>`;
     } else if(c.kind==="bebida"){
       sub="Toque no preço para pôr no pedido.";head=`<th scope="col">Bebida</th><th scope="col">Preço</th>`;
-      rows=items.flatMap(p=>p.variants.map(v=>`<tr data-name="${esc(p.name.toLowerCase())}">${itemCell(c,{...p,variants:[v]},v.label,v.label!=="Único"?v.label:p.description)}${priceBtn(c,p,v.label)}</tr>`)).join("");
+      rows=items.flatMap(p=>p.variants.map(v=>`<tr data-name="${findText(c,p,v.label)}">${itemCell(c,{...p,variants:[v]},v.label,v.label!=="Único"?v.label:p.description)}${priceBtn(c,p,v.label)}</tr>`)).join("");
     } else {
       const labels=[...new Set(items.flatMap(p=>p.variants.map(v=>v.label)))];
       sub=c.subtitle||(isPizzaKind(c.kind)?"Toque no preço do tamanho. Dá para fazer meio a meio e escolher a borda.":c.kind==="montar"?"Toque no tamanho para escolher os complementos.":"Toque no preço para montar o item.");
       head=`<th scope="col">${isPizzaKind(c.kind)?"Sabor":"Item"}</th>${labels.map(colHead).join("")}`;
-      rows=items.map(p=>`<tr data-name="${esc((p.name+" "+(p.description||"")).toLowerCase())}">${itemCell(c,p,labels[0],p.description)}${labels.map(l=>priceBtn(c,p,l)).join("")}</tr>`).join("");
+      rows=items.map(p=>`<tr data-name="${findText(c,p)}">${itemCell(c,p,labels[0],p.description)}${labels.map(l=>priceBtn(c,p,l)).join("")}</tr>`).join("");
     }
     html+=`<section class="cat${c.banner?" has-photo":""}" id="cat-${c.slug}" data-slug="${c.slug}" aria-labelledby="h-${c.slug}"><div class="cat-h"><div><h2 id="h-${c.slug}">${esc(c.name)}</h2><p>${esc(sub)}</p></div>${c.banner?`<img class="cat-photo" src="${esc(c.banner)}" alt="" loading="lazy">`:""}</div><div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
   });
   box.insertAdjacentHTML("beforeend",html);
-  const links=CATS.map(x=>`<a href="#cat-${x.slug}" data-go="${x.slug}">${esc(x.name)} <small>${x.count}</small></a>`).join("");
-  $("#nav").insertAdjacentHTML("beforeend",links);
-  $("#chips").innerHTML=CATS.map(x=>`<a href="#cat-${x.slug}" data-go="${x.slug}">${esc(x.name.replace(/^Pizzas? /i,""))}</a>`).join("");
-  const all=[...document.querySelectorAll("[data-go]")];
+  $("#cat-sel").insertAdjacentHTML("beforeend",CATS.map(x=>`<option value="${x.slug}">${esc(x.name)} (${x.count})</option>`).join(""));
+  // ao rolar, o seletor mostra a categoria que está na tela (como no iFood)
   if("IntersectionObserver" in window){
-    const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)all.forEach(a=>a.classList.toggle("on",a.dataset.go===en.target.dataset.slug));}),{rootMargin:"-20% 0px -70% 0px"});
+    const sel=$("#cat-sel");
+    const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!$("#q").value.trim()&&!PICKING)sel.value=en.target.dataset.slug;}),{rootMargin:"-25% 0px -70% 0px"});
     document.querySelectorAll(".cat").forEach(s=>spy.observe(s));
   }
 })();
+let PICKING=false; // rolagem disparada pelo seletor: o espião não troca a categoria no meio do caminho
+function pickCat(slug){
+  if(!slug)return;
+  if($("#q").value.trim())clearSearch(true);
+  const el=document.getElementById("cat-"+slug);if(!el)return;
+  PICKING=true;el.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  $("#cat-sel").value=slug;setTimeout(()=>{PICKING=false;},900);
+  const h=el.querySelector("h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
+}
 function goCat(slug){const el=document.getElementById("cat-"+slug);if(el)el.scrollIntoView({behavior:"smooth"});}
 function filterMenu(){
-  const qi=$("#q");if(!qi)return;const q=qi.value.trim().toLowerCase();
-  document.querySelectorAll("#cats tbody tr").forEach(tr=>{tr.hidden=!!q&&!tr.dataset.name.includes(q);});
-  document.querySelectorAll("#cats .cat").forEach(s=>{s.hidden=!!q&&![...s.querySelectorAll("tbody tr")].some(r=>!r.hidden);});
-  const none=$("#no-hit");if(none)none.hidden=!q||[...document.querySelectorAll("#cats .cat")].some(s=>!s.hidden);
+  const qi=$("#q");if(!qi)return;
+  const words=norm(qi.value).trim().split(/\s+/).filter(Boolean),q=words.length>0;
+  let hits=0;
+  document.querySelectorAll("#cats tbody tr").forEach(tr=>{const ok=!q||words.every(w=>tr.dataset.name.includes(w));tr.hidden=!ok;if(ok)hits++;});
+  document.querySelectorAll("#cats .cat").forEach(s=>{s.hidden=q&&![...s.querySelectorAll("tbody tr")].some(r=>!r.hidden);});
+  const info=$("#search-info"),none=$("#no-hit");
+  info.hidden=!q||!hits;info.textContent=q&&hits?`${hits} ${hits===1?"item encontrado":"itens encontrados"} para “${qi.value.trim()}”`:"";
+  none.hidden=!q||hits>0;
+  if(q){$("#cat-sel").value="";const bar=$("#menu-bar");if(bar.getBoundingClientRect().top<0||window.scrollY>bar.offsetTop)window.scrollTo({top:Math.max(0,$(".main").offsetTop-8)});}
 }
+function clearSearch(keepFocus){const qi=$("#q");qi.value="";filterMenu();if(!keepFocus)qi.focus();}
 $("#cats").addEventListener("click",e=>{
   const b=e.target.closest(".pb");if(!b)return;
   const c=DATA.categories.find(x=>x.id===+b.dataset.c),p=c.products.find(x=>x.id===+b.dataset.p),v=p.variants.find(x=>x.label===b.dataset.s);
