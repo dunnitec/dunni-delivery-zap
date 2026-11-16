@@ -77,11 +77,15 @@ def test_delete_category_returns_to_overview(panel):
     assert r.headers["Location"].endswith("/demo/admin/cardapio")
 
 
-def test_tabs_are_fewer_and_plain(panel):
+def test_menu_is_grouped_and_plain(panel):
     html = panel.get("/demo/admin/pedidos").get_data(as_text=True)
-    for label in ("Pedidos", "Estoque", "Cardápio", "Aparência", "Conta"):
-        assert f">{label}" in html
-    assert ">Fotos</a>" not in html and ">Usuários</a>" not in html and ">Senha</a>" not in html
+    # 5 grupos no menu lateral, com nomes que dizem o que cada tela faz
+    for group in ("Operação", "Cardápio", "Promoções e clientes", "Financeiro", "Configurações"):
+        assert f">{group}</p>" in html
+    for label in ("Pedidos", "Esgotados", "Itens e preços", "Taxas de entrega", "Aparência do site", "Usuários e senha"):
+        assert f">{label}</span>" in html
+    assert 'aria-current="page"' in html and "<b>Pedidos</b>" in html  # tela atual marcada no menu e na trilha
+    assert ">Estoque<" not in html and ">Entrega</span>" not in html  # nomes antigos que confundiam
 
 
 def test_staff_tabs(client, tenant):
@@ -90,4 +94,4 @@ def test_staff_tabs(client, tenant):
     db.session.commit()
     login(client, username="caixa")
     html = client.get("/demo/admin/pedidos").get_data(as_text=True)
-    assert ">Minha senha" in html and ">Cardápio" not in html
+    assert ">Minha senha" in html and ">Itens e preços" not in html and ">Financeiro<" not in html

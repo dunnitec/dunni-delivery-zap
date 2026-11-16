@@ -127,8 +127,13 @@ def _no_cache(response):
 @admin_bp.context_processor
 def _template_context():
     pending = Order.query.filter_by(tenant_id=g.tenant.id, status="pendente").count() if g.admin else 0
+    # itens fora do site (aba Esgotados): contador no menu lateral
+    sold_out = (Product.query.filter_by(tenant_id=g.tenant.id, active=False).count()
+                + Border.query.filter_by(tenant_id=g.tenant.id, active=False).count()
+                + Addon.query.filter_by(tenant_id=g.tenant.id, active=False).count()) if g.admin else 0
     return {"tenant": g.tenant, "admin": g.admin, "store_open": is_open(g.tenant),
-            "is_owner": bool(g.admin and g.admin.role == "dono"), "pending_count": pending, "kinds": KINDS,
+            "is_owner": bool(g.admin and g.admin.role == "dono"), "pending_count": pending,
+            "sold_out_count": sold_out, "kinds": KINDS,
             "biz": biz(g.tenant), "kind_order": kind_order(g.tenant), "business_types": BUSINESS_TYPES,
             "wait_text": wait_text}
 

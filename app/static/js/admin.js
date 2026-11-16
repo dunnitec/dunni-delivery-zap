@@ -241,7 +241,7 @@
       if (r.redirected) { status.textContent = "Sessão expirada: entre de novo para continuar recebendo pedidos."; return; }
       if (!r.ok) { status.textContent = "Sem conexão com o servidor. Tentando de novo…"; return; } // ex.: site sendo atualizado
       const data = await r.json();
-      document.querySelectorAll(".tabs .badge").forEach((b) => { b.textContent = data.pending; b.hidden = !data.pending; });
+      document.querySelectorAll("[data-pending]").forEach((b) => { b.textContent = data.pending; b.hidden = !data.pending; });
       if (data.new.length) {
         latest = data.latest;
         const last = data.new[data.new.length - 1];
@@ -275,15 +275,20 @@
 /* Aberta/fechada no topo do painel: acompanha a loja sem recarregar (outra aba, outro celular ou o horário virando). */
 (function () {
   "use strict";
-  const pill = document.querySelector(".pill[data-status]");
+  const pills = [...document.querySelectorAll(".pill[data-status]")];  // menu lateral e barra do topo (celular)
+  const pill = pills[0];
   if (!pill) return;
   const card = document.querySelector(".store-now[data-open]");
   async function check() {
     try {
       const r = await fetch(pill.dataset.status, { credentials: "same-origin", cache: "no-store" });
       const open = (await r.json()).open;
-      pill.classList.toggle("on", open); pill.classList.toggle("off", !open);
-      pill.textContent = open ? "Aberta" : "Fechada";
+      pills.forEach((p) => {
+        p.classList.toggle("on", open); p.classList.toggle("off", !open);
+        p.classList.toggle("is-open", open); p.classList.toggle("is-closed", !open);
+        const t = p.querySelector(".pill-txt") || p;
+        t.textContent = open ? "Aberta" : "Fechada";
+      });
       // a tela Início mostra o botão certo (Abrir/Fechar): se mudou, recarrega ela
       if (card && card.dataset.open !== (open ? "1" : "0")) location.reload();
     } catch (e) { /* sem conexão: tenta de novo na próxima */ }
@@ -313,3 +318,23 @@ document.addEventListener("click", (e) => {
     headers: { "X-CSRFToken": meta ? meta.content : "", "X-Requested-With": "fetch" } })
     .then((r) => { if (r.ok) setTimeout(() => location.reload(), 1500); });
 });
+
+/* Menu lateral no celular: abre como gaveta (botão Menu), fecha no X, no fundo escuro ou no Esc. */
+(function () {
+  "use strict";
+  const side = document.getElementById("side");
+  const scrim = document.querySelector(".scrim");
+  if (!side || !scrim) return;
+  let last = null;
+  function open() { last = document.activeElement; side.classList.add("open"); scrim.hidden = false; document.body.classList.add("lock");
+    document.querySelectorAll("[data-drawer=open][aria-expanded]").forEach((b) => b.setAttribute("aria-expanded", "true"));
+    const first = side.querySelector(".side-close"); if (first) first.focus(); }
+  function close() { side.classList.remove("open"); scrim.hidden = true; document.body.classList.remove("lock");
+    document.querySelectorAll("[data-drawer=open][aria-expanded]").forEach((b) => b.setAttribute("aria-expanded", "false"));
+    if (last && last.focus) last.focus(); }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-drawer]"); if (!b) return;
+    if (b.dataset.drawer === "open") open(); else close();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) close(); });
+})();
