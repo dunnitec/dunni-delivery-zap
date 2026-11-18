@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Layout 2 · Vitrine — Pizzaria Modelo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Layout 2 — “Vitrine”: a cara de app das plataformas. Topo vermelho com a marca grande,
+   categorias em ícones redondos, banner da promoção, cupom em ticket e grade de fotos grandes. */
+:root { --display: "Bricolage Grotesque", "Onest", sans-serif; --r: 18px; }
+body { background: #fff; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+.hero { background: var(--red); color: #fff; padding: 14px 0 64px; }
+.hero-top { display: flex; align-items: center; gap: 10px; }
+.where { display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .16); border: 0; color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; }
+.where svg { width: 16px; height: 16px; }
+.hero-top .acc { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: #fff; display: grid; place-items: center; }
+.hero-top .acc svg { width: 20px; height: 20px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 76px); line-height: .92; letter-spacing: -.035em; margin: 34px 0 10px; max-width: 12ch; }
+.hero-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14.5px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 13.5px; }
+.pill.open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.pill.soft { background: rgba(255, 255, 255, .16); color: #fff; font-weight: 500; }
+
+.search { margin-top: -26px; position: relative; z-index: 2; }
+.search label { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; height: 54px; padding: 0 18px; box-shadow: 0 8px 26px rgba(120, 10, 20, .14); }
+.search svg { width: 20px; height: 20px; color: var(--red); flex: none; }
+.search input { flex: 1; border: 0; outline: none; font-size: 16px; background: none; }
+
+.rail { display: flex; gap: 18px; overflow-x: auto; padding: 22px 2px 6px; scrollbar-width: none; }
+.rail button { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; border: 0; background: none; width: 84px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.rail .ic { display: block; width: 76px; height: 76px; border-radius: 50%; background: var(--surface); padding: 12px; border: 2.5px solid transparent; transition: border-color .15s; }
+.rail button.on .ic, .rail button:hover .ic { border-color: var(--red); background: var(--red-soft); }
+
+.bnr { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; margin-top: 18px; background: var(--red-soft); border-radius: var(--r); padding: 22px 24px; overflow: hidden; text-align: left; border: 0; width: 100%; }
+.bnr .bt { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(24px, 3.4vw, 34px); line-height: 1; letter-spacing: -.02em; margin: 0 0 6px; color: var(--red-dk); }
+.bnr .bp { display: block; margin: 0 0 14px; color: var(--ink); }
+.bnr .cta { display: inline-block; background: var(--red); color: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 700; }
+.bnr .art { display: block; width: 180px; height: 180px; margin: -30px -40px -50px 0; transform: rotate(-12deg); }
+.bnr .off { font-family: var(--display); font-weight: 800; color: var(--red); font-size: 20px; margin-left: 6px; }
+
+.tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; margin-top: 14px; }
+.ticket { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1.5px dashed #F2A7AE; border-radius: 14px; background: #fff; }
+.ticket::before, .ticket::after { content: ""; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: #fff; border: 1.5px dashed #F2A7AE; }
+.ticket::before { left: -10px; clip-path: inset(0 0 0 50%); }
+.ticket::after { right: -10px; clip-path: inset(0 50% 0 0); }
+.ticket .v { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--red); line-height: 1; min-width: 70px; }
+.ticket div { flex: 1; font-size: 13.5px; color: var(--mute); }
+.ticket div b { display: block; color: var(--ink); font-size: 14.5px; }
+.ticket button { border: 0; background: var(--red); color: #fff; font-weight: 700; border-radius: 999px; padding: 8px 14px; }
+.ticket button.done { background: var(--ok); }
+
+.sec { padding-top: 34px; scroll-margin-top: 20px; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.sec h2 { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: -.02em; margin: 0; }
+.sec-h small { color: var(--mute); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 16px; }
+.card { position: relative; display: flex; flex-direction: column; text-align: left; border: 0; background: none; padding: 0; color: var(--ink); }
+.card .ph { display: block; position: relative; aspect-ratio: 1; border-radius: var(--r); background: var(--surface); padding: 16%; transition: transform .15s; }
+.card:hover .ph { transform: translateY(-2px); }
+.card[data-kind="pizza"] .ph { background: #FFF4E4; }
+.card[data-kind="doce"] .ph { background: #F7EEE8; }
+.card[data-kind="bebida"] .ph { background: #FDECEE; }
+.card[data-kind="montar"] .ph { background: #F3ECF7; }
+.card[data-kind="lanche"] .ph { background: #FFF6DE; }
+.card .plus { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: #fff; font-size: 24px; line-height: 40px; text-align: center; box-shadow: 0 4px 12px rgba(229, 22, 42, .35); }
+.card .badge { position: absolute; left: 10px; top: 10px; background: var(--red); color: #fff; font-weight: 700; font-size: 12.5px; border-radius: 8px; padding: 3px 8px; }
+.card .nm { margin-top: 10px; font-weight: 600; font-size: 15px; line-height: 1.25; }
+.card .ds { margin-top: 2px; color: var(--mute); font-size: 13px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.card .pr { margin-top: 6px; font-weight: 700; font-size: 15.5px; }
+.card .pr small { font-weight: 400; color: var(--mute); font-size: 12.5px; }
+.card .pr.promo { color: var(--ok); }
+
+.today { display: flex; gap: 16px; align-items: center; margin-top: 14px; padding: 14px; border-radius: var(--r); border: 1.5px solid var(--line); background: #fff; text-align: left; width: 100%; }
+.today .art { display: block; width: 84px; height: 84px; border-radius: 14px; background: #FFF6DE; padding: 8px; flex: none; }
+.today div { flex: 1; }
+.today small { color: var(--red-dk); font-weight: 700; font-size: 13px; }
+.today b { display: block; font-size: 16px; }
+.today em { font-style: normal; color: var(--mute); font-size: 13.5px; }
+.today .pr { font-weight: 700; font-size: 17px; }
+
+.foot { margin: 56px 0 120px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; color: var(--mute); font-size: 14px; }
+.foot h3 { font-family: var(--display); color: var(--ink); margin: 0 0 6px; font-size: 18px; }
+.foot p { margin: 2px 0; }
+
+.fab { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 14px; border: 0; border-radius: 999px; background: var(--red); color: #fff; padding: 14px 22px; font-weight: 700; font-size: 15px; box-shadow: 0 10px 28px rgba(229, 22, 42, .35); min-width: min(420px, calc(100% - 32px)); justify-content: space-between; }
+.fab[hidden] { display: none; }
+.fab em { font-style: normal; background: #fff; color: var(--red); border-radius: 999px; min-width: 26px; height: 26px; display: inline-grid; place-items: center; font-size: 13px; }
+.fab-pop { animation: pop .35s ease; }
+@keyframes pop { 40% { transform: translateX(-50%) scale(1.06); } }
+
+/* folha centralizada no computador, de baixo no celular */
+.sheet { justify-content: center; align-items: center; }
+.sheet-panel { width: min(560px, calc(100% - 32px)); height: min(88vh, 860px); border-radius: 22px; transform: translateY(16px); overflow: hidden; }
+.b-head { text-align: center; background: var(--red-soft); border-bottom: 0; }
+.b-head h2 { margin-right: 0; font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -.02em; }
+.b-art { width: 160px; height: 160px; }
+.b-tag.req { background: var(--red); }
+.b-add, .k-send { border-radius: 999px; }
+.toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 60; }
+.toast.on { opacity: 1; }
+
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .sheet { align-items: flex-end; }
+  .sheet-panel { width: 100%; height: 92dvh; border-radius: 22px 22px 0 0; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .hero { padding-bottom: 56px; }
+  .hero h1 { margin-top: 26px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .bnr { padding: 18px; }
+  .bnr .art { width: 120px; height: 120px; margin: -20px -36px -30px 0; }
+  .foot { grid-template-columns: 1fr; }
+  .rail { gap: 12px; }
+  .rail button { width: 74px; }
+  .rail .ic { width: 66px; height: 66px; }
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="hero-top"><button class="where" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="where">Entregar em: escolha o bairro</span></button><button class="acc" type="button" aria-label="Minha conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
+  <h1 id="name"></h1>
+  <div class="hero-line" id="line"></div>
+</div></header>
+
+<div class="wrap">
+  <div class="search"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Buscar</span><input id="q" type="search" placeholder="O que você quer comer hoje?"></label></div>
+  <nav class="rail" id="rail" aria-label="Categorias"></nav>
+  <div id="promo"></div>
+  <div class="tickets" id="tickets"></div>
+  <div id="today"></div>
+  <div id="menu"></div>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<button type="button" class="fab" id="fab" hidden><span><em id="fab-n">0</em> Ver sacola</span><span id="fab-t"></span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet" id="sh-item"><div class="sheet-panel" id="p-item" role="dialog" aria-modal="true" aria-label="Montar item" tabindex="-1"></div></div>
+<div class="sheet" id="sh-bag"><div class="sheet-panel" id="p-bag" role="dialog" aria-modal="true" aria-label="Sacola" tabindex="-1"></div></div>
+
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script>
+const { D, $, esc, money, cats, art, catIcon, newBuild, renderBuilder, Cart, renderLines, renderTotals, renderCheckout, promoOf, dailies, fromPrice, sheet, catById } = M;
+const T = D.tenant;
+document.title = `Layout 2 · Vitrine — ${T.name}`;
+$("#name").textContent = T.name;
+$("#line").innerHTML = `<span class="pill ${D.open ? "open" : ""}">${D.open ? "Aberto agora" : "Fechado"}</span><span class="pill soft">Entrega ${esc(T.eta)}</span><span class="pill soft">Taxa a partir de ${money(D.min_fee)}</span>${D.min_order ? `<span class="pill soft">Pedido mínimo ${money(D.min_order)}</span>` : ""}`;
+$("#rail").innerHTML = cats.map((c) => `<button type="button" data-go="${c.slug}"><span class="ic">${catIcon(c)}</span>${esc(c.name.replace(/^Pizzas /, ""))}</button>`).join("");
+$("#rail").onclick = (e) => { const b = e.target.closest("[data-go]"); if (!b) return; document.querySelectorAll(".rail button").forEach((x) => x.classList.toggle("on", x === b)); document.getElementById("sec-" + b.dataset.go).scrollIntoView({ behavior: "smooth" }); };
+
+const promo = D.promotions[0];
+if (promo) {
+  const c = cats.find((x) => x.slug === promo.category); const p = c.products.find((x) => promoOf(x));
+  $("#promo").innerHTML = `<button type="button" class="bnr" data-c="${c.id}" data-p="${p.id}"><span><span class="bt">${esc(promo.name)}<span class="off">${esc(promo.badge)}</span></span><span class="bp">${esc(promo.message || promo.text)}</span><span class="cta">Pedir agora</span></span><span class="art">${art(c, p)}</span></button>`;
+}
+$("#tickets").innerHTML = [
+  ...D.coupons.map((c) => `<div class="ticket"><span class="v">${c.type === "amount" ? "R$ " + c.value : c.value + "%"}</span><div><b>${esc(c.title)}</b>Código ${esc(c.code)} · mínimo ${money(c.min_order)}</div><button type="button" data-code="${esc(c.code)}">Pegar</button></div>`),
+  D.first_order ? `<div class="ticket"><span class="v">${D.first_order.value}%</span><div><b>${esc(D.first_order.text)}</b>Crie sua conta no site para usar</div><button type="button">Criar conta</button></div>` : "",
+  ...D.loyalty.map((l) => `<div class="ticket"><span class="v">${l.goal}×</span><div><b>Cartão fidelidade</b>Junte ${l.goal} pizzas e ganhe uma grande</div></div>`),
+].join("");
+$("#tickets").onclick = (e) => { const b = e.target.closest("[data-code]"); if (b) { Cart.applyCoupon(b.dataset.code); b.textContent = "Guardado"; b.classList.add("done"); toast("Cupom guardado. O desconto aparece no pagamento."); } };
+$("#today").innerHTML = dailies().map(({ c, p }) => `<button type="button" class="today" data-c="${c.id}" data-p="${p.id}"><span class="art">${art(c, p)}</span><div><small>Só hoje</small><b>${esc(p.name.replace(/^Combo do dia:\s*/, ""))}</b><em>${esc(p.description)}</em></div><span class="pr">${money(fromPrice(p))}</span></button>`).join("");
+
+const priceHtml = (p) => { const pr = promoOf(p), multi = p.variants.length > 1; return `<span class="pr ${pr ? "promo" : ""}">${multi ? "<small>a partir de </small>" : ""}${money(fromPrice(p))}${pr ? ` <s>${money(Math.min(...p.variants.map((v) => v.regular || v.price)))}</s>` : ""}</span>`; };
+$("#menu").innerHTML = cats.map((c) => { const items = c.products.filter((p) => !p.daily); if (!items.length) return ""; return `<section class="sec" id="sec-${c.slug}" aria-labelledby="h-${c.slug}"><div class="sec-h"><h2 id="h-${c.slug}">${esc(c.name)}</h2><small>${items.length} ${items.length === 1 ? "opção" : "opções"}</small></div><div class="grid">${items.map((p) => `<button type="button" class="card" data-kind="${c.kind}" data-c="${c.id}" data-p="${p.id}" data-name="${esc((p.name + " " + p.description).toLowerCase())}" aria-label="${esc(p.name)}, ${money(fromPrice(p))}"><span class="ph">${art(c, p)}${promoOf(p) ? `<span class="badge">${esc(promoOf(p).promo)}</span>` : ""}<span class="plus" aria-hidden="true">+</span></span><span class="nm">${esc(p.name)}</span>${p.description ? `<span class="ds">${esc(p.description)}</span>` : ""}${priceHtml(p)}</button>`).join("")}</div></section>`; }).join("");
+$("#foot").innerHTML = `<div><h3>${esc(T.name)}</h3><p>${esc(T.address)}</p><p>WhatsApp ${esc(T.whatsapp_fmt)} · @${esc(T.instagram)}</p></div><div><h3>Horário</h3>${D.hours_rows.map(([d, h]) => `<p>${d}: ${h}</p>`).join("")}</div><div><h3>Pagamento</h3><p>${D.payments.join(", ")}</p><p>Na entrega ou na retirada</p></div>`;
+
+function openItem(cid, pid) {
+  const c = catById(cid), p = c.products.find((x) => x.id === pid);
+  if (p.daily || (c.kind === "bebida" && p.variants.length === 1)) { Cart.quick(cid, pid); toast(`${p.name} na sacola`); return; }
+  renderBuilder($("#p-item"), newBuild(cid, pid), () => { sheet($("#p-item"), false); toast("Item adicionado à sacola"); }, () => sheet($("#p-item"), false));
+  sheet($("#p-item"), true);
+}
+document.addEventListener("click", (e) => { const t = e.target.closest("[data-c][data-p]"); if (t) openItem(+t.dataset.c, +t.dataset.p); });
+document.querySelectorAll(".sheet").forEach((s) => { s.addEventListener("click", (e) => { if (e.target === s) sheet(s.firstElementChild, false); }); s.addEventListener("close", () => sheet(s.firstElementChild, false)); });
+
+function openBag() {
+  $("#p-bag").innerHTML = `<div class="k-head"><button type="button" class="b-x back" aria-label="Fechar">‹</button><h2>Sua sacola</h2></div><div class="k-body"><div id="m-lines"></div><div id="m-tot" style="margin-top:10px"></div></div><div class="b-foot"><button type="button" class="b-add" id="m-go"><span>Continuar</span><b id="m-total"></b></button></div>`;
+  $("#p-bag .back").onclick = () => sheet($("#p-bag"), false);
+  $("#m-go").onclick = () => renderCheckout($("#p-bag"), openBag);
+  const draw = () => { if (!$("#m-lines")) return; renderLines($("#m-lines")); renderTotals($("#m-tot")); $("#m-total").textContent = money(Cart.total()); $("#m-go").disabled = !Cart.lines.length; };
+  draw(); Cart.on(draw); sheet($("#p-bag"), true);
+}
+$("#fab").onclick = openBag;
+let last = 0;
+Cart.on(() => { const n = Cart.count(); $("#fab").hidden = !n; $("#fab-n").textContent = n; $("#fab-t").textContent = money(Cart.total()); if (n > last) { $("#fab").classList.remove("fab-pop"); void $("#fab").offsetWidth; $("#fab").classList.add("fab-pop"); } last = n; $("#where").textContent = Cart.mode === "retirada" ? "Retirar na loja" : Cart.hood ? `Entregar em: ${Cart.hood}` : "Entregar em: escolha o bairro"; });
+
+$("#q").oninput = (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll(".card").forEach((el) => { el.hidden = q && !el.dataset.name.includes(q); }); document.querySelectorAll(".sec").forEach((s) => { s.hidden = q && ![...s.querySelectorAll(".card")].some((i) => !i.hidden); }); ["#promo", "#tickets", "#today"].forEach((s) => { $(s).hidden = !!q; }); };
+let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
+</script>
+</body>
+</html>

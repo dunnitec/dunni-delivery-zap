@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunni Delivery · protótipos da página da loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+body { background: var(--surface); }
+main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+h1 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 8px; }
+.lead { color: var(--mute); max-width: 62ch; margin: 0 0 32px; }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.opt { display: flex; flex-direction: column; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-decoration: none; color: var(--ink); border-top: 5px solid var(--red); }
+.opt:hover { border-color: #D7D7DA; border-top-color: var(--red-dk); box-shadow: 0 6px 20px rgba(0, 0, 0, .06); }
+.opt h2 { margin: 0; font-size: 21px; }
+.opt p { margin: 0; color: var(--mute); font-size: 14.5px; }
+.opt ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.opt span { margin-top: auto; color: var(--red-dk); font-weight: 700; }
+.note { margin-top: 28px; font-size: 14px; color: var(--mute); }
+@media (max-width: 820px) { .opts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Página da loja: 3 propostas</h1>
+  <p class="lead">Os três usam os mesmos dados que o backend já envia para o site (cardápio, promoções, cupom, fidelidade, bairros e horários) e a mesma regra de preço. Teste no computador e no celular: monte um item, adicione à sacola e siga até o envio pelo WhatsApp.</p>
+  <div class="opts">
+    <a class="opt" href="layout-1-loja.html"><h2>1. Loja</h2><p>No padrão da página de loja do iFood.</p><ul><li>Capa e cartão da loja com prazo, taxa e pedido mínimo</li><li>Abas de categoria fixas no topo</li><li>Itens em lista com foto à direita</li><li>Sacola sempre visível no computador</li></ul><span>Abrir o layout 1</span></a>
+    <a class="opt" href="layout-2-vitrine.html"><h2>2. Vitrine</h2><p>No padrão de app das plataformas.</p><ul><li>Topo vermelho com o nome da loja em destaque</li><li>Categorias em ícones redondos</li><li>Banner da promoção e cupons em formato de ticket</li><li>Grade de fotos grandes com botão +</li></ul><span>Abrir o layout 2</span></a>
+    <a class="opt" href="layout-3-rapido.html"><h2>3. Cardápio rápido</h2><p>Para quem já sabe o que quer pedir.</p><ul><li>Preços em tabela, uma coluna por tamanho</li><li>Tocar no preço já monta o item naquele tamanho</li><li>Pedido numa comanda ao lado, com bairro e taxa</li><li>Menos toques até fechar o pedido</li></ul><span>Abrir o layout 3</span></a>
+  </div>
+  <p class="note">Protótipos para validação: as ilustrações substituem as fotos que a loja ainda não enviou, e o botão final mostra a mensagem do WhatsApp em vez de enviá-la.</p>
+</main>
+</body>
+</html>

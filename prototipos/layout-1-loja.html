@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Layout 1 · Loja — Pizzaria Modelo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Layout 1 — “Loja”: a página de loja das grandes plataformas. Capa, cartão da loja,
+   abas fixas, itens em lista com foto à direita e sacola sempre visível no computador. */
+.top { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1200px; margin: 0 auto; height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 20px; }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.mark i { width: 34px; height: 34px; border-radius: 10px; background: var(--red); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 14px; }
+.search { flex: 1; max-width: 520px; display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 10px; padding: 0 12px; height: 42px; }
+.search svg { width: 18px; height: 18px; color: var(--red); flex: none; }
+.search input { border: 0; background: none; outline: none; width: 100%; font-size: 15px; }
+.top-act { margin-left: auto; display: flex; gap: 8px; }
+.btn-ghost { border: 0; background: none; color: var(--red-dk); font-weight: 600; padding: 10px 12px; border-radius: 8px; }
+.btn-ghost:hover { background: var(--red-soft); }
+.bag-btn { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 8px 10px; border-radius: 8px; font-weight: 600; }
+.bag-btn svg { width: 22px; height: 22px; color: var(--red); }
+.bag-btn span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; font-size: 13px; }
+.bag-btn small { color: var(--mute); font-weight: 400; font-size: 12px; }
+
+.page { max-width: 1200px; margin: 0 auto; padding: 0 20px 80px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; }
+.cover { grid-column: 1 / -1; height: 170px; margin: 0 -20px; background: var(--red); position: relative; overflow: hidden; }
+.cover-art { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(auto-fill, 120px); gap: 22px; padding: 18px; opacity: .14; transform: rotate(-8deg) scale(1.2); pointer-events: none; }
+.cover-art span { display: block; width: 120px; height: 120px; filter: grayscale(1) brightness(3); }
+
+.store { margin-top: -56px; position: relative; background: #fff; border-radius: 16px; padding: 20px 22px; box-shadow: 0 2px 14px rgba(30, 30, 30, .08); display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
+.avatar { grid-row: span 2; width: 84px; height: 84px; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); display: grid; place-items: center; overflow: hidden; }
+.avatar b { width: 100%; height: 100%; display: grid; place-items: center; background: var(--red); color: #fff; font-size: 28px; font-weight: 800; }
+.store h1 { margin: 0; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-weight: 800; }
+.store-sub { margin: 0; color: var(--mute); font-size: 14px; }
+.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; }
+.fact { padding: 10px 14px; border-left: 1px solid var(--line); display: flex; flex-direction: column; font-size: 14px; background: none; border-top: 0; border-bottom: 0; border-right: 0; text-align: left; position: relative; }
+.fact:first-child { border-left: 0; }
+.fact small { color: var(--mute); font-size: 12.5px; }
+.fact b { font-weight: 600; }
+.fact.open b { color: var(--ok); }
+.fact.open b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; }
+button.fact:hover { background: var(--surface); }
+.hours { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .12); padding: 8px 14px; width: 240px; font-size: 13.5px; }
+.hours div { display: flex; justify-content: space-between; padding: 3px 0; }
+
+.perks { display: flex; gap: 12px; overflow-x: auto; margin: 18px 0 4px; padding-bottom: 4px; scrollbar-width: none; }
+.perk { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; width: 320px; max-width: 84vw; }
+.perk-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--red-soft); color: var(--red); display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none; }
+.perk div { flex: 1; font-size: 13.5px; line-height: 1.3; }
+.perk div b { display: block; font-size: 14px; }
+.perk div span { color: var(--mute); }
+.perk button { border: 0; background: none; color: var(--red-dk); font-weight: 700; padding: 6px; }
+.notice { margin: 10px 0 0; font-size: 13.5px; color: var(--mute); }
+
+.tabs { position: sticky; top: 64px; z-index: 20; background: #fff; margin: 16px -20px 0; padding: 0 20px; border-bottom: 1px solid var(--line); display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; }
+.tabs a { flex: none; padding: 14px 0 12px; color: var(--mute); text-decoration: none; font-weight: 600; font-size: 15px; border-bottom: 3px solid transparent; }
+.tabs a.on { color: var(--red-dk); border-color: var(--red); }
+
+.sec { scroll-margin-top: 120px; padding-top: 26px; }
+.sec h2 { margin: 0 0 4px; font-size: 21px; letter-spacing: -.01em; }
+.sec-sub { margin: 0 0 14px; color: var(--mute); font-size: 14px; }
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.item { display: flex; gap: 14px; text-align: left; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; min-height: 128px; }
+.item:hover { border-color: #D4D4D8; box-shadow: 0 4px 14px rgba(30, 30, 30, .06); }
+.item-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-t b { font-size: 15.5px; font-weight: 600; }
+.item-t p { margin: 4px 0 auto; color: var(--mute); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.price { margin-top: 10px; font-size: 15px; }
+.price small { color: var(--mute); }
+.price.promo b { color: var(--ok); }
+.item-img { display: block; width: 100px; height: 100px; flex: none; border-radius: 10px; background: var(--surface); padding: 8px; position: relative; }
+.badge { position: absolute; top: -6px; left: -6px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+
+.hl { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+.hl .card { flex: 0 0 240px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; text-align: left; padding: 0; }
+.hl .card .img { display: block; height: 140px; background: var(--red-soft); padding: 14px; position: relative; }
+.hl .card .txt { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px; }
+.hl .card .txt small { color: var(--mute); font-size: 13px; }
+
+.side { position: relative; }
+.bag { position: sticky; top: 84px; margin-top: 24px; border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; background: #fff; }
+.bag h2 { margin: 0 0 4px; font-size: 18px; }
+.bag-from { margin: 0 0 10px; font-size: 13px; color: var(--mute); }
+.bag-lines { max-height: 46vh; overflow: auto; }
+.bag-tot { margin-top: 10px; }
+.bag .go { margin-top: 14px; }
+.bag .go:disabled { background: #D5D5D8; color: #6B6B6B; cursor: not-allowed; }
+
+.foot { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 14px; color: var(--mute); }
+.foot h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+.foot p { margin: 2px 0; }
+
+.mbar { display: none; }
+.toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 60; }
+.toast.on { opacity: 1; }
+
+@media (max-width: 980px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .side { display: none; }
+  .items { grid-template-columns: 1fr; }
+  .mbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; align-items: center; gap: 12px; padding: 14px 18px; border: 0; border-radius: 12px; background: var(--red); color: #fff; font-weight: 600; box-shadow: 0 8px 24px rgba(229, 22, 42, .3); }
+  .mbar[hidden] { display: none; }
+  .mbar span:nth-child(2) { flex: 1; text-align: center; }
+  .mbar em { font-style: normal; background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 1px 9px; }
+}
+@media (max-width: 640px) {
+  .top-in { gap: 10px; padding: 0 14px; }
+  .mark span, .top-act .btn-ghost, .bag-btn span { display: none; }
+  .page { padding: 0 14px 100px; }
+  .cover { margin: 0 -14px; height: 120px; }
+  .store { margin-top: -40px; padding: 16px; grid-template-columns: auto 1fr; }
+  .avatar { width: 64px; height: 64px; }
+  .avatar b { font-size: 22px; }
+  .store h1 { font-size: 22px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .fact:nth-child(3) { border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .tabs { top: 64px; margin: 14px -14px 0; padding: 0 14px; }
+  .foot { grid-template-columns: 1fr; }
+  .item-img { width: 88px; height: 88px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="mark" href="#"><i id="mk"></i><span id="mk-name"></span></a>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Buscar no cardápio</span><input id="q" type="search" placeholder="Buscar no cardápio"></label>
+  <div class="top-act"><button class="btn-ghost" type="button">Entrar</button>
+    <button class="bag-btn" type="button" id="bag-top" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span><b id="bt-total">R$ 0,00</b><small id="bt-count">0 itens</small></span></button></div>
+</div></header>
+
+<div class="page">
+  <div class="cover" aria-hidden="true"><div class="cover-art" id="cover-art"></div></div>
+  <main>
+    <section class="store" aria-labelledby="st-name">
+      <div class="avatar"><b id="av"></b></div>
+      <h1 id="st-name"></h1>
+      <p class="store-sub" id="st-sub"></p>
+      <div class="facts" id="facts"></div>
+    </section>
+    <div class="perks" id="perks"></div>
+    <p class="notice" id="notice"></p>
+    <nav class="tabs" id="tabs" aria-label="Categorias"></nav>
+    <section class="sec" id="sec-destaques" aria-labelledby="h-dest"><h2 id="h-dest">Destaques</h2><p class="sec-sub">Promoções no ar e o combo de hoje</p><div class="hl" id="hl"></div></section>
+    <div id="menu"></div>
+  </main>
+  <aside class="side" aria-label="Sacola">
+    <div class="bag"><h2>Sua sacola</h2><p class="bag-from" id="bag-from"></p><div class="bag-lines" id="lines"></div><div class="bag-tot" id="tot"></div><button type="button" class="k-send go" id="go">Escolher forma de pagamento</button></div>
+  </aside>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<button type="button" class="mbar" id="mbar" hidden><span id="mb-c"></span><span>Ver sacola</span><span id="mb-t"></span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="sh-item"><div class="sheet-panel" id="p-item" role="dialog" aria-modal="true" aria-label="Montar item" tabindex="-1"></div></div>
+<div class="sheet" id="sh-bag"><div class="sheet-panel" id="p-bag" role="dialog" aria-modal="true" aria-label="Sacola" tabindex="-1"></div></div>
+
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script>
+const { D, $, esc, money, cats, art, catIcon, newBuild, renderBuilder, Cart, renderLines, renderTotals, renderCheckout, initials, promoOf, highlights, fromPrice, sheet, isPizza } = M;
+const T = D.tenant;
+$("#mk").textContent = initials(T.name); $("#mk-name").textContent = T.name; $("#av").textContent = initials(T.name);
+$("#st-name").textContent = T.name; $("#st-sub").textContent = `${D.business.label} · ${T.slogan}`;
+document.title = `Layout 1 · Loja — ${T.name}`;
+$("#cover-art").innerHTML = cats.flatMap((c) => c.products).slice(0, 24).map((p, i) => `<span>${art(cats.find((c) => c.products.includes(p)), p)}</span>`).join("").repeat(2);
+$("#facts").innerHTML = `<button type="button" class="fact ${D.open ? "open" : ""}" id="f-h" aria-expanded="false"><small>Funcionamento</small><b>${D.open ? "Aberto agora" : "Fechado"}</b></button><div class="fact"><small>Entrega</small><b>${esc(T.eta)}</b></div><div class="fact"><small>Taxa de entrega</small><b>a partir de ${money(D.min_fee)}</b></div><div class="fact"><small>Pedido mínimo</small><b>${D.min_order ? money(D.min_order) : "Sem mínimo"}</b></div>`;
+$("#f-h").onclick = (e) => { const b = e.currentTarget; let pop = b.querySelector(".hours"); if (pop) { pop.remove(); b.setAttribute("aria-expanded", "false"); return; } b.insertAdjacentHTML("beforeend", `<span class="hours">${D.hours_rows.map(([d, h]) => `<div><span>${d}</span><span>${h}</span></div>`).join("")}</span>`); b.setAttribute("aria-expanded", "true"); };
+const perks = [];
+D.coupons.forEach((c) => perks.push(`<div class="perk"><span class="perk-ico">%</span><div><b>${esc(c.title)}</b><span>Cupom ${esc(c.code)} · pedido mínimo ${money(c.min_order)}</span></div><button type="button" data-code="${esc(c.code)}">Pegar</button></div>`));
+if (D.first_order) perks.push(`<div class="perk"><span class="perk-ico">1º</span><div><b>${esc(D.first_order.text)}</b><span>Ao criar sua conta no site</span></div><button type="button">Criar conta</button></div>`);
+D.loyalty.forEach((l) => perks.push(`<div class="perk"><span class="perk-ico">${l.goal}</span><div><b>Cartão fidelidade ${esc(l.name)}</b><span>A cada ${l.goal} pizzas, ${esc(l.reward.replace(/^1 /, "uma ").replace(/ Pizzas /, " "))}</span></div></div>`));
+$("#perks").innerHTML = perks.join("");
+$("#perks").onclick = (e) => { const b = e.target.closest("[data-code]"); if (b) { Cart.applyCoupon(b.dataset.code); toast(`Cupom ${b.dataset.code} guardado. O desconto aparece no pagamento.`); } };
+$("#notice").textContent = D.notices.join(" ");
+
+const priceHtml = (p) => { const pr = promoOf(p); const multi = p.variants.length > 1; return pr ? `<span class="price promo"><small>${multi ? "a partir de " : ""}</small><b>${money(fromPrice(p))}</b> <s>${money(Math.min(...p.variants.map((v) => v.regular || v.price)))}</s></span>` : `<span class="price"><small>${multi ? "a partir de " : ""}</small><b>${money(fromPrice(p))}</b></span>`; };
+$("#hl").innerHTML = highlights().map(({ c, p }) => `<button type="button" class="card" data-c="${c.id}" data-p="${p.id}"><span class="img">${art(c, p)}${promoOf(p) ? `<span class="badge">${esc(promoOf(p).promo)}</span>` : ""}</span><span class="txt"><b>${esc(p.name)}</b><small>${p.daily ? "Só hoje" : esc(c.name)}</small>${priceHtml(p)}</span></button>`).join("");
+$("#tabs").innerHTML = `<a href="#sec-destaques" class="on">Destaques</a>` + cats.map((c) => `<a href="#sec-${c.slug}">${esc(c.name)}</a>`).join("");
+$("#menu").innerHTML = cats.map((c) => `<section class="sec" id="sec-${c.slug}" aria-labelledby="h-${c.slug}"><h2 id="h-${c.slug}">${esc(c.name)}</h2>${isPizza(c) ? `<p class="sec-sub">Inteira ou meio a meio, com borda opcional</p>` : c.kind === "montar" ? `<p class="sec-sub">Escolha o tamanho e os complementos</p>` : ""}<div class="items">${c.products.map((p) => `<button type="button" class="item" data-c="${c.id}" data-p="${p.id}" data-name="${esc((p.name + " " + p.description).toLowerCase())}"><span class="item-t"><b>${esc(p.name)}</b><p>${esc(p.description)}</p>${priceHtml(p)}</span><span class="item-img">${art(c, p)}${promoOf(p) ? `<span class="badge">${esc(promoOf(p).promo)}</span>` : ""}</span></button>`).join("")}</div></section>`).join("");
+$("#foot").innerHTML = `<div><h3>${esc(T.name)}</h3><p>${esc(T.address)}</p><p>WhatsApp ${esc(T.whatsapp_fmt)}</p><p>@${esc(T.instagram)}</p></div><div><h3>Horário</h3>${D.hours_rows.map(([d, h]) => `<p>${d}: ${h}</p>`).join("")}</div><div><h3>Pagamento</h3><p>${D.payments.join(", ")}, na entrega ou na retirada</p></div>`;
+
+// itens
+const itemSheet = $("#sh-item"), bagSheet = $("#sh-bag");
+function openItem(cid, pid) {
+  const c = M.catById(cid), p = c.products.find((x) => x.id === pid);
+  if (p.daily || (c.kind === "bebida" && p.variants.length === 1)) { Cart.quick(cid, pid); toast(`${p.name} na sacola`); return; }
+  const b = newBuild(cid, pid);
+  renderBuilder($("#p-item"), b, () => { sheet($("#p-item"), false); toast("Item adicionado à sacola"); }, () => sheet($("#p-item"), false));
+  sheet($("#p-item"), true);
+}
+document.addEventListener("click", (e) => { const t = e.target.closest("[data-c][data-p]"); if (t) openItem(+t.dataset.c, +t.dataset.p); });
+[itemSheet, bagSheet].forEach((s) => { s.addEventListener("click", (e) => { if (e.target === s) sheet(s.firstElementChild, false); }); s.addEventListener("close", () => sheet(s.firstElementChild, false)); });
+
+// sacola
+function openCheckout() { renderCheckout($("#p-bag"), () => { if (innerWidth <= 980) openBagSheet(); else sheet($("#p-bag"), false); }); sheet($("#p-bag"), true); }
+function openBagSheet() {
+  $("#p-bag").innerHTML = `<div class="k-head"><button type="button" class="b-x back" aria-label="Fechar">‹</button><h2>Sua sacola</h2></div><div class="k-body"><div id="m-lines"></div><div id="m-tot" style="margin-top:10px"></div></div><div class="b-foot"><button type="button" class="b-add" id="m-go"><span>Escolher forma de pagamento</span><b id="m-total"></b></button></div>`;
+  $("#p-bag .back").onclick = () => sheet($("#p-bag"), false);
+  $("#m-go").onclick = openCheckout;
+  const draw = () => { if (!$("#m-lines")) return; renderLines($("#m-lines")); renderTotals($("#m-tot")); $("#m-total").textContent = money(Cart.total()); $("#m-go").disabled = !Cart.lines.length; };
+  draw(); Cart.on(draw); sheet($("#p-bag"), true);
+}
+$("#go").onclick = openCheckout;
+$("#mbar").onclick = openBagSheet;
+$("#bag-top").onclick = () => innerWidth <= 980 ? openBagSheet() : $(".bag").scrollIntoView({ behavior: "smooth", block: "start" });
+function drawBag() {
+  renderLines($("#lines")); renderTotals($("#tot"));
+  $("#bag-from").textContent = Cart.lines.length ? `${T.name} · ${Cart.mode === "entrega" ? "Entrega " + T.eta : "Retirada " + T.pickup_eta}` : "";
+  $("#go").disabled = !Cart.lines.length;
+  const n = Cart.count();
+  $("#bt-total").textContent = money(Cart.total()); $("#bt-count").textContent = `${n} ${n === 1 ? "item" : "itens"}`;
+  $("#mbar").hidden = !n; $("#mb-c").innerHTML = `<em>${n}</em>`; $("#mb-t").textContent = money(Cart.total());
+}
+Cart.on(drawBag); drawBag();
+
+// busca e abas
+$("#q").oninput = (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll(".item").forEach((el) => { el.hidden = q && !el.dataset.name.includes(q); }); document.querySelectorAll("#menu .sec").forEach((s) => { s.hidden = q && ![...s.querySelectorAll(".item")].some((i) => !i.hidden); }); $("#sec-destaques").hidden = !!q; };
+const links = [...document.querySelectorAll(".tabs a")];
+const spy = new IntersectionObserver((es) => { es.forEach((en) => { if (en.isIntersecting) { links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); const on = links.find((a) => a.classList.contains("on")); on && on.scrollIntoView({ inline: "center", block: "nearest" }); } }); }, { rootMargin: "-130px 0px -65% 0px" });
+document.querySelectorAll(".sec").forEach((s) => spy.observe(s));
+
+let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
+</script>
+</body>
+</html>

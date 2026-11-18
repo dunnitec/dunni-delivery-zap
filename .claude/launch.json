@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prototipos",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "prototipos"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "site-demo",
+      "runtimeExecutable": "C:/Users/eduardo.macedo/Documents/app-pizzaria/.venv-modelo/Scripts/python.exe",
+      "runtimeArgs": [
+        "scripts/servidor_demo.py"
+      ],
+      "port": 5055
+    }
+  ]
+}

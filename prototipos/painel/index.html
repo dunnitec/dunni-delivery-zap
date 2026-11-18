@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dunni Delivery · painel do dono: 3 propostas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #F7F7F6; --surface: #fff; --line: #E5E3E0; --line-2: #D4D1CC; --ink: #1C1917; --ink-2: #3F3A36; --mute: #57534E; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 56px 24px 72px; }
+h1 { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+.lead { color: var(--mute); max-width: 68ch; margin-top: 12px; }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.opt { display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; text-decoration: none; color: var(--ink); }
+.opt:hover { border-color: var(--line-2); }
+.opt:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.opt h2 { font-size: 20px; font-weight: 600; }
+.opt h2 span { color: var(--mute); font-weight: 400; }
+.opt p { color: var(--mute); }
+.opt ul { padding-left: 18px; display: grid; gap: 6px; font-size: 15px; color: var(--ink-2); }
+.opt .go { margin-top: auto; padding-top: 8px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.sketch { height: 96px; border-radius: 8px; border: 1px solid var(--line); background: #F2F1EF; display: grid; gap: 4px; padding: 8px; }
+.sk-a { grid-template-columns: 28% 1fr; }
+.sk-b { grid-template-rows: 14px 10px 1fr; }
+.sk-c { grid-template-rows: 16px 1fr; }
+.sketch i { display: block; border-radius: 4px; background: #DEDBD7; }
+.sketch .dk { background: #3F3A36; }
+.sk-a .main { display: grid; gap: 4px; grid-template-rows: 12px 1fr 1fr; background: none; }
+.sk-b .row { display: grid; gap: 4px; grid-template-columns: 1fr 1fr; background: none; }
+.sk-b .sub { width: 60%; background: #E9E7E4; }
+.sk-c .cols { display: grid; gap: 4px; grid-template-columns: repeat(4, 1fr); background: none; }
+.sk-c .cols i:first-child { background: #F3DDA5; }
+h2.sec { font-size: 22px; font-weight: 600; margin-top: 56px; }
+.sec-lead { color: var(--mute); margin-top: 8px; max-width: 70ch; }
+.groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.grp { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.grp h3 { font-size: 16px; font-weight: 600; }
+.grp p { color: var(--mute); font-size: 14px; margin: 4px 0 12px; }
+.grp ul { list-style: none; display: grid; gap: 8px; font-size: 15px; }
+.grp li small { display: block; color: var(--mute); font-size: 13px; }
+.note { margin-top: 32px; font-size: 14px; color: var(--mute); max-width: 80ch; }
+@media (max-width: 960px) { .opts { grid-template-columns: 1fr; } .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { main { padding: 32px 16px 56px; } h1 { font-size: 26px; } .groups { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Painel do dono: 3 propostas</h1>
+  <p class="lead">As três têm as mesmas telas, os mesmos dados de exemplo (Pizzaria Modelo) e a mesma organização do menu: as 19 abas de hoje viram 5 grupos. O que muda é o jeito de navegar. Abra no computador e no celular, toque nos botões dos pedidos e mude um preço no cardápio.</p>
+
+  <div class="opts">
+    <a class="opt" href="Dunni-Painel-Modelo-A-Lateral.html">
+      <div class="sketch sk-a" aria-hidden="true"><i></i><span class="main"><i></i><i style="background:#fff"></i><i style="background:#fff"></i></span></div>
+      <h2>Modelo A <span>· Lateral</span></h2>
+      <p>Menu fixo à esquerda, com os 5 grupos sempre à vista.</p>
+      <ul>
+        <li>Tudo do painel numa coluna só, separado por grupo</li>
+        <li>Situação da loja e contador de pedidos sempre no menu</li>
+        <li>Pedidos em cartões completos, um embaixo do outro</li>
+        <li>No celular: barra embaixo com Início, Pedidos, Entregas e Esgotados; o resto no botão Menu</li>
+      </ul>
+      <span class="go">Abrir o Modelo A</span>
+    </a>
+    <a class="opt" href="Dunni-Painel-Modelo-B-Secoes.html">
+      <div class="sketch sk-b" aria-hidden="true"><i class="dk"></i><i class="sub"></i><span class="row"><i style="background:#fff"></i><i style="background:#fff"></i></span></div>
+      <h2>Modelo B <span>· Seções</span></h2>
+      <p>Os 5 grupos no topo; as telas de cada grupo logo abaixo.</p>
+      <ul>
+        <li>Só aparecem as telas do grupo em que você está</li>
+        <li>Pedidos com lista à esquerda e o pedido aberto à direita</li>
+        <li>Cardápio com as categorias ao lado e preços em tabela</li>
+        <li>No celular: os 5 grupos viram a barra de baixo</li>
+      </ul>
+      <span class="go">Abrir o Modelo B</span>
+    </a>
+    <a class="opt" href="Dunni-Painel-Modelo-C-Central.html">
+      <div class="sketch sk-c" aria-hidden="true"><i class="dk"></i><span class="cols"><i></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i></span></div>
+      <h2>Modelo C <span>· Central de pedidos</span></h2>
+      <p>Abre direto nos pedidos, em colunas, para a noite cheia.</p>
+      <ul>
+        <li>Colunas Pendentes, Em preparo, Na rua e Entregues, com um botão grande em cada pedido</li>
+        <li>Abrir e fechar a loja e o tempo de entrega na barra escura do topo</li>
+        <li>Só 5 atalhos; o resto em “Tudo do painel”, com busca (taxa, pix, senha...)</li>
+        <li>No celular: uma coluna por vez, com o número de pedidos em cada uma</li>
+      </ul>
+      <span class="go">Abrir o Modelo C</span>
+    </a>
+  </div>
+
+  <h2 class="sec">Como o menu foi reorganizado</h2>
+  <p class="sec-lead">Nada saiu do painel. O que se usa toda noite fica junto, o que se ajusta uma vez fica em Configurações. Os nomes que confundiam mudaram: “Entrega” (taxas) virou <b>Taxas de entrega</b>, “Estoque” (que só liga e desliga) virou <b>Esgotados</b>, e Pix e impressora ganharam tela própria em vez de ficarem no meio da aba Loja.</p>
+  <div class="groups">
+    <section class="grp"><h3>Operação</h3><p>Toda noite</p><ul><li>Início</li><li>Pedidos<small>com Novo pedido e TV da retirada</small></li><li>Entregas<small>comandas dos motoboys</small></li><li>Esgotados<small>era “Estoque”</small></li></ul></section>
+    <section class="grp"><h3>Cardápio</h3><p>O que vende e por quanto</p><ul><li>Itens e preços<small>era “Cardápio”</small></li><li>Bordas e adicionais</li><li>Fotos dos itens<small>era um link dentro do Cardápio</small></li></ul></section>
+    <section class="grp"><h3>Promoções e clientes</h3><p>Vender mais</p><ul><li>Promoções</li><li>Cupons</li><li>Fidelidade</li><li>Avisos no celular<small>era “Avisos”</small></li><li>Clientes</li></ul></section>
+    <section class="grp"><h3>Financeiro</h3><p>Dinheiro e equipe</p><ul><li>Relatórios</li><li>Contas e gastos<small>era “Contas”</small></li><li>Custo dos produtos<small>era “Custos”</small></li><li>Equipe e pagamentos<small>era “Equipe”</small></li></ul></section>
+    <section class="grp"><h3>Configurações</h3><p>Faz uma vez</p><ul><li>Loja e horário<small>era “Loja”</small></li><li>Pagamento e Pix<small>saiu de “Loja”</small></li><li>Impressora<small>saiu de “Loja”</small></li><li>Taxas de entrega<small>era “Entrega”</small></li><li>Aparência do site</li><li>Usuários e senha<small>era “Conta”</small></li></ul></section>
+  </div>
+  <p class="note">O funcionário vê só Pedidos, Entregas, Esgotados e Minha senha (nos três modelos dá para testar pelo botão “Ver como funcionário”). As telas fora de Início, Pedidos, Cardápio e Esgotados mostram só o que fica nelas. Os dados são de exemplo; nada é salvo. Cada arquivo funciona sozinho: dá para mandar pelo WhatsApp e abrir com dois cliques.</p>
+</main>
+</body>
+</html>
