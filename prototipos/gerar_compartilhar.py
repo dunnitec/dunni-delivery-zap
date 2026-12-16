@@ -17,9 +17,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "compartilhar"
 LAYOUTS = [
-    ("layout-1-loja.html", "Dunni-Delivery-Layout-1-Loja.html"),
-    ("layout-2-vitrine.html", "Dunni-Delivery-Layout-2-Vitrine.html"),
-    ("layout-3-rapido.html", "Dunni-Delivery-Layout-3-Cardapio-rapido.html"),
+    ("layout-1-loja.html", "Fomio-Layout-1-Loja.html"),
+    ("layout-2-vitrine.html", "Fomio-Layout-2-Vitrine.html"),
+    ("layout-3-rapido.html", "Fomio-Layout-3-Cardapio-rapido.html"),
 ]
 CHROMES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",

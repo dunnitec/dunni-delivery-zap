@@ -8,7 +8,7 @@
    Nada é salvo: os botões de salvar e os formulários só mostram um aviso.
 
 Uso (da raiz do projeto, com o venv do projeto): python prototipos/gerar_painel.py
-Saída: prototipos/compartilhar/Dunni-Painel-Atual.html
+Saída: prototipos/compartilhar/Fomio-Painel-Atual.html
 """
 import base64
 import html
@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-OUT = HERE / "compartilhar" / "Dunni-Painel-Atual.html"
+OUT = HERE / "compartilhar" / "Fomio-Painel-Atual.html"
 SLUG = "demo"
 ADM = f"/{SLUG}/admin"
 SENHA = "demo12345"  # a mesma da loja de demonstração (scripts/servidor_demo.py)

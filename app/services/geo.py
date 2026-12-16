@@ -28,7 +28,7 @@ from app.models import GeoCache
 
 ROAD_FACTOR = 1.3
 TIMEOUT = 5
-USER_AGENT = "DunniDelivery/1.0 (frete por distancia; contato: suporte da plataforma)"
+USER_AGENT = "Fomio/1.0 (frete por distancia; contato: suporte da plataforma)"
 VIACEP_URL = "https://viacep.com.br/ws/{cep}/json/"
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 PHOTON_URL = "https://photon.komoot.io/api/"

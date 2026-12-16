@@ -1,4 +1,4 @@
-app = "dunni-delivery"
+app = "fomio-zap"
 primary_region = "gru"
 
 [build]

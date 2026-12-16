@@ -1,19 +1,20 @@
-# Dunni Delivery — guia para o Claude
+# Fomio — guia para o Claude
 
 Lido automaticamente pelo Claude ao abrir este projeto. O histórico detalhado, o que está pela metade
 e as próximas tarefas estão em [docs/handoff.md](docs/handoff.md). **Leia o handoff antes de propor trabalho novo.**
 
 ## O que é
-SaaS de delivery multi-loja (qualquer tipo de comida, foco inicial em pizzaria), em Flask. Cada loja tem o site
+**Fomio** é o SaaS de delivery multi-loja da Dunnitec (qualquer tipo de comida, foco inicial em pizzaria), em Flask.
+O nome do sistema é Fomio (domínio fomio.com.br); os repositórios são `dunnitec/fomio` e `dunnitec/fomio-zap` (até 16/12/2026 se chamavam dunni-delivery e dunni-delivery-zap). Cada loja tem o site
 de pedidos em `/<slug>/`, o painel do dono em `/<slug>/admin/` e há um painel da plataforma em `/plataforma/`
 (quem vende o sistema cria/suspende lojas). Nasceu de um sistema feito para uma loja real (a "loja piloto");
 este repositório é a versão limpa, sem nenhum dado dela.
 
 - Repositórios (todos privados, na conta `dunnitec` do GitHub, branch `main`):
   - o da loja em produção guarda o **código oficial** e não é mexido daqui;
-  - `dunni-delivery` (este) tem o mesmo código, sem o nome daquela loja: loja padrão `dunnitec`, domínio padrão
+  - `fomio` tem o mesmo código, sem o nome daquela loja: loja padrão `dunnitec`, domínio padrão
     `fomio.com.br`. Foi atualizado a partir do código oficial em 16/12/2026;
-  - `dunni-delivery-zap` é uma cópia deste, para os testes de comunicação com o WhatsApp.
+  - `fomio-zap` (este) é uma cópia do `fomio`, para os testes de comunicação com o WhatsApp.
 - O repositório original da loja piloto (de onde o sistema nasceu) também não é mexido daqui.
 
 ## Como trabalhar com o dono do projeto
@@ -71,4 +72,4 @@ python scripts/servidor_demo.py     # loja de exemplo completa em http://127.0.0
   fundo) **não têm efeito** no layout novo — ainda aparecem no painel (ver pendências no handoff).
 - WhatsApp: decisão de produto é **não usar a API paga da Meta**; os avisos automáticos ficam no Web Push e as
   mensagens de WhatsApp são links `wa.me` (alguém toca em Enviar). Nunca usar APIs não oficiais (risco de banimento).
-  Os testes de comunicação com o WhatsApp são feitos no repositório `dunni-delivery-zap`.
+  Os testes de comunicação com o WhatsApp são feitos no repositório `fomio-zap`.

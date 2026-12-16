@@ -12,7 +12,7 @@ numa conta nova sem o histórico das conversas. Atualize este arquivo quando fec
 | 11/11 | Levantamento das 155 funcionalidades, por área e aba do painel | `docs/levantamento-funcionalidades.md` |
 | 11/11 | Remoção dos planos Essencial/Completo (toda função liberada; migração `e1f4a7c9b236` apaga `tenants.plan`) | commit `692dc41` |
 | 11/11 | Classificação Essencial (52) / Relevante (54) / Opcional (49) com pesquisa de ~25 concorrentes (iFood, Anota AI, Goomer, Consumer...) | `docs/classificacao-funcionalidades.md` |
-| 12/11 | Repositório único passa a ser `dunnitec/dunni-delivery` (privado); `delivery-pizzaria` excluído | GitHub |
+| 12/11 | Repositório único passa a ser `dunnitec/dunni-delivery` (privado; hoje `dunnitec/fomio`); `delivery-pizzaria` excluído | GitHub |
 | 12/11 | Decisões de produto registradas (ver seção 2) | `docs/decisoes-produto.md` |
 | 12/11 | Planilha com levantamento e classificação | `docs/funcionalidades.xlsx` |
 | 13/11 | 3 protótipos da página da loja (Loja / Vitrine / Cardápio rápido), para validar em grupo pelo WhatsApp | `prototipos/` |
@@ -23,6 +23,7 @@ numa conta nova sem o histórico das conversas. Atualize este arquivo quando fec
 | 18/11 | **Todas as telas do painel no padrão do Modelo A**: cabeçalho padrão (título igual ao menu, frase do que a tela faz, botões), faixa de números, seletor segmentado, tabelas, barra de salvar escura quando há alteração, cartões de escolha sem emoji; textos de ajuda sem os nomes antigos das abas. **Não está no código oficial** (ver 16/12) | commit `3ad91ae` |
 | 16/12 | **Código trocado pela versão oficial** (a da loja em produção), sem o nome daquela loja: loja padrão `dunnitec`, domínio padrão `fomio.com.br`, sem a logo. Vieram Pix automático (Mercado Pago), atendente com IA, promoção com bebida, regras de taxa por bairro, CEP no fechamento, renomear categoria, sabor mais vendido, loja só com entrega e outros | este repositório |
 | 16/12 | Criado `dunnitec/dunni-delivery-zap`, cópia deste repositório, para os testes de comunicação com o WhatsApp | GitHub |
+| 16/12 | **O sistema passa a se chamar Fomio**; repositórios renomeados para `dunnitec/fomio` e `dunnitec/fomio-zap` (o GitHub redireciona os nomes antigos) | GitHub |
 
 Estado dos testes no fim: **775 passam** (`python -m pytest -q`, 16/12).
 
@@ -61,7 +62,7 @@ Detalhes em `docs/decisoes-produto.md`.
 - Lacunas que o mercado tem e o produto não (`docs/classificacao-funcionalidades.md`, seção 6): cartão online
   (o Pix automático já existe, pelo Mercado Pago), nota fiscal NFC-e, integração com iFood/99Food, tela de cozinha (KDS).
 - Novo desenho dos planos de assinatura do SaaS (depois do corte de funcionalidades).
-- Deploy: `fly.toml` usa o app `dunni-delivery` e o volume `dunnitec_data`; este repositório nunca foi publicado.
+- Deploy: `fly.toml` usa o app `fomio-zap` e o volume `dunnitec_data`; este repositório nunca foi publicado.
   O banco de produção é SQLite em volume (uma máquina só); para crescer, PostgreSQL (`DATABASE_URL`).
 
 ## 5. Ainda não testado
@@ -74,7 +75,7 @@ Detalhes em `docs/decisoes-produto.md`.
 - `prototipos/`: protótipos aprovados e descartados. `prototipos/compartilhar/` tem os 3 layouts do site em
   arquivo único (para WhatsApp); `prototipos/painel/` tem os 3 modelos do painel. Regerar os do site:
   `python prototipos/gerar_compartilhar.py` (usa o Chrome sem janela). O layout escolhido é o 3; o painel, o A.
-- `prototipos/compartilhar/Dunni-Painel-Atual.html`: o painel **como está no código**, todas as telas num arquivo só,
+- `prototipos/compartilhar/Fomio-Painel-Atual.html`: o painel **como está no código**, todas as telas num arquivo só,
   com pedidos de exemplo, para conferir o layout ou mandar no WhatsApp. Gerar de novo depois de mexer no painel:
   `python prototipos/gerar_painel.py` (com o venv do projeto; não precisa de servidor nem de Chrome).
 - `scripts/servidor_demo.py`: loja de exemplo completa e servidor (ver CLAUDE.md).

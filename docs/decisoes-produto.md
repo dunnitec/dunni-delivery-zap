@@ -1,4 +1,4 @@
-# Decisões de produto — Dunni Delivery
+# Decisões de produto — Fomio
 
 Registro das decisões tomadas sobre o escopo do produto. Elas **valem por cima** da classificação em
 [classificacao-funcionalidades.md](classificacao-funcionalidades.md), que continua sendo a leitura do mercado
@@ -15,7 +15,7 @@ Data: 12/11/2026 (D2 revista no mesmo dia).
 | D3 | Gestão financeira | **Fica**. Agrega na decisão do cliente de contratar | P-55 e P-64 a P-72 sobem de Opcional para **Relevante** (diferencial de venda). |
 | D4 | Frete por km | **Fica**. É mais certeiro que o frete por bairro | Sem mudança: S-23, P-46 a P-49 e X-03 continuam como estão. |
 | D5 | Entregas e motoboys | **Ficam** | Sem mudança: P-17 a P-21 continuam Relevantes. |
-| D6 | Repositório | **Privado**: `dunnitec/dunni-delivery` é o único repositório do produto | — |
+| D6 | Repositório | **Privado**: `dunnitec/fomio` (antes `dunni-delivery`) é o repositório do produto; `dunnitec/fomio-zap` é a cópia para os testes do WhatsApp | — |
 
 ## 2. WhatsApp: decisão final (D2)
 
@@ -84,12 +84,12 @@ os modelos (aviso de pedido é utilidade, não marketing) e usar marketing com m
 | **Cloud API direta (Meta)** | O sistema chama a API da Meta direto. Cada loja conecta seu número (cadastro incorporado / "Embedded Signup" como provedor de tecnologia). | Nenhum, mas exige aprovação da Meta como provedor e mais trabalho de integração. |
 | **Por um parceiro (BSP)** | Um provedor oficial (ex.: 360dialog, Gupshup, Twilio) faz a ponte e o cadastro das lojas. | Taxa do provedor (por mensagem ou licença mensal por número). |
 
-Quem paga a Meta: cada loja tem sua conta (WABA) com cartão cadastrado, ou o Dunni Delivery centraliza e repassa no preço.
+Quem paga a Meta: cada loja tem sua conta (WABA) com cartão cadastrado, ou o Fomio centraliza e repassa no preço.
 Essa escolha é comercial e precisa ser decidida antes de implementar.
 
 ### 2.6. Pendências se a API for adotada no futuro
 1. Integração direta com a Meta ou via BSP.
-2. Quem paga as mensagens: a loja direto à Meta ou o Dunni Delivery repassando.
+2. Quem paga as mensagens: a loja direto à Meta ou o Fomio repassando.
 3. Quais avisos automáticos cada loja recebe por padrão.
 4. Se o PWA (S-33) e o ícone do app (P-88) ficam sem o push.
 

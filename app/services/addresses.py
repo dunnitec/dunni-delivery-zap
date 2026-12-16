@@ -26,7 +26,7 @@ CNEFE_DIR = ("https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_E
 UF_CODES = {"RO": 11, "AC": 12, "AM": 13, "RR": 14, "PA": 15, "AP": 16, "TO": 17, "MA": 21, "PI": 22, "CE": 23, "RN": 24,
             "PB": 25, "PE": 26, "AL": 27, "SE": 28, "BA": 29, "MG": 31, "ES": 32, "RJ": 33, "SP": 35, "PR": 41, "SC": 42,
             "RS": 43, "MS": 50, "MT": 51, "GO": 52, "DF": 53}
-USER_AGENT = "DunniDelivery/1.0 (frete por distancia)"
+USER_AGENT = "Fomio/1.0 (frete por distancia)"
 GOOD_COORDS = {"1", "2", "3", "4"}  # 5 e 6: só o bairro ou o setor do censo, largos demais para o frete
 MAX_SPAN_KM = 4  # mesma rua espalhada por mais que isso: nomes iguais em bairros diferentes, quem decide é o CEP
 NUMBER_MARGIN = 100  # número além da última casa conhecida: até aqui ainda vale a ponta da rua
