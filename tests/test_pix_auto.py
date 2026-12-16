@@ -7,7 +7,7 @@ from app.services import mercadopago
 from tests.test_admin import PASSWORD, admin, login, make_admin, panel  # noqa: F401
 from tests.test_orders import payload
 
-CODE = "00020126580014br.gov.bcb.pix0136abc5204000053039865802BR5909LOJA6005SALTO62070503***6304ABCD"
+CODE = "00020126580014br.gov.bcb.pix0136abc5204000053039865802BR5909LOJA6008CAMPINAS62070503***6304ABCD"
 
 
 class FakeResponse:
@@ -104,7 +104,7 @@ def test_payment_of_another_order_or_smaller_amount_is_refused(client, open_stor
 
 
 def test_falls_back_to_store_key_when_mercado_pago_fails(client, open_store, mp):
-    open_store.pix_key, open_store.pix_key_type, open_store.pix_city = "a@b.com", "email", "Salto"
+    open_store.pix_key, open_store.pix_key_type, open_store.pix_city = "a@b.com", "email", "Campinas"
     db.session.commit()
     mp.fail = True
     j, order = place(client)

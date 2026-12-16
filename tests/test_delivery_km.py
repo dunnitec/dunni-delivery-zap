@@ -328,7 +328,7 @@ def test_photon_finds_street_written_differently(app, monkeypatch):
     """Nominatim não acha (nome no mapa sem o “de”); o Photon acha, mas só na cidade pedida."""
     def fake(url, params=None):
         if "photon" in url:
-            other = {"countrycode": "BR", "city": "Salto", "state": "São Paulo", "name": "Rua Jose Antonio Oliveira Júnior"}
+            other = {"countrycode": "BR", "city": "Sorocaba", "state": "São Paulo", "name": "Rua Jose Antonio Oliveira Júnior"}
             right = {**other, "city": "Campinas"}
             return {"features": [{"geometry": {"coordinates": [-47.0, -23.0]}, "properties": other},
                                  {"geometry": {"coordinates": [-47.3, -23.28]}, "properties": right}]}

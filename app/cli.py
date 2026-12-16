@@ -155,7 +155,7 @@ def import_neighborhoods(slug, arquivo, taxa, atende):
     """Cadastra os bairros de um arquivo de texto (um por linha). Não mexe nos que já existem.
 
     Linhas em branco e títulos de grupo como "A – C" são ignorados; o "- " do começo é retirado.
-    Exemplo: flask importar-bairros dunnitec data/dunnitec/bairros_salto.txt
+    Exemplo: flask importar-bairros dunnitec data/dunnitec/bairros_exemplo.txt
     """
     import re
     from decimal import Decimal

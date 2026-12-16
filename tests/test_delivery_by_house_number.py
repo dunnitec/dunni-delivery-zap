@@ -58,7 +58,7 @@ def test_outside_the_register_goes_back_to_the_map(street):
     assert find_address("Campinas", "SP", "Rua Perto", "9000") is None
     assert find_address("Campinas", "SP", "Rua Perto", "S/N") is None
     assert find_address("Campinas", "SP", "Rua Que Nao Existe", "10") is None
-    assert find_address("Salto", "SP", "Rua Perto", "100") is None
+    assert find_address("Sorocaba", "SP", "Rua Perto", "100") is None
 
 
 def test_same_name_in_far_apart_places_uses_the_cep(app):

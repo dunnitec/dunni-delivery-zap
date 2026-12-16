@@ -88,7 +88,7 @@ não sobe, e o cookie de login do painel só trafega por HTTPS.
 Avisos no celular (Web Push) ficam desligados até definir `VAPID_PUBLIC_KEY`,
 `VAPID_PRIVATE_KEY` e `VAPID_SUBJECT` (o endereço do site) nos secrets.
 
-**Bairros de entrega:** `flask importar-bairros dunnitec data/dunnitec/bairros_salto.txt` cadastra os bairros de
+**Bairros de entrega:** `flask importar-bairros dunnitec data/dunnitec/bairros_exemplo.txt` cadastra os bairros de
 um arquivo (um por linha), desligados e com taxa zero; o dono põe a taxa e marca “atende” em Taxas de entrega.
 
 **Pix automático (Mercado Pago):** com a credencial de produção da conta do dono nos secrets
