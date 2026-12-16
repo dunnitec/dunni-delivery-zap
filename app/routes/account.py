@@ -12,7 +12,7 @@ from flask import Blueprint, abort, current_app, jsonify, render_template, reque
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 
 from app.extensions import db
-from app.models import CHANNELS, ORDER_STATUSES, Customer, Dispatch, Order, PushSubscription, utcnow
+from app.models import CHANNELS, ONLINE_CHANNELS, ORDER_STATUSES, Customer, Dispatch, Order, PushSubscription, utcnow
 from app.routes.public import get_tenant_or_404
 from app.services.customers import format_phone, phone_key
 from app.services.hours import local_time
@@ -221,7 +221,7 @@ def track_steps(order):
         steps.append(("Entregue", order.delivered_at, order.status == "entregue"))
     else:
         steps.append(("Pronto para retirar", order.ready_at, bool(order.ready_at) and order.status in ("confirmado", "entregue")))
-        steps.append(("Retirado" if order.channel == "site" else "Entregue", order.delivered_at, order.status == "entregue"))
+        steps.append(("Retirado" if order.channel in ONLINE_CHANNELS else "Entregue", order.delivered_at, order.status == "entregue"))
     return [{"label": label, "time": _hm(at), "done": done} for label, at, done in steps]
 
 
@@ -232,7 +232,7 @@ def track(slug, token):
     from app.services import mercadopago
 
     mercadopago.sync(tenant, order)  # Pix automático: a página se atualiza sozinha e confirma assim que cair
-    show_pix = (order.payment_method == "Pix" and order.channel == "site" and not order.pix_paid_at
+    show_pix = (order.payment_method == "Pix" and order.channel in ONLINE_CHANNELS and not order.pix_paid_at
                 and order.status != "cancelado" and not order.fee_pending)
     return render_template(
         "track.html", tenant=tenant, o=order, steps=track_steps(order), eta=order.eta_text(),

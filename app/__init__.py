@@ -21,11 +21,12 @@ def create_app(config_class=Config):
 
     from app.cli import (create_admin, create_platform_admin, import_addresses, import_neighborhoods, import_photos,
                          import_static_banners)
-    from app.routes import admin_manage, coupons, dispatch, finance, loyalty_admin, pos, promos, push_admin  # noqa: F401  (rotas extras do painel, mesmo blueprint)
+    from app.routes import admin_manage, coupons, dispatch, finance, loyalty_admin, pos, promos, push_admin, wa_admin  # noqa: F401  (rotas extras do painel, mesmo blueprint)
     from app.routes.admin import admin_bp
     from app.routes.account import account_bp
     from app.routes.orders import orders_bp
     from app.routes.platform import platform_bp
+    from app.routes.whatsapp import wa_bp
     from app.routes.public import public_bp, static_url
     from app.services.customers import format_phone, phone_key
     from app.services.hours import local_time
@@ -37,9 +38,11 @@ def create_app(config_class=Config):
     app.register_blueprint(account_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(platform_bp)
+    app.register_blueprint(wa_bp)
     # o pedido é uma API pública em JSON, sem sessão para proteger; o painel segue protegido
     csrf.exempt(orders_bp)
     csrf.exempt(account_bp)  # JSON do site; ver _json_body em routes/account.py
+    csrf.exempt(wa_bp)  # avisos da Meta: conferidos pela assinatura (services/wa_cloud.py)
 
     app.cli.add_command(create_admin)
     app.cli.add_command(create_platform_admin)

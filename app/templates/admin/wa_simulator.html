@@ -1,0 +1,67 @@
+{% extends "admin/base.html" %}
+{% block title %}Testar o robô{% endblock %}
+{% block help %}
+<ul>
+  <li>Escreva como se fosse um cliente no WhatsApp (ex.: "quero uma grande meia calabresa meia frango com borda de catupiry"). O robô responde com o cardápio e as regras de verdade.</li>
+  <li>No resumo, toque em <b>Confirmar pedido</b> para ver o fim da conversa. No teste o pedido <b>não é gravado</b>.</li>
+  <li>Se o robô passar a conversa para a loja, ela aparece em Conversas com o alerta, como aconteceria com um cliente. Toque em <b>Recomeçar</b> para limpar.</li>
+</ul>
+{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('admin.wa_conversations') }}">‹ Voltar para as conversas</a>
+<div class="page-head">
+  <h1>Testar o robô</h1>
+  <form method="post" action="{{ url_for('admin.wa_simulator_reset') }}">{{ csrf() }}<button class="ghost small">Recomeçar</button></form>
+</div>
+{% if not ai_on %}<p class="notice">A chave da IA (ANTHROPIC_API_KEY) não está configurada no servidor: o robô vai passar toda conversa para a loja.</p>{% endif %}
+{% if not robot_on %}<p class="hint">O robô está desligado para os clientes, mas o teste funciona.</p>{% endif %}
+<section class="card wa-thread wa-phone" id="thread">
+  {% for m in messages %}<div class="wa-msg wa-{{ m.author }}">{{ m.body }}</div>{% endfor %}
+</section>
+<div class="wa-quick" id="quick" hidden>
+  <button type="button" class="ghost small" data-button="confirmar">Confirmar pedido</button>
+  <button type="button" class="ghost small" data-button="corrigir">Corrigir</button>
+</div>
+<form class="card wa-reply" id="sim" data-url="{{ url_for('admin.wa_simulator') }}">
+  <label>Mensagem do cliente<input name="text" maxlength="1000" autocomplete="off" placeholder="Ex.: boa noite, quero uma pizza grande"></label>
+  <div class="savebar"><button class="primary" id="send">Enviar</button></div>
+</form>
+<script>
+  (() => {
+    const box = document.getElementById("thread"), form = document.getElementById("sim"), quick = document.getElementById("quick");
+    const token = document.querySelector('meta[name="csrf-token"]').content;
+    const add = (m) => {
+      const div = document.createElement("div");
+      div.className = `wa-msg wa-${m.author}`;
+      div.textContent = m.body;
+      box.append(div);
+    };
+    const showQuick = () => { const last = [...box.querySelectorAll(".wa-robo")].pop(); quick.hidden = !(last && last.textContent.includes("[Confirmar pedido]")); };
+    async function send(payload, shown) {
+      add({author: "cliente", body: shown, kind: "text"});
+      box.scrollTop = box.scrollHeight;
+      document.getElementById("send").disabled = true;
+      try {
+        const r = await fetch(form.dataset.url, {method: "POST", credentials: "same-origin",
+          headers: {"Content-Type": "application/json", "X-CSRFToken": token}, body: JSON.stringify(payload)});
+        const data = await r.json();
+        (data.messages || []).filter((m) => m.author !== "cliente").forEach(add);
+        if (!data.ok) add({author: "sistema", body: data.error || "Erro"});
+      } catch (e) { add({author: "sistema", body: "Sem resposta do servidor."}); }
+      document.getElementById("send").disabled = false;
+      showQuick();
+      box.scrollTop = box.scrollHeight;
+    }
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = form.elements.text, text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      send({text}, text);
+    });
+    quick.addEventListener("click", (e) => { const b = e.target.closest("[data-button]"); if (b) send({button: b.dataset.button}, b.textContent); });
+    showQuick();
+    box.scrollTop = box.scrollHeight;
+  })();
+</script>
+{% endblock %}

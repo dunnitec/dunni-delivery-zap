@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block title %}Atendimento WhatsApp{% endblock %}
+{% block help %}
+<ul>
+  <li>O robô atende pelo número de WhatsApp da loja ligado à API oficial da Meta. Com a "coexistência", você continua usando o WhatsApp Business no celular e pode responder por lá.</li>
+  <li>As mensagens abaixo podem ser mudadas à vontade. Use {nome}, {loja}, {numero}, {total}, {previsao}, {link} e {horario}: o sistema troca pelos dados da conversa e do pedido.</li>
+  <li>O robô passa a conversa para a loja (e acende o alerta em Conversas) quando o cliente usa uma das palavras da lista, manda áudio, ou quando o robô não entende depois das tentativas escolhidas.</li>
+</ul>
+{% endblock %}
+{% block content %}
+<h1>Atendimento WhatsApp</h1>
+<form method="post" data-track>
+  {{ csrf() }}
+  <section class="card">
+    <h2>Ligação com o WhatsApp</h2>
+    <ul class="wa-checks">
+      <li class="{{ 'ok-txt' if token_ok else 'err-txt' }}">{{ 'Token da Meta configurado no servidor' if token_ok else 'Falta o token da Meta (WA_ACCESS_TOKEN) no servidor' }}</li>
+      <li class="{{ 'ok-txt' if secret_ok else 'err-txt' }}">{{ 'Segredo do app configurado (avisos conferidos)' if secret_ok else 'Falta o segredo do app (WA_APP_SECRET) no servidor' }}</li>
+      <li class="{{ 'ok-txt' if verify_ok else 'err-txt' }}">{{ 'Token de verificação do webhook configurado' if verify_ok else 'Falta o token de verificação (WA_VERIFY_TOKEN) no servidor' }}</li>
+      <li class="{{ 'ok-txt' if ai_on else 'err-txt' }}">{{ 'Chave da IA configurada' if ai_on else 'Falta a chave da IA (ANTHROPIC_API_KEY) no servidor' }}</li>
+    </ul>
+    <p class="hint">Endereço do webhook para colar no painel da Meta: <code>{{ webhook }}</code></p>
+    <div class="row">
+      <label class="grow">Phone number ID do número da loja (painel da Meta → WhatsApp → Configuração da API)<input name="wa_phone_id" value="{{ tenant.wa_phone_id or '' }}" inputmode="numeric" maxlength="40" placeholder="Ex.: 123456789012345"></label>
+    </div>
+    <label class="check big-check"><input type="checkbox" name="enabled" value="1" {{ 'checked' if opts.enabled }}> Robô atendendo os clientes</label>
+  </section>
+  <section class="card">
+    <h2>Quando chamar a loja</h2>
+    <div class="row">
+      <label class="money">Tentativas antes de chamar<select name="max_attempts">{% for n in range(1, 6) %}<option value="{{ n }}" {{ 'selected' if opts.max_attempts == n }}>{{ n }}</option>{% endfor %}</select></label>
+      <label class="grow2">Palavras que chamam a loja na hora (separe com vírgula)<input name="keywords" value="{{ opts.keywords }}"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="audio_handoff" value="1" {{ 'checked' if opts.audio_handoff }}> Áudio passa para a loja (o robô ainda não ouve áudio)</label>
+    <label class="check"><input type="checkbox" name="notify_status" value="1" {{ 'checked' if opts.notify_status }}> Avisar o cliente pelo WhatsApp quando a loja confirmar, despachar, deixar pronto ou cancelar o pedido</label>
+  </section>
+  <section class="card">
+    <h2>Mensagens</h2>
+    {% for key, (label, default) in messages.items() %}
+    <label>{{ label }}<textarea name="{{ key }}" rows="2" maxlength="1000">{{ opts[key] }}</textarea></label>
+    {% endfor %}
+    <label>Jeito de falar (opcional: instruções para o robô)<textarea name="style" rows="2" maxlength="1000" placeholder="Ex.: chame o cliente de você, use no máximo um emoji por mensagem">{{ opts.style }}</textarea></label>
+  </section>
+  <div class="savebar"><button class="primary">Salvar atendimento</button></div>
+</form>
+{% endblock %}

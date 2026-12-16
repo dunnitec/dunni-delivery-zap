@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% block title %}Conversas{% endblock %}
+{% block help %}
+<ul>
+  <li>O robô atende os clientes pelo WhatsApp e monta o pedido. Quando ele não entende, o cliente pede uma pessoa ou manda áudio, a conversa vem para cá com <b>Precisa da loja</b> e o menu mostra o número.</li>
+  <li>Abra a conversa, leia o que o cliente disse e responda por aqui (ou pelo app do celular). Quando terminar, toque em <b>Devolver ao robô</b>.</li>
+  <li>O pedido feito pelo robô aparece em Pedidos com a origem <b>WhatsApp (robô)</b>, igual a um pedido do site.</li>
+  <li>Antes de ligar o robô, teste em <b>Testar o robô</b>: você escreve como se fosse o cliente.</li>
+</ul>
+{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Conversas do WhatsApp</h1>
+  <a class="button primary" href="{{ url_for('admin.wa_simulator') }}">Testar o robô</a>
+</div>
+{% if not connected or not robot_on %}
+<p class="notice">{% if not connected %}O número de WhatsApp da loja ainda não está ligado.{% else %}O robô está desligado: as mensagens chegam aqui, mas ninguém responde automaticamente.{% endif %}
+  {% if is_owner %}<a href="{{ url_for('admin.wa_settings') }}">Configurar o atendimento</a>{% endif %}</p>
+{% endif %}
+<div class="filters">
+  {% for key, label in filters.items() %}<a href="{{ url_for('admin.wa_conversations', filtro=key) }}" class="{{ 'cur' if key == current }}">{{ label }}</a>{% endfor %}
+</div>
+{% for c in rows %}
+{% set m = last.get(c.id) %}
+<a class="card wa-row {{ 'wa-attention' if c.attention }}" href="{{ url_for('admin.wa_conversation', conv_id=c.id) }}">
+  <span class="wa-row-head">
+    <b>{{ c.name or 'Cliente' }}</b>
+    <span class="tag {{ 'tag-pix' if c.attention else ('tag-delivery' if c.status == 'atendente' else '') }}">{{ 'Precisa da loja' if c.attention else statuses[c.status] }}</span>
+    {% if c.simulated %}<span class="tag">teste</span>{% endif %}
+    <small class="wa-time">{{ (c.last_message_at|local_time).strftime('%d/%m %H:%M') if c.last_message_at }}</small>
+  </span>
+  {% if c.attention and c.attention_reason %}<span class="wa-reason">{{ c.attention_reason }}</span>{% endif %}
+  {% if m %}<span class="wa-preview">{{ {'cliente': '', 'robo': 'Robô: ', 'atendente': 'Loja: ', 'sistema': ''}[m.author] }}{{ m.body[:140] }}</span>{% endif %}
+</a>
+{% else %}
+<p class="card empty">Nenhuma conversa {{ 'precisando da loja agora' if current == 'atencao' else 'aqui' }}.</p>
+{% endfor %}
+{% endblock %}

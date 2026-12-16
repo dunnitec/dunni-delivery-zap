@@ -2,7 +2,7 @@
 
 from flask import g, jsonify, render_template, request, url_for
 
-from app.models import Customer
+from app.models import ONLINE_CHANNELS, Customer
 from app.routes.admin import PAYMENT_OPTIONS, admin_bp
 from app.routes.public import fee_quote
 from app.services.customers import format_phone, has_real_name, phone_key
@@ -24,7 +24,7 @@ def order_new():
 
     payload = request.get_json(silent=True) or {}
     channel = payload.get("channel")
-    if channel == "site":  # pedido do site só vem do site
+    if channel in ONLINE_CHANNELS:  # pedido do site e do robô do WhatsApp só vem de lá
         return jsonify(ok=False, error="Escolha balcão, mesa ou telefone."), 400
     try:
         order, _ = place_order(g.tenant, payload, channel=channel or "")

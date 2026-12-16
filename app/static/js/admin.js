@@ -185,6 +185,7 @@
   const status = live.querySelector(".live-status");
   const baseTitle = document.title;
 
+  window.fomioBeep = () => beep();  // o aviso de conversa do WhatsApp usa o mesmo som
   function beep() {
     if (!audio || audio.state !== "running") return false;
     [0, 0.25, 0.5].forEach((t, i) => {
@@ -355,3 +356,24 @@ document.addEventListener("click", (e) => {
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) close(); });
 })();
+
+// conversas do WhatsApp que precisam da loja: contador no menu e aviso no título da aba (em qualquer tela do painel)
+(() => {
+  const badge = document.querySelector("[data-wa-attention][data-poll]");
+  if (!badge) return;
+  const title = document.title;
+  let last = parseInt(badge.textContent, 10) || 0;
+  async function check() {
+    try {
+      const r = await fetch(badge.dataset.poll, { credentials: "same-origin", cache: "no-store" });
+      if (!r.ok) return;
+      const n = (await r.json()).attention || 0;
+      document.querySelectorAll("[data-wa-attention]").forEach((b) => { b.textContent = n; b.hidden = !n; });
+      document.title = n ? `(${n}) Conversa precisa da loja · ${title}` : title;
+      if (n > last && typeof window.fomioBeep === "function") window.fomioBeep();
+      last = n;
+    } catch (e) { /* sem rede agora: tenta de novo na próxima */ }
+  }
+  setInterval(check, 15000);
+})();
+

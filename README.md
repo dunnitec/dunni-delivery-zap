@@ -1,6 +1,6 @@
-# Dunni Delivery — Site de Delivery
+# Fomio — Site de Delivery
 
-Modelo base do site de delivery da Dunnitec. A coluna `tenants.plan` do banco é antiga e não é mais usada (mantida para não mexer no banco).
+Fomio é o sistema de delivery da Dunnitec. A coluna `tenants.plan` do banco é antiga e não é mais usada (mantida para não mexer no banco).
 
 Site de pedidos da pizzaria, feito em Flask + SQLAlchemy. A loja fica em
 `/dunnitec/` (a home `/` redireciona para lá) e o painel em `/dunnitec/admin/`.
@@ -75,7 +75,7 @@ O banco de produção é um arquivo SQLite (`/data/dunnitec.db`) num volume
 persistente do Fly, definido em `fly.toml` (`[mounts]`).
 
 ```bash
-fly apps create dunni-delivery
+fly apps create fomio-zap
 fly secrets set SECRET_KEY=<chave>    # python -c "import secrets; print(secrets.token_hex(32))"
 fly deploy --ha=false         # cria o volume no 1º deploy; a partida roda "flask db upgrade"
 fly ssh console -C "python seed.py data/dunnitec/cardapio.json"   # só na primeira vez
@@ -110,3 +110,24 @@ pertence a uma única máquina — não aumente o número de máquinas
 Mudou um modelo em `app/models.py`? Gere a migração com
 `flask db migrate -m "descrição"`, revise o arquivo criado em
 `migrations/versions/` e faça o commit; o próximo deploy aplica.
+
+## Atendimento pelo WhatsApp (robô que anota pedidos)
+
+O cliente escreve no WhatsApp da loja; o robô (IA da Anthropic com as ferramentas do sistema) entende o pedido, confere
+cada item no cardápio com a mesma regra de preço do site, pergunta entrega e pagamento e manda o resumo com os botões
+**Confirmar pedido** e **Corrigir**. O pedido só é gravado no Confirmar e aparece em Pedidos com a origem
+"WhatsApp (robô)". Quando o robô não entende (depois das tentativas escolhidas), o cliente pede uma pessoa, reclama ou
+manda áudio, a conversa passa para a loja: o menu **Conversas** mostra o alerta, e a loja assume e responde pelo painel
+(ou pelo app do celular, com a coexistência da Meta).
+
+- Código: `app/services/wa_cloud.py` (canal da Meta), `wa_agent.py` (IA e ferramentas), `wa_flow.py` (regras, pedido,
+  alerta), `wa_options.py` (mensagens e regras editáveis); telas em `app/routes/wa_admin.py`; webhook em `app/routes/whatsapp.py`.
+- Painel: **Conversas** (assumir, responder, devolver ao robô; **Testar o robô** simula um cliente, sem WhatsApp e sem
+  gravar pedido) e **Configurações → Atendimento WhatsApp** (liga o robô, número, mensagens e regras).
+- Ligar na Meta: crie o app em developers.facebook.com (produto WhatsApp), pegue o "Phone number ID" (o número de teste
+  da Meta serve para os testes), um token de sistema e o segredo do app. No servidor:
+  `fly secrets set WA_ACCESS_TOKEN=... WA_APP_SECRET=... WA_VERIFY_TOKEN=<texto que você escolher> ANTHROPIC_API_KEY=...`.
+  No painel da Meta, o webhook é `https://<seu-dominio>/webhooks/whatsapp`, com o mesmo `WA_VERIFY_TOKEN`, assinando o campo `messages`.
+- Limites desta versão: o robô ainda não ouve áudio (passa para a loja); fora da janela de 24 h da Meta a loja só fala
+  com o cliente por modelo aprovado (pelo app do celular); avisos de status só para pedidos feitos pelo robô.
+

@@ -46,6 +46,8 @@ from app.services.pix import KEY_TYPES as PIX_KEY_TYPES
 from app.services.pix import PixKeyError
 from app.services.pix import normalize_key as normalize_pix_key
 from app.services.promotions import running_count
+from app.models import WaConversation
+from app.services import wa_flow
 from app.services.push import notify_loyalty, notify_order
 from app.services.reports import month_calendar, sales_report
 from app.services.throttle import admin_logins
@@ -58,7 +60,9 @@ STORE_STATUS = {"auto": None, "open": True, "closed": False}
 STAFF_ENDPOINTS = {"admin.login", "admin.logout", "admin.index", "admin.orders", "admin.orders_poll",
                    "admin.order_label", "admin.order_printed", "admin.order_new", "admin.order_customer", "admin.dispatches", "admin.dispatch_new",
                    "admin.dispatch_return", "admin.dispatch_remove_order", "admin.dispatch_label",
-                   "admin.order_status", "admin.order_pix", "admin.order_ready", "admin.pickup_tv", "admin.pickup_tv_data", "admin.password", "admin.stock", "admin.stock_toggle", "admin.stock_bulk"}
+                   "admin.order_status", "admin.order_pix", "admin.order_ready", "admin.pickup_tv", "admin.pickup_tv_data", "admin.password", "admin.stock", "admin.stock_toggle", "admin.stock_bulk",
+                   "admin.wa_conversations", "admin.wa_conversation", "admin.wa_conversation_poll", "admin.wa_take",
+                   "admin.wa_release", "admin.wa_reply", "admin.wa_resolve", "admin.wa_alert"}
 PAYMENT_OPTIONS = ["Dinheiro", "Pix", "Débito", "Crédito"]
 # papel da impressora (largura × altura, em mm). Altura 0 = bobina contínua de cupom, que corta no fim do pedido.
 LABEL_SIZES = {"80x0": (80, 0), "58x0": (58, 0), "100x150": (100, 150), "100x100": (100, 100), "100x50": (100, 50)}
@@ -134,6 +138,7 @@ def _template_context():
     return {"tenant": g.tenant, "admin": g.admin, "store_open": is_open(g.tenant),
             "is_owner": bool(g.admin and g.admin.role == "dono"), "pending_count": pending,
             "sold_out_count": sold_out, "kinds": KINDS,
+            "wa_attention_count": WaConversation.query.filter_by(tenant_id=g.tenant.id, attention=True).count() if g.admin else 0,
             "biz": biz(g.tenant), "kind_order": kind_order(g.tenant), "business_types": BUSINESS_TYPES,
             "wait_text": wait_text, "now_utc": utcnow(), "pix_auto": bool(current_app.config.get("MP_ACCESS_TOKEN"))}
 
@@ -320,6 +325,8 @@ def order_status(order_id):
     if status == "cancelado" and order.dispatch_id:  # sai da comanda do motoboy e da conta do dinheiro
         order.dispatch_id = None
     db.session.commit()
+    if changed and (first_confirmation or status in ("saiu", "cancelado")):  # pedido feito pelo robô: avisa no WhatsApp
+        wa_flow.notify_status(g.tenant, order, status)
     if first_confirmation or (status == "cancelado" and changed):  # avisa no celular do cliente (se ele ativou)
         notify_order(g.tenant, order, status)
         if first_confirmation:
@@ -341,6 +348,7 @@ def order_ready(order_id):
     order.ready_at = utcnow()
     db.session.commit()
     notify_order(g.tenant, order, "pronto")
+    wa_flow.notify_status(g.tenant, order, "pronto")
     if request.headers.get("X-Requested-With") == "fetch":
         return ("", 204)
     flash(f"Pedido #{order.ticket}: cliente avisado que está pronto.", "ok")

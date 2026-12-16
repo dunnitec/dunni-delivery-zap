@@ -17,7 +17,7 @@ from collections import defaultdict
 from datetime import timedelta
 from decimal import Decimal
 
-from app.models import (CHANNELS, EXPENSE_CATEGORIES, RESIDENCES, SOLD_STATUSES, Category, Customer, Dispatch,
+from app.models import (CHANNELS, EXPENSE_CATEGORIES, ONLINE_CHANNELS, RESIDENCES, SOLD_STATUSES, Category, Customer, Dispatch,
                         Expense, Order, OrderItem, OrderItemFlavor)
 from app.services.business import MAIN_KINDS, biz
 from app.services.costs import Menu, card_fee, estimate, fee_rates
@@ -281,7 +281,7 @@ def payments(tenant, start, end):
         "loyalty_rewards": sum(1 for o in sold_orders if o.loyalty_reward),
         "discount_orders": sum(1 for o in sold_orders if o.discount),
         "promos": sorted(({"name": k, **v} for k, v in promos.items()), key=lambda r: -r["total"]),
-        "pix_waiting": sum(1 for o in sold_orders if o.payment_method == "Pix" and o.channel == "site"
+        "pix_waiting": sum(1 for o in sold_orders if o.payment_method == "Pix" and o.channel in ONLINE_CHANNELS
                            and not o.pix_paid_at),
         "split_orders": split,
     }

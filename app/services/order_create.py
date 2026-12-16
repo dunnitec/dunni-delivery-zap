@@ -7,6 +7,7 @@ por canal ficam todas neste arquivo:
 - balcao / mesa: lançado por quem atende; nome e telefone opcionais (mesa exige o número);
   sem pedido mínimo e mesmo com o site fechado; entra "confirmado".
 - telefone: lançado por quem atende; nome e telefone obrigatórios; pode ser entrega; entra "confirmado".
+- whatsapp: feito pelo cliente com o robô do WhatsApp (services/wa_flow.py); mesmas regras do site.
   Bairro fora da lista: quem atende combina a taxa com o cliente e digita (delivery_fee).
 
 Frete: por bairro (tabela) ou por distância (tenant.delivery_mode == "km", services/geo.py), sempre
@@ -25,7 +26,7 @@ from decimal import Decimal, InvalidOperation
 from sqlalchemy.exc import IntegrityError
 
 from app.extensions import db
-from app.models import RESIDENCES, CHANNELS, Customer, LoyaltyProgram, Order, OrderItem, OrderItemFlavor, utcnow
+from app.models import RESIDENCES, CHANNELS, ONLINE_CHANNELS, Customer, LoyaltyProgram, Order, OrderItem, OrderItemFlavor, utcnow
 from app.services.coupons import amount_off as coupon_off
 from app.services.coupons import check as check_coupon
 from app.services.coupons import normalize as normalize_coupon
@@ -106,7 +107,7 @@ def place_order(tenant, p, channel="site", account=None):
     """Valida, precifica e grava o pedido. Devolve (order, cart). Levanta OrderError com mensagem para a tela."""
     if channel not in CHANNELS:
         raise OrderError("Origem do pedido inválida.")
-    from_site = channel == "site"
+    from_site = channel in ONLINE_CHANNELS  # site ou robô do WhatsApp: o próprio cliente fez o pedido
     client_ref = _text(p, "client_ref", 40) if from_site else ""
     if client_ref:
         again = Order.query.filter_by(tenant_id=tenant.id, client_ref=client_ref).first()
@@ -123,7 +124,7 @@ def place_order(tenant, p, channel="site", account=None):
 
     name, phone = _text(p, "customer_name", 120), _text(p, "customer_phone", 30)
     table = _text(p, "table_label", 20)
-    if channel in ("site", "telefone") and (not name or not phone):
+    if channel in ("site", "whatsapp", "telefone") and (not name or not phone):
         raise OrderError("Informe nome e telefone.")
     if channel == "mesa" and not table:
         raise OrderError("Informe o número da mesa.")
@@ -136,7 +137,7 @@ def place_order(tenant, p, channel="site", account=None):
         name = known.name
 
     # entrega só existe no site e no telefone; balcão e mesa são sempre no local
-    withdraw = bool(p.get("withdraw")) if channel in ("site", "telefone") else True
+    withdraw = bool(p.get("withdraw")) if channel in ("site", "whatsapp", "telefone") else True
     if withdraw and from_site and not site_options(tenant)["allow_pickup"]:
         raise OrderError("Esta loja só faz entrega. Informe o endereço para receber o pedido.")
     if not withdraw and not (_text(p, "street", 200) and _text(p, "number", 20)):

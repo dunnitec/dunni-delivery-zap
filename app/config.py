@@ -48,6 +48,14 @@ class Config:
     ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
     AI_MODEL = os.environ.get("AI_MODEL", "claude-opus-5-5")
     AI_DAILY_LIMIT = int(os.environ.get("AI_DAILY_LIMIT", "300"))
+    # Atendimento pelo WhatsApp (API oficial da Meta; services/wa_cloud.py e services/wa_flow.py). Sem o token, o
+    # robô e a conversa de teste do painel funcionam, mas nada é enviado ao WhatsApp.
+    WA_ACCESS_TOKEN = os.environ.get("WA_ACCESS_TOKEN", "")
+    WA_VERIFY_TOKEN = os.environ.get("WA_VERIFY_TOKEN", "")
+    WA_APP_SECRET = os.environ.get("WA_APP_SECRET", "")
+    WA_GRAPH_VERSION = os.environ.get("WA_GRAPH_VERSION", "v23.0")
+    WA_AI_DAILY_LIMIT = int(os.environ.get("WA_AI_DAILY_LIMIT", "1500"))  # respostas da IA por loja por dia
+    WA_SYNC = os.environ.get("WA_SYNC") == "1"  # trata a mensagem dentro do aviso da Meta (só para depurar)
 
     # Nome usado nas mensagens de pedido enviadas via WhatsApp
     SITE_NAME = "Delivery"

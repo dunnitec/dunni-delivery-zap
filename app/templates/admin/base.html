@@ -38,6 +38,8 @@
   'usuarios': '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/>',
   'externo': '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  'conversas': '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  'whatsapp': '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.2z"/><path d="M9.5 9.5c.5 2 2 3.5 4 4"/>',
   'mais': '<path d="M12 5v14M5 12h14"/>',
   'fechar': '<path d="M6 6l12 12M18 6 6 18"/>',
   'sair': '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"/>',
@@ -50,6 +52,7 @@
     ('Pedidos', 'admin.orders', 'pedidos', ['admin.orders', 'admin.order_new'], ''),
     ('Entregas', 'admin.dispatches', 'entregas', ['admin.dispatches'], ''),
     ('Esgotados', 'admin.stock', 'esgotados', ['admin.stock'], ''),
+    ('Conversas', 'admin.wa_conversations', 'conversas', ['admin.wa_conversations', 'admin.wa_conversation', 'admin.wa_simulator'], ''),
   ]),
   ('Cardápio', [
     ('Itens e preços', 'admin.menu', 'cardapio', ['admin.menu', 'admin.category_page', 'admin.category_new'], ''),
@@ -76,12 +79,14 @@
     ('Taxas de entrega', 'admin.delivery', 'taxas', ['admin.delivery'], ''),
     ('Aparência do site', 'admin.visual', 'aparencia', ['admin.visual'], ''),
     ('Usuários e senha', 'admin.users', 'usuarios', ['admin.users', 'admin.password'], ''),
+    ('Atendimento WhatsApp', 'admin.wa_settings', 'whatsapp', ['admin.wa_settings'], ''),
   ]),
 ] if is_owner else [
   ('Operação', [
     ('Pedidos', 'admin.orders', 'pedidos', ['admin.orders', 'admin.order_new'], ''),
     ('Entregas', 'admin.dispatches', 'entregas', ['admin.dispatches'], ''),
     ('Esgotados', 'admin.stock', 'esgotados', ['admin.stock'], ''),
+    ('Conversas', 'admin.wa_conversations', 'conversas', ['admin.wa_conversations', 'admin.wa_conversation', 'admin.wa_simulator'], ''),
   ]),
   ('Conta', [
     ('Minha senha', 'admin.password', 'usuarios', ['admin.password'], ''),
@@ -104,7 +109,7 @@
       <div class="nav-g">
         <p class="nav-gt">{{ gname }}</p>
         {% for label, endpoint, ic, cur, anchor in items %}
-        <a class="nav-a" href="{{ url_for(endpoint) }}{{ anchor }}"{% if request.endpoint in cur %} aria-current="page"{% endif %}>{{ nav_icon(ic) }}<span class="nav-t">{{ label }}</span>{% if endpoint == 'admin.orders' %}<span class="badge" data-pending {{ 'hidden' if not pending_count }}>{{ pending_count }}</span>{% elif endpoint == 'admin.stock' and sold_out_count %}<span class="badge badge-mute">{{ sold_out_count }}</span>{% endif %}</a>
+        <a class="nav-a" href="{{ url_for(endpoint) }}{{ anchor }}"{% if request.endpoint in cur %} aria-current="page"{% endif %}>{{ nav_icon(ic) }}<span class="nav-t">{{ label }}</span>{% if endpoint == 'admin.orders' %}<span class="badge" data-pending {{ 'hidden' if not pending_count }}>{{ pending_count }}</span>{% elif endpoint == 'admin.stock' and sold_out_count %}<span class="badge badge-mute">{{ sold_out_count }}</span>{% elif endpoint == 'admin.wa_conversations' %}<span class="badge" data-wa-attention data-poll="{{ url_for('admin.wa_alert') }}" {{ 'hidden' if not wa_attention_count }}>{{ wa_attention_count }}</span>{% endif %}</a>
         {% endfor %}
       </div>
       {% endfor %}

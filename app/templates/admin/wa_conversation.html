@@ -1,0 +1,61 @@
+{% extends "admin/base.html" %}
+{% block title %}Conversa com {{ conv.name or 'cliente' }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('admin.wa_conversations') }}">‹ Voltar para as conversas</a>
+<div class="page-head">
+  <div>
+    <h1>{{ conv.name or 'Cliente' }}</h1>
+    <p class="hint">{% if conv.simulated %}Conversa de teste do painel{% else %}{{ conv.wa_id|any_phone }}{% endif %} · {{ statuses[conv.status] }}{% if conv.order %} · último pedido <a href="{{ url_for('admin.orders') }}">nº {{ conv.order.ticket }}</a>{% endif %}</p>
+  </div>
+  <div class="wa-actions">
+    {% if conv.status == 'robo' %}
+    <form method="post" action="{{ url_for('admin.wa_take', conv_id=conv.id) }}">{{ csrf() }}<button class="primary small">Assumir a conversa</button></form>
+    {% else %}
+    <form method="post" action="{{ url_for('admin.wa_release', conv_id=conv.id) }}">{{ csrf() }}<button class="ghost small">Devolver ao robô</button></form>
+    {% endif %}
+    {% if conv.attention %}<form method="post" action="{{ url_for('admin.wa_resolve', conv_id=conv.id) }}">{{ csrf() }}<button class="ghost small">Já resolvi</button></form>{% endif %}
+  </div>
+</div>
+{% if conv.attention %}<p class="notice"><b>Precisa da loja:</b> {{ conv.attention_reason }}</p>{% endif %}
+{% if state.cart %}<p class="hint">Carrinho do robô: {% for it in state.cart %}{{ it.title }}{{ '; ' if not loop.last }}{% endfor %}</p>{% endif %}
+<section class="card wa-thread" id="thread" data-poll="{{ url_for('admin.wa_conversation_poll', conv_id=conv.id) }}" data-last="{{ messages[-1].id if messages else 0 }}">
+  {% for m in messages %}
+  <div class="wa-msg wa-{{ m.author }}"><span class="wa-who">{{ {'cliente': conv.name or 'Cliente', 'robo': 'Robô', 'atendente': 'Loja', 'sistema': 'Sistema'}[m.author] }} · {{ (m.created_at|local_time).strftime('%d/%m %H:%M') if m.created_at }}</span>{{ m.body }}</div>
+  {% else %}<p class="hint">Sem mensagens.</p>{% endfor %}
+</section>
+<form method="post" action="{{ url_for('admin.wa_reply', conv_id=conv.id) }}" class="card wa-reply" id="fim">
+  {{ csrf() }}
+  {% if window_open %}
+  <label>Responder como a loja<textarea name="text" rows="3" maxlength="4000" required placeholder="Escreva a resposta para o cliente"></textarea></label>
+  <div class="savebar"><button class="primary">Enviar</button></div>
+  <p class="hint">Ao responder, o robô fica quieto nesta conversa até você tocar em Devolver ao robô.</p>
+  {% else %}
+  <p class="hint">Já passaram 24 horas desde a última mensagem do cliente: o WhatsApp só deixa a loja escrever por uma mensagem aprovada. Fale com ele pelo app do celular.</p>
+  {% endif %}
+</form>
+<script>
+  // mensagens novas aparecem sozinhas
+  (() => {
+    const box = document.getElementById("thread");
+    const who = {cliente: {{ (conv.name or 'Cliente')|tojson }}, robo: "Robô", atendente: "Loja", sistema: "Sistema"};
+    box.scrollTop = box.scrollHeight;
+    setInterval(async () => {
+      try {
+        const r = await fetch(`${box.dataset.poll}?depois=${box.dataset.last}`, {credentials: "same-origin", cache: "no-store"});
+        const data = await r.json();
+        for (const m of data.messages) {
+          const div = document.createElement("div");
+          div.className = `wa-msg wa-${m.author}`;
+          const tag = document.createElement("span");
+          tag.className = "wa-who";
+          tag.textContent = `${who[m.author] || ""} · agora`;
+          div.append(tag, document.createTextNode(m.body));
+          box.append(div);
+          box.dataset.last = m.id;
+        }
+        if (data.messages.length) box.scrollTop = box.scrollHeight;
+      } catch (e) {}
+    }, 5000);
+  })();
+</script>
+{% endblock %}

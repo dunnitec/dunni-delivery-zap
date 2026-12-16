@@ -9,7 +9,7 @@ from collections import defaultdict
 from datetime import datetime, time, timedelta, timezone
 from decimal import Decimal
 
-from app.models import CHANNELS, SOLD_STATUSES, Dispatch, Order, OrderItem, OrderItemFlavor
+from app.models import CHANNELS, ONLINE_CHANNELS, SOLD_STATUSES, Dispatch, Order, OrderItem, OrderItemFlavor
 from app.services.hours import STORE_TZ, late_minutes, local_time, work_day
 
 TOP_FLAVORS = 15
@@ -93,7 +93,7 @@ def sales_report(tenant, start, end):
         "by_channel": _breakdown(confirmed, lambda o: CHANNELS.get(o.channel, o.channel)),
         "by_courier": sorted(({"name": n, "deliveries": v["deliveries"], "fees": v["fees"].quantize(Decimal("0.01"))}
                               for n, v in couriers.items()), key=lambda r: (-r["deliveries"], r["name"])),
-        "online_share": (float(sum((o.total for o in confirmed if o.channel == "site"), Decimal("0")) / revenue * 100)
+        "online_share": (float(sum((o.total for o in confirmed if o.channel in ONLINE_CHANNELS), Decimal("0")) / revenue * 100)
                          if revenue else 0.0),
         "by_neighborhood": _breakdown(confirmed, lambda o: o.neighborhood_name)[:10],
         "top_flavors": [{"name": n, "qty": q} for n, q in top],

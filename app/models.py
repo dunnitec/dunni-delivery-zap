@@ -22,7 +22,10 @@ CATEGORY_ICONS = {"fatia": "Fatia de pizza", "coroa": "Coroa", "trem": "Trem", "
                   "fogo": "Fogo", "coracao": "Coração", "lanche": "Hambúrguer", "tigela": "Tigela (açaí, marmita)"}
 CATEGORY_ACCENTS = {"vermelho": "Vermelho", "dourado": "Dourado", "rosa": "Rosa", "laranja": "Laranja", "verde": "Verde"}
 # de onde veio o pedido
-CHANNELS = {"site": "Site", "balcao": "Balcão", "mesa": "Mesa", "telefone": "Telefone/WhatsApp"}
+CHANNELS = {"site": "Site", "balcao": "Balcão", "mesa": "Mesa", "telefone": "Telefone/WhatsApp",
+            "whatsapp": "WhatsApp (robô)"}
+# feitos pelo próprio cliente (site ou robô do WhatsApp): mesmas regras de loja aberta, pedido mínimo e "pendente"
+ONLINE_CHANNELS = ("site", "whatsapp")
 
 
 def split_options(text):
@@ -155,6 +158,10 @@ class Tenant(db.Model):
     fee_apartment = db.Column(db.Numeric(8, 2))
     fee_condo = db.Column(db.Numeric(8, 2))
     site_options = db.Column(db.Text)  # JSON: como o site aparece e funciona (services/site_options.py)
+    # atendimento pelo WhatsApp (services/wa_options.py): o número da API oficial que é desta loja e o JSON das
+    # mensagens e regras do robô
+    wa_phone_id = db.Column(db.String(40), unique=True)
+    wa_options = db.Column(db.Text)
     # coluna antiga dos planos: não é mais usada, fica só para não mexer no banco desta instalação
     plan = db.Column(db.String(20), nullable=False, default="completo", server_default="completo")
     # plataforma (só /plataforma/ muda): loja no ar ou suspensa
@@ -767,3 +774,55 @@ class Dispatch(db.Model):
 
     courier = db.relationship("Courier")
     orders = db.relationship("Order", backref="dispatch", lazy=True, order_by="Order.id")
+
+
+# ---------- atendimento pelo WhatsApp (services/wa_flow.py) ----------
+WA_STATUSES = {"robo": "Com o robô", "atendente": "Com a loja"}
+
+
+class WaConversation(db.Model):
+    """Conversa de um cliente com a loja pelo WhatsApp. O robô responde enquanto status = "robo"; quando ele não
+    entende ou o cliente pede, passa para a loja (status = "atendente") e acende o alerta (attention)."""
+
+    __tablename__ = "wa_conversations"
+    __table_args__ = (db.UniqueConstraint("tenant_id", "wa_id", name="uq_wa_conversation"),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    tenant_id = db.Column(db.Integer, db.ForeignKey("tenants.id"), nullable=False, index=True)
+    wa_id = db.Column(db.String(40), nullable=False)  # número do cliente no WhatsApp (só dígitos); "sim-…" = teste do painel
+    name = db.Column(db.String(120))  # nome do perfil do WhatsApp (ou o que o cliente disse)
+    status = db.Column(db.String(12), nullable=False, default="robo", server_default="robo")
+    attention = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+    attention_reason = db.Column(db.String(200))
+    attention_at = db.Column(db.DateTime)
+    state_json = db.Column(db.Text)  # carrinho, entrega, pagamento e tentativas do robô (wa_flow.state)
+    order_id = db.Column(db.Integer, db.ForeignKey("orders.id"))  # último pedido feito pela conversa
+    last_in_at = db.Column(db.DateTime)  # última mensagem do cliente (janela de 24 h da Meta)
+    last_message_at = db.Column(db.DateTime, default=utcnow, index=True)
+    created_at = db.Column(db.DateTime, default=utcnow)
+
+    messages = db.relationship("WaMessage", backref="conversation", lazy=True, order_by="WaMessage.id",
+                               cascade="all, delete-orphan")
+    order = db.relationship("Order")
+
+    @property
+    def simulated(self):
+        return self.wa_id.startswith("sim-")
+
+    @property
+    def phone(self):
+        return "" if self.simulated else self.wa_id
+
+
+class WaMessage(db.Model):
+    __tablename__ = "wa_messages"
+
+    id = db.Column(db.Integer, primary_key=True)
+    conversation_id = db.Column(db.Integer, db.ForeignKey("wa_conversations.id"), nullable=False, index=True)
+    direction = db.Column(db.String(3), nullable=False)  # in | out
+    author = db.Column(db.String(12), nullable=False)  # cliente | robo | atendente | sistema
+    kind = db.Column(db.String(12), nullable=False, default="text")  # text | button | audio | image | other
+    body = db.Column(db.Text, nullable=False, default="")
+    wa_message_id = db.Column(db.String(128), index=True)  # id da Meta: a mesma mensagem não é tratada duas vezes
+    created_at = db.Column(db.DateTime, default=utcnow)
+
