@@ -9,11 +9,10 @@
   <li><b>Pausar</b> tira a promoção do site na hora, sem apagar. Toque de novo para ligar.</li>
 </ul>
 {% endblock %}
+{% block page_title %}Promoções{% endblock %}
+{% block lead %}Descontos que aparecem sozinhos no site, nos dias e nos itens que você escolher.{% endblock %}
+{% block head_actions %}<a class="button primary" href="{{ url_for('admin.promo_edit') }}">{{ nav_icon('mais') }}Nova promoção</a>{% endblock %}
 {% block content %}
-<div class="page-head">
-  <h1>Promoções</h1>
-  <a class="button primary" href="{{ url_for('admin.promo_edit') }}">+ Nova promoção</a>
-</div>
 
 {% if not rows %}
 <section class="card empty-promos">

@@ -201,7 +201,7 @@
   }
   function showSoundState() {
     const on = audio && audio.state === "running";
-    soundBtn.textContent = on ? "🔔 Som ligado" : "🔕 Ativar som de novos pedidos";
+    soundBtn.textContent = on ? "Som ligado" : "Ativar som de novos pedidos";
     soundBtn.classList.toggle("on", !!on);
   }
   function enableSound() {

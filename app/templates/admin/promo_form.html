@@ -15,9 +15,11 @@
 {% set which = (posted.get('which-' ~ cur_cat) if posted else ('some' if cur_ids else 'all')) %}
 {% set kind = (posted.get('discount_type') if posted else (p.discount_type if p else 'percent')) %}
 {% set cur_days = (posted.getlist('days')|map('int')|list if posted else (p.weekday_list() if p and p.weekday_list() else [0,1,2,3,4,5,6])) %}
+{% block back %}{{ url_for('admin.promos') }}{% endblock %}
+{% block back_label %}Voltar para promoções{% endblock %}
+{% block page_title %}{{ 'Editar promoção' if promo else 'Nova promoção' }}{% endblock %}
+{% block lead %}Escolha os itens, o desconto e quando a promoção vale. Ela aparece sozinha no site nesses dias.{% endblock %}
 {% block content %}
-<a href="{{ url_for('admin.promos') }}">‹ Voltar para promoções</a>
-<h1>{{ 'Editar promoção' if promo else 'Nova promoção' }}</h1>
 {% if not cats %}<p class="flash error">Cadastre o cardápio antes de criar promoções.</p>{% else %}
 <form method="post" enctype="multipart/form-data" id="promo-form" data-track>
   {{ csrf() }}

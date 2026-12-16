@@ -19,6 +19,6 @@
     <tr><td class="n">{{ loop.index }}</td><td>{{ r.customer.name if r.customer else '—' }}{% if r.customer %} <small class="hint">{{ r.customer.phone }}</small>{% endif %}</td><td class="v">{{ r.orders }} ped.</td><td class="v"><b>{{ r.total|brl }}</b></td></tr>
     {% endfor %}
   </table>
-  <p class="hint">Todos os clientes e o histórico: aba <a href="{{ url_for('admin.customers') }}">Clientes</a>.</p>
+  <p class="hint">Todos os clientes e o histórico: tela <a href="{{ url_for('admin.customers') }}">Clientes</a>.</p>
   {% else %}<p class="empty">Nenhum cliente com cadastro comprou no período.</p>{% endif %}
 </section>

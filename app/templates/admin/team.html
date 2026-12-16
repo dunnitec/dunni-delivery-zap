@@ -1,16 +1,17 @@
 {% extends "admin/base.html" %}
-{% block title %}Equipe{% endblock %}
+{% block title %}Equipe e pagamentos{% endblock %}
 {% block help %}
 <ul>
-  <li><b>Motoboys:</b> escolha como paga cada um. O sistema soma as entregas do dia pelas comandas da aba <a href="{{ url_for('admin.dispatches') }}">Entregas</a> e mostra quanto pagar. Ao tocar em <b>Pagar</b>, o valor entra nos gastos da aba <a href="{{ url_for('admin.accounts') }}">Contas</a>.</li>
+  <li><b>Motoboys:</b> escolha como paga cada um. O sistema soma as entregas do dia pelas comandas da tela <a href="{{ url_for('admin.dispatches') }}">Entregas</a> e mostra quanto pagar. Ao tocar em <b>Pagar</b>, o valor entra nos gastos da tela <a href="{{ url_for('admin.accounts') }}">Contas e gastos</a>.</li>
   <li><b>Funcionários diaristas:</b> marque quem trabalhou no dia. <b>Mensalistas:</b> o salário do mês aparece sozinho.</li>
   <li><b>Vale</b> é um adiantamento: entra nos gastos e desconta do que falta pagar no mês.</li>
   <li>Use as setas ‹ › ou escolha a data para ver ou acertar outro dia.</li>
 </ul>
 {% endblock %}
+{% block page_title %}Equipe e pagamentos{% endblock %}
+{% block lead %}Quanto pagar a cada motoboy e funcionário no dia, e o que já foi pago.{% endblock %}
 {% block content %}
 {% set dia = day.isoformat() if day != today else None %}
-<h1>Equipe</h1>
 <div class="day-nav">
   <a class="button ghost small" href="{{ url_for('admin.team', dia=prev.isoformat()) }}" aria-label="Dia anterior">‹</a>
   <h2 class="period-title">{{ title }}</h2>
@@ -61,7 +62,7 @@
     </details>
   </article>
   {% else %}
-  <p class="hint">Nenhum motoboy cadastrado. Cadastre na aba <a href="{{ url_for('admin.dispatches', _anchor='motoboys') }}">Entregas</a>.</p>
+  <p class="hint">Nenhum motoboy cadastrado. Cadastre na tela <a href="{{ url_for('admin.dispatches', _anchor='motoboys') }}">Entregas</a>.</p>
   {% endfor %}
 </section>
 

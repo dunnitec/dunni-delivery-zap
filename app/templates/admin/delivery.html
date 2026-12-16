@@ -1,5 +1,5 @@
 {% extends "admin/base.html" %}
-{% block title %}Entrega{% endblock %}
+{% block title %}Taxas de entrega{% endblock %}
 {% block help %}
 <ul>
   <li><b>Por bairro:</b> cada bairro tem sua taxa. O cliente escolhe o bairro e a taxa entra no total. Bairro fora da lista fica “a confirmar”.</li>
@@ -7,10 +7,11 @@
   <li>Endereço que o mapa não acha fica com a entrega “a confirmar” — você combina pelo WhatsApp.</li>
 </ul>
 {% endblock %}
+{% block page_title %}Taxas de entrega{% endblock %}
+{% block lead %}Como cobrar a entrega: uma taxa para cada bairro ou pela distância até a loja.{% endblock %}
 {% block content %}
 {% set t = g.tenant %}
 {% set km = t.delivery_mode == 'km' %}
-<h1>Entrega</h1>
 
 <form method="post" action="{{ url_for('admin.delivery_mode') }}" class="card" data-track id="mode-form">
   {{ csrf() }}
@@ -57,7 +58,7 @@
       <a href="https://www.google.com/maps?q={{ t.store_lat }},{{ t.store_lng }}" target="_blank" rel="noopener">Conferir no mapa ›</a></p>
     <label class="check"><input type="checkbox" name="relocate"> procurar de novo (pelo CEP e número)</label>
     {% else %}
-    <p class="hint" id="map-auto" {{ 'hidden' if not km }}>Ao salvar, procuramos a pizzaria no mapa pelo CEP e número (ou pelo endereço da aba Loja: <b>{{ t.address or 'sem endereço' }}</b>).</p>
+    <p class="hint" id="map-auto" {{ 'hidden' if not km }}>Ao salvar, procuramos a pizzaria no mapa pelo CEP e número (ou pelo endereço cadastrado em Loja e horário: <b>{{ t.address or 'sem endereço' }}</b>).</p>
     <label class="check" id="map-find" {{ 'hidden' if km }}><input type="checkbox" name="relocate"> pôr a pizzaria no mapa (pelo CEP e número)</label>
     {% endif %}
     <details class="coords"><summary>O mapa errou o lugar? Colar a localização do Google Maps</summary>

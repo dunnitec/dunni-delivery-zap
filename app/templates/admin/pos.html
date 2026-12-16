@@ -8,9 +8,11 @@
   <li>Escolha a forma de pagamento e toque em <b>Lançar pedido</b>. Ele já entra confirmado e o cupom sai na impressora.</li>
 </ol>
 {% endblock %}
+{% block back %}{{ url_for('admin.orders') }}{% endblock %}
+{% block back_label %}Voltar para pedidos{% endblock %}
+{% block page_title %}Novo pedido{% endblock %}
+{% block lead %}Pedido de balcão, mesa ou telefone. Ele já entra confirmado na lista de pedidos.{% endblock %}
 {% block content %}
-<a class="back" href="{{ url_for('admin.orders') }}">‹ Voltar para pedidos</a>
-<h1>Novo pedido</h1>
 
 <form id="pos" autocomplete="off">
   <section class="card">

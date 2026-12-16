@@ -33,7 +33,7 @@ from app.services.promotions import forget_product
 
 MAX_SIZE_FLAVORS = 6
 BANNER_SIDE = 1600
-ROLES = {"dono": "Dono (acesso a tudo)", "funcionario": "Funcionário (só pedidos)"}
+ROLES = {"dono": "Dono (acesso a tudo)", "funcionario": "Funcionário (pedidos, entregas e esgotados)"}
 
 
 def _back(category_id=None, anchor=None):

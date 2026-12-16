@@ -63,7 +63,7 @@
       <tr><td>Pago no dia (gastos, motoboys, funcionários)</td><td class="v neg">-{{ c.paid_out|brl }}</td></tr>
       <tr class="total"><td>Sobrou</td><td class="v"><b>{{ c.left|brl }}</b></td></tr>
     </table>
-    <p class="hint">Lançar ou apagar gastos: aba <a href="{{ url_for('admin.accounts', dia=c.day.isoformat()) }}">Contas</a>.</p>
+    <p class="hint">Lançar ou apagar gastos: tela <a href="{{ url_for('admin.accounts', dia=c.day.isoformat()) }}">Contas e gastos</a>.</p>
   </section>
   
 </div>

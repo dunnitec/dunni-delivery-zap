@@ -1,20 +1,16 @@
 {% extends "admin/base.html" %}
-{% block title %}Cardápio{% endblock %}
+{% block title %}Itens e preços{% endblock %}
 {% block help %}
 <ul>
   <li>Toque em <b>Editar itens e preços</b> para mudar preço, nome, foto ou adicionar um item novo.</li>
   <li><b>+ Nova categoria</b> cria um grupo novo (ex.: Refrigerantes, Esfihas).</li>
-  <li>As setas ↑ ↓ mudam a ordem no site. <b>Excluir</b> apaga a categoria inteira; para tirar só por um tempo, use o Estoque.</li>
+  <li>As setas ↑ ↓ mudam a ordem no site. <b>Excluir</b> apaga a categoria inteira; para tirar só por um tempo, use a tela Esgotados.</li>
 </ul>
 {% endblock %}
+{% block page_title %}Itens e preços{% endblock %}
+{% block lead %}O cardápio é dividido em <b>categorias</b> (ex.: Pizzas Premium, Refrigerantes). Dentro de cada categoria ficam os <b>itens</b> com os preços.{% endblock %}
+{% block head_actions %}<a class="button primary" href="{{ url_for('admin.category_new') }}">{{ nav_icon('mais') }}Nova categoria</a>{% endblock %}
 {% block content %}
-<div class="page-head">
-  <div>
-    <h1>Cardápio</h1>
-    <p class="hint">O cardápio é dividido em <b>categorias</b> (ex.: Pizzas Premium, Refrigerantes). Dentro de cada categoria ficam os <b>itens</b> com os preços.</p>
-  </div>
-  <a class="button primary" href="{{ url_for('admin.category_new') }}">+ Nova categoria</a>
-</div>
 
 <div class="card search-bar">
   <label class="grow">Procurar um item<input id="search" type="search" placeholder="Ex.: calabresa, coca" autocomplete="off"
@@ -56,7 +52,7 @@
   {% endfor %}
 </div>
 
-<p class="hint">Arraste uma categoria (pelo ⠿) ou use as setas ↑ ↓ para mudar a ordem em que aparecem no site. Para tirar um item do ar por um tempo, use a aba <a href="{{ url_for('admin.stock') }}">Estoque</a>.
+<p class="hint">Arraste uma categoria (pelo ⠿) ou use as setas ↑ ↓ para mudar a ordem em que aparecem no site. Para tirar um item do ar por um tempo, use a tela <a href="{{ url_for('admin.stock') }}">Esgotados</a>.
   Fotos de todos os itens de uma vez: <a href="{{ url_for('admin.photos') }}">ver fotos</a>.</p>
 <script>
   // arrastar e soltar: muda a ordem na tela e salva sozinho

@@ -4,22 +4,19 @@
 <ul>
   <li><b>Adicionar</b>: escreva o nome, coloque o preço de cada tamanho e toque em Adicionar.</li>
   <li><b>Mudar preço</b>: altere o valor na lista e toque em <b>Salvar alterações</b> no fim da lista.</li>
-  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a aba Estoque.</li>
+  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a tela Esgotados.</li>
 </ul>
 {% endblock %}
+{% block back %}{{ url_for('admin.menu') }}{% endblock %}
+{% block back_label %}Voltar para itens e preços{% endblock %}
+{% block page_title %}{{ c.name }}{% endblock %}
+{% block lead %}{% set pizza = c.kind in ('pizza', 'doce') %}{% set picks = c.kind == 'montar' %}{{ kinds[c.kind].label }}{% if c.kind != 'metro' %} · Tamanhos: {% for s in c.sizes() %}{{ s.label }}{% if pizza %} ({{ s.max_flavors }} {{ 'sabor' if s.max_flavors == 1 else 'sabores' }}){% elif picks %} ({{ s.max_flavors }} grátis){% endif %}{{ ', ' if not loop.last }}{% endfor %}{% endif %}{% endblock %}
 {% block content %}
 {% set info = kinds[c.kind] %}
 {% set drink = c.kind == 'bebida' %}
 {% set pizza = c.kind in ('pizza', 'doce') %}
 {% set picks = c.kind == 'montar' %}
 {% set word = 'bebida' if drink else ('sabor' if pizza else 'item') %}
-<a class="back" href="{{ url_for('admin.menu') }}">‹ Voltar para o cardápio</a>
-<div class="page-head">
-  <div>
-    <h1><span aria-hidden="true">{{ info.icon }}</span> {{ c.name }}</h1>
-    <p class="hint">{{ info.label }}{% if c.kind != 'metro' %} · Tamanhos: {% for s in c.sizes() %}{{ s.label }}{% if pizza %} ({{ s.max_flavors }} {{ 'sabor' if s.max_flavors == 1 else 'sabores' }}){% elif picks %} ({{ s.max_flavors }} grátis){% endif %}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</p>
-  </div>
-</div>
 
 {% if c.kind == 'metro' %}
 {# ---------- combo ---------- #}
@@ -159,7 +156,7 @@
   </form>
   {% for p in c.products %}
   <form id="del-{{ p.id }}" method="post" action="{{ url_for('admin.product_delete', product_id=p.id) }}"
-        data-msg="Excluir “{{ p.name }}” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)">{{ csrf() }}</form>
+        data-msg="Excluir “{{ p.name }}” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)">{{ csrf() }}</form>
   <form id="photo-{{ p.id }}" method="post" action="{{ url_for('admin.photo_upload', product_id=p.id) }}" enctype="multipart/form-data">{{ csrf() }}<input type="hidden" name="back" value="{{ c.id }}"></form>
   {% endfor %}
 </section>

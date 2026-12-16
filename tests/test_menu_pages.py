@@ -16,7 +16,7 @@ def test_overview_shows_each_category_with_visible_actions(panel):
         assert c.name in html
         assert f"/demo/admin/cardapio/{c.id}" in html
     assert html.count(">Excluir</button>") == Category.query.filter(Category.kind != "metro").count()
-    assert "+ Nova categoria" in html and "Editar itens e preços" in html
+    assert "</svg>Nova categoria</a>" in html and "Editar itens e preços" in html  # botão no cabeçalho, com ícone de +
 
 
 def test_category_page_has_add_items_settings_and_delete(panel):

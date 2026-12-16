@@ -1,13 +1,14 @@
 {% extends "admin/base.html" %}
-{% block title %}Visual{% endblock %}
+{% block title %}Aparência do site{% endblock %}
 {% block help %}
 <ul>
   <li><b>Banners</b> são as imagens grandes do topo do site, que passam sozinhas. Use imagens bem largas (1600 × 550).</li>
   <li>As setas mudam a ordem. <b>Remover</b> tira o banner do site.</li>
 </ul>
 {% endblock %}
+{% block page_title %}Aparência do site{% endblock %}
+{% block lead %}Cores, letras, fotos e banners do site da loja.{% endblock %}
 {% block content %}
-<h1>Aparência do site</h1>
 
 <form method="post" action="{{ url_for('admin.visual_site') }}" class="card" id="site" data-track>
   {{ csrf() }}
@@ -38,7 +39,7 @@
   <label class="check"><input type="checkbox" name="show_filter" {{ 'checked' if site.show_filter }}> mostrar a caixa <b>“Filtrar cardápio”</b> em cima das categorias</label>
   <label class="check"><input type="checkbox" name="show_infobar" {{ 'checked' if site.show_infobar }}> mostrar a barra <b>aberto/fechado · entrega · pagamento</b> embaixo dos banners</label>
   <label class="check"><input type="checkbox" name="flavor_photos" {{ 'checked' if site.flavor_photos }}> mostrar a <b>foto de cada sabor</b> na hora de escolher</label>
-  <p class="hint">A ordem das categorias no site muda na aba <a href="{{ url_for('admin.menu') }}">Cardápio</a> (arraste ou use as setas).</p>
+  <p class="hint">A ordem das categorias no site muda em <a href="{{ url_for('admin.menu') }}">Itens e preços</a> (arraste ou use as setas).</p>
 
   <h3>Pizza de 2 sabores ou mais</h3>
   <div class="kind-choices">
@@ -77,7 +78,7 @@
     <form method="post" action="{{ url_for('admin.hero_upload') }}" enctype="multipart/form-data">{{ csrf() }}<label class="file">{{ 'Trocar foto do topo' if tenant.hero_image else 'Pôr foto do topo' }}<input type="file" name="photo" accept="image/*" onchange="this.form.submit()"></label></form>
     {% if tenant.hero_image %}<form method="post" action="{{ url_for('admin.hero_remove') }}">{{ csrf() }}<button class="ghost small">Tirar foto do topo</button></form>{% endif %}
   </div>
-  <p class="hint">A frase embaixo do nome (ex.: “A melhor pizzaria da cidade”) fica na aba <a href="{{ url_for('admin.store') }}">Loja</a>.</p>
+  <p class="hint">A frase embaixo do nome (ex.: “A melhor pizzaria da cidade”) fica em <a href="{{ url_for('admin.store') }}">Loja e horário</a>.</p>
 </section>
 
 <section class="card">

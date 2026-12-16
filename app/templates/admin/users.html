@@ -1,20 +1,21 @@
 {% extends "admin/base.html" %}
-{% block title %}Usuários{% endblock %}
+{% block title %}Usuários e senha{% endblock %}
 {% block help %}
 <ul>
-  <li>Crie um usuário para cada funcionário. <b>Funcionário</b> só vê Pedidos e Estoque.</li>
+  <li>Crie um usuário para cada funcionário. <b>Funcionário</b> vê só Pedidos, Entregas e Esgotados.</li>
   <li>Se alguém esquecer a senha, use <b>Redefinir senha</b> e passe a nova para a pessoa.</li>
 </ul>
 {% endblock %}
+{% block page_title %}Usuários e senha{% endblock %}
+{% block lead %}A sua senha e as pessoas que entram no painel.{% endblock %}
 {% block content %}
-<h1>Conta</h1>
 <section class="card">
   <h2>Minha senha</h2>
   <p class="hint">Você está como <b>{{ admin.username }}</b>.</p>
   <a class="button ghost small" href="{{ url_for('admin.password') }}">Trocar minha senha</a>
 </section>
 <h2>Pessoas com acesso ao painel</h2>
-<p class="hint">Funcionário só vê a aba Pedidos (confirmar e cancelar) e pode trocar a própria senha.</p>
+<p class="hint">Funcionário vê só Pedidos, Entregas e Esgotados, e pode trocar a própria senha.</p>
 
 {% for u in accounts %}
 <article class="card user">

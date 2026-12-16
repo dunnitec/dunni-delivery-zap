@@ -17,7 +17,7 @@
     <thead><tr><th>Motoboy</th><th class="v">Saídas</th><th class="v">Entregas</th><th class="v">Km</th><th class="v">Taxas</th></tr></thead>
     {% for c in de.couriers %}<tr><td>{{ c.name }}</td><td class="v">{{ c.trips }}</td><td class="v">{{ c.deliveries }}</td><td class="v">{{ m.qty(c.km) }}</td><td class="v">{{ c.fees|brl }}</td></tr>{% endfor %}
   </table>
-  <p class="hint">Contam as comandas que saíram no período. Pagamentos: aba <a href="{{ url_for('admin.team') }}">Equipe</a>.</p>
+  <p class="hint">Contam as comandas que saíram no período. Pagamentos: tela <a href="{{ url_for('admin.team') }}">Equipe e pagamentos</a>.</p>
   {% else %}<p class="empty">Nenhuma comanda de saída no período.</p>{% endif %}
 </section>
 

@@ -44,7 +44,9 @@ python scripts/servidor_demo.py     # loja de exemplo completa em http://127.0.0
 - Site do cliente: `app/templates/index.html` + `app/static/js/delivery.js` + `app/static/css/delivery.css`
   (layout "Cardápio rápido"). Acompanhamento: `templates/track.html`.
 - Painel: `app/templates/admin/base.html` (casca: menu lateral em 5 grupos) + `app/static/css/admin.css`
-  (o bloco "Modelo A" no fim do arquivo vale por cima dos estilos antigos) + `app/static/js/admin.js`.
+  (os blocos do "Modelo A" no fim do arquivo valem por cima dos estilos antigos) + `app/static/js/admin.js`.
+  Cada tela monta o cabeçalho pelos blocos `page_title`, `lead`, `head_actions` e `back`/`back_label` do
+  `base.html` (não escreva `<h1>` direto no conteúdo); o título deve ser o mesmo nome do menu.
 - `docs/` — levantamento das 155 funcionalidades, classificação (Essencial/Relevante/Opcional), decisões de
   produto, planilha `funcionalidades.xlsx` e o `handoff.md`.
 
