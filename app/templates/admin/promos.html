@@ -9,10 +9,11 @@
   <li><b>Pausar</b> tira a promoção do site na hora, sem apagar. Toque de novo para ligar.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Promoções{% endblock %}
-{% block lead %}Descontos que aparecem sozinhos no site, nos dias e nos itens que você escolher.{% endblock %}
-{% block head_actions %}<a class="button primary" href="{{ url_for('admin.promo_edit') }}">{{ nav_icon('mais') }}Nova promoção</a>{% endblock %}
 {% block content %}
+<div class="page-head">
+  <h1>Promoções</h1>
+  <a class="button primary" href="{{ url_for('admin.promo_edit') }}">+ Nova promoção</a>
+</div>
 
 {% if not rows %}
 <section class="card empty-promos">
@@ -29,6 +30,7 @@
     <div>
       <h2>{{ p.name }}</h2>
       <p class="promo-text">{{ r.text }}</p>
+      {% if r.p.message %}<p class="hint">No site o cliente lê: “{{ r.p.message }}”</p>{% endif %}
     </div>
     <span class="promo-status">{{ r.status }}</span>
   </div>
@@ -37,10 +39,10 @@
     {% for s in r.sample %}<li>{{ s.label }}: <s>{{ s.regular|brl }}</s> <b>{{ s.price|brl }}</b></li>{% endfor %}
     {% if r.total > r.sample|length %}<li class="hint">e mais {{ r.total - r.sample|length }} item(ns)</li>{% endif %}
   </ul>
-  {% else %}
+  {% elif not r.drink %}
   <p class="flash error">Esta promoção não baixa o preço de nenhum item: o preço promocional precisa ser menor que o normal.</p>
   {% endif %}
-  {% if r.skipped %}<p class="hint">Não vale para: {{ r.skipped[:6]|join(', ') }}{% if r.skipped|length > 6 %}…{% endif %} (o preço normal já é menor).</p>{% endif %}
+  {% if r.skipped and r.sample %}<p class="hint">Não vale para: {{ r.skipped[:6]|join(', ') }}{% if r.skipped|length > 6 %}…{% endif %} (o preço normal já é menor).</p>{% endif %}
   <p class="hint">{% if p.show_popup %}Aparece no aviso ao entrar no site.{% else %}Só o selo no cardápio (sem aviso ao entrar).{% endif %}</p>
   <div class="promo-actions">
     <a class="button ghost small" href="{{ url_for('admin.promo_edit', promo_id=p.id) }}">Editar</a>

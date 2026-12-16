@@ -52,7 +52,7 @@ def send(tenant, subs, title, body, url, tag=None):
     })
     jobs = [(s.id, {"endpoint": s.endpoint, "keys": {"p256dh": s.p256dh, "auth": s.auth}}) for s in subs]
     key = app.config["VAPID_PRIVATE_KEY"]
-    claims = {"sub": app.config.get("VAPID_SUBJECT") or "mailto:contato@example.com"}
+    claims = {"sub": app.config.get("VAPID_SUBJECT") or "https://fomio.com.br"}
 
     def run():
         results = [(sid, _post(info, payload, key, claims)) for sid, info in jobs]

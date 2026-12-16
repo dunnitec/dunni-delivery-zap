@@ -1,14 +1,13 @@
 {% extends "admin/base.html" %}
-{% block title %}Aparência do site{% endblock %}
+{% block title %}Visual{% endblock %}
 {% block help %}
 <ul>
   <li><b>Banners</b> são as imagens grandes do topo do site, que passam sozinhas. Use imagens bem largas (1600 × 550).</li>
   <li>As setas mudam a ordem. <b>Remover</b> tira o banner do site.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Aparência do site{% endblock %}
-{% block lead %}Cores, letras, fotos e banners do site da loja.{% endblock %}
 {% block content %}
+<h1>Aparência do site</h1>
 
 <form method="post" action="{{ url_for('admin.visual_site') }}" class="card" id="site" data-track>
   {{ csrf() }}
@@ -39,7 +38,7 @@
   <label class="check"><input type="checkbox" name="show_filter" {{ 'checked' if site.show_filter }}> mostrar a caixa <b>“Filtrar cardápio”</b> em cima das categorias</label>
   <label class="check"><input type="checkbox" name="show_infobar" {{ 'checked' if site.show_infobar }}> mostrar a barra <b>aberto/fechado · entrega · pagamento</b> embaixo dos banners</label>
   <label class="check"><input type="checkbox" name="flavor_photos" {{ 'checked' if site.flavor_photos }}> mostrar a <b>foto de cada sabor</b> na hora de escolher</label>
-  <p class="hint">A ordem das categorias no site muda em <a href="{{ url_for('admin.menu') }}">Itens e preços</a> (arraste ou use as setas).</p>
+  <p class="hint">A ordem das categorias no site muda na aba <a href="{{ url_for('admin.menu') }}">Cardápio</a> (arraste ou use as setas).</p>
 
   <h3>Pizza de 2 sabores ou mais</h3>
   <div class="kind-choices">
@@ -54,7 +53,11 @@
   <label class="check"><input type="checkbox" name="ask_more" {{ 'checked' if site.ask_more }}> depois da borda, perguntar <b>“Quer pedir mais alguma pizza?”</b>: no Sim, a pizza vai para a cesta e o cliente escolhe a próxima; no Não, segue para a bebida e o pagamento</label>
 
   <h3>Bebida junto com a pizza</h3>
+  <label class="check"><input type="checkbox" name="allow_pickup" {{ 'checked' if site.allow_pickup }}> o cliente pode escolher <b>“Retirar na loja”</b> no site (desmarcado: o site só aceita pedido para entrega; balcão e mesa no painel continuam normais)</label>
   <label class="check"><input type="checkbox" name="offer_drink" {{ 'checked' if site.offer_drink }}> depois da borda, perguntar <b>“Quer uma bebida?”</b> e mostrar as bebidas do cardápio (o cliente pode pular)</label>
+
+  <h3>Atendente virtual</h3>
+  <label class="check"><input type="checkbox" name="ai_chat" {{ 'checked' if site.ai_chat }}> mostrar o botão <b>“Dúvidas?”</b> no site: uma inteligência artificial responde o cliente com o cardápio, os preços, as taxas e as promoções da loja{% if not ai_ready %} <i>(ainda sem a chave da API: o botão só aparece depois que ela for configurada)</i>{% endif %}</label>
 
   <div class="savebar"><button class="primary">Salvar como o site funciona</button>
     <button class="ghost" name="reset" value="1" onclick="return confirm('Voltar todas estas opções ao padrão?')">Voltar ao padrão</button></div>
@@ -78,7 +81,7 @@
     <form method="post" action="{{ url_for('admin.hero_upload') }}" enctype="multipart/form-data">{{ csrf() }}<label class="file">{{ 'Trocar foto do topo' if tenant.hero_image else 'Pôr foto do topo' }}<input type="file" name="photo" accept="image/*" onchange="this.form.submit()"></label></form>
     {% if tenant.hero_image %}<form method="post" action="{{ url_for('admin.hero_remove') }}">{{ csrf() }}<button class="ghost small">Tirar foto do topo</button></form>{% endif %}
   </div>
-  <p class="hint">A frase embaixo do nome (ex.: “A melhor pizzaria da cidade”) fica em <a href="{{ url_for('admin.store') }}">Loja e horário</a>.</p>
+  <p class="hint">A frase embaixo do nome (ex.: “A melhor pizzaria da cidade”) fica na aba <a href="{{ url_for('admin.store') }}">Loja</a>.</p>
 </section>
 
 <section class="card">

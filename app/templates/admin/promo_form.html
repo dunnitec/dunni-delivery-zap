@@ -6,6 +6,7 @@
   <li><b>Preço fixo</b> vale para um tamanho só (ex.: Grande). Para todos os tamanhos, use porcentagem.</li>
   <li>Meio a meio continua cobrando o sabor mais caro, já com o desconto de cada sabor.</li>
   <li>Bordas e adicionais não entram no desconto.</li>
+  <li><b>Bebida na promoção</b>: com um item da promoção no pedido, 1 bebida sai grátis ou pelo preço que você puser (se quiser, 1 bebida a cada item). O cliente põe a bebida no pedido e o valor muda sozinho.</li>
 </ul>
 {% endblock %}
 {% macro val(field, default='') %}{{ posted.get(field, '') if posted else default }}{% endmacro %}
@@ -14,12 +15,14 @@
 {% set cur_ids = (posted.getlist('products-' ~ cur_cat)|map('int')|list if posted else (p.product_id_list() if p else [])) %}
 {% set which = (posted.get('which-' ~ cur_cat) if posted else ('some' if cur_ids else 'all')) %}
 {% set kind = (posted.get('discount_type') if posted else (p.discount_type if p else 'percent')) %}
+{% set drink_on = (('drink_on' in posted) if posted else (p.drink_mode in ('all', 'some') if p else false)) %}
+{% set drink_which = (posted.get('drink_which') if posted else ('some' if p and p.drink_mode == 'some' else 'all')) %}
+{% set drink_each = ((posted.get('drink_count') == 'each') if posted else (p.drink_each if p else false)) %}
+{% set cur_drinks = (posted.getlist('drink_ids')|map('int')|list if posted else (p.drink_id_list() if p else [])) %}
 {% set cur_days = (posted.getlist('days')|map('int')|list if posted else (p.weekday_list() if p and p.weekday_list() else [0,1,2,3,4,5,6])) %}
-{% block back %}{{ url_for('admin.promos') }}{% endblock %}
-{% block back_label %}Voltar para promoções{% endblock %}
-{% block page_title %}{{ 'Editar promoção' if promo else 'Nova promoção' }}{% endblock %}
-{% block lead %}Escolha os itens, o desconto e quando a promoção vale. Ela aparece sozinha no site nesses dias.{% endblock %}
 {% block content %}
+<a href="{{ url_for('admin.promos') }}">‹ Voltar para promoções</a>
+<h1>{{ 'Editar promoção' if promo else 'Nova promoção' }}</h1>
 {% if not cats %}<p class="flash error">Cadastre o cardápio antes de criar promoções.</p>{% else %}
 <form method="post" enctype="multipart/form-data" id="promo-form" data-track>
   {{ csrf() }}
@@ -61,18 +64,51 @@
   <section class="card">
     <h2>2. Desconto</h2>
     <div class="kind-choices">
-      <label class="kind-choice"><input type="radio" name="discount_type" value="percent" {{ 'checked' if kind != 'price' }}><span class="kind-icon" aria-hidden="true">%</span><b>Porcentagem</b><small>Ex.: 15% de desconto. Vale para qualquer tamanho.</small></label>
+      <label class="kind-choice"><input type="radio" name="discount_type" value="percent" {{ 'checked' if kind not in ('price', 'none') }}><span class="kind-icon" aria-hidden="true">%</span><b>Porcentagem</b><small>Ex.: 15% de desconto. Vale para qualquer tamanho.</small></label>
       <label class="kind-choice"><input type="radio" name="discount_type" value="price" {{ 'checked' if kind == 'price' }}><span class="kind-icon" aria-hidden="true">R$</span><b>Preço fixo</b><small>Ex.: Calabresa Grande por R$ 34,90. Escolha o tamanho acima.</small></label>
+      <label class="kind-choice"><input type="radio" name="discount_type" value="none" {{ 'checked' if kind == 'none' }}><span class="kind-icon" aria-hidden="true">🥤</span><b>Só a bebida</b><small>O preço do item não muda: a promoção é a bebida (abaixo).</small></label>
     </div>
     <div class="row">
-      <label class="money" data-kind="percent" {{ 'hidden' if kind == 'price' }}>Desconto (%)<input name="percent" inputmode="decimal" placeholder="15" value="{{ val('percent', ('%g'|format(p.value|float)) if p and p.discount_type == 'percent' else '') }}"></label>
+      <label class="money" data-kind="percent" {{ 'hidden' if kind in ('price', 'none') }}>Desconto (%)<input name="percent" inputmode="decimal" placeholder="15" value="{{ val('percent', ('%g'|format(p.value|float)) if p and p.discount_type == 'percent' else '') }}"></label>
       <label class="money" data-kind="price" {{ 'hidden' if kind != 'price' }}>Preço promocional<input name="price" inputmode="decimal" placeholder="34,90" value="{{ val('price', (p.value|money_input) if p and p.discount_type == 'price' else '') }}"></label>
     </div>
     <div class="promo-preview" id="promo-preview" aria-live="polite"></div>
   </section>
 
   <section class="card">
-    <h2>3. Quando vale</h2>
+    <h2>3. Bebida na promoção (opcional)</h2>
+    {% if not drinks %}<p class="hint">Cadastre bebidas no cardápio para poder dar bebida na promoção.</p>{% else %}
+    <label class="check"><input type="checkbox" name="drink_on" id="drink-on" {{ 'checked' if drink_on }}> Dar bebida nesta promoção</label>
+    <div id="drink-box" {{ 'hidden' if not drink_on }}>
+      <div class="row">
+        <label class="money">Preço da bebida na promoção<input name="drink_price" inputmode="decimal" placeholder="0,00" value="{{ val('drink_price', (p.drink_price|money_input) if p and p.drink_price else '') }}"></label>
+      </div>
+      <p class="hint">Deixe em branco ou 0,00 para a bebida sair <b>de graça</b>.</p>
+      <div class="row">
+        <label class="radio"><input type="radio" name="drink_which" value="all" {{ 'checked' if drink_which != 'some' }}> Todas as bebidas</label>
+        <label class="radio"><input type="radio" name="drink_which" value="some" {{ 'checked' if drink_which == 'some' }}> Só algumas bebidas</label>
+      </div>
+      <div class="promo-flavors" id="drink-list" {{ 'hidden' if drink_which != 'some' }}>
+        {% for d in drinks %}
+        <label class="chip"><input type="checkbox" name="drink_ids" value="{{ d.id }}" {{ 'checked' if d.id in cur_drinks }}> {{ d.name }}{% if d.variants %} {{ d.variants[0].label }} ({{ d.variants[0].price|brl }}){% endif %}</label>
+        {% endfor %}
+      </div>
+      <div class="row">
+        <label>Quantos itens da promoção o cliente precisa pedir<input name="drink_min" type="number" min="1" max="20" inputmode="numeric" value="{{ val('drink_min', p.drink_min if p and p.drink_min else 1) }}"></label>
+      </div>
+      <p class="hint">Ex.: 2 = a bebida só vale com 2 pizzas da promoção no pedido.</p>
+      <div class="row">
+        <label class="radio"><input type="radio" name="drink_count" value="one" {{ 'checked' if not drink_each }}> Só 1 bebida por pedido</label>
+        <label class="radio"><input type="radio" name="drink_count" value="each" {{ 'checked' if drink_each }}> Repete (ex.: 1 bebida a cada pizza, ou a cada 2 pizzas)</label>
+      </div>
+      <p class="days-summary" id="drink-summary" aria-live="polite"></p>
+      <p class="hint">O cliente escolhe a bebida no cardápio e o preço muda sozinho no pedido.</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>4. Quando vale</h2>
     <fieldset class="where"><legend>Em quais dias a promoção vale? (marque os dias em que ela vale)</legend>
       <p class="flavor-tools"><button type="button" class="ghost small" data-days="all">Todos os dias</button> <button type="button" class="ghost small" data-days="none">Desmarcar todos</button></p>
       <div class="where-row">{% for d, name in days %}<label class="check"><input type="checkbox" name="days" value="{{ d }}" {{ 'checked' if d in cur_days }}> {{ name|capitalize }}</label>{% endfor %}</div>
@@ -86,9 +122,10 @@
   </section>
 
   <section class="card">
-    <h2>4. Como aparece no site</h2>
-    <label>Frase do aviso (opcional)<input name="message" maxlength="200" value="{{ val('message', p.message if p and p.message else '') }}" placeholder="Ex.: Toda terça, a Calabresa Grande sai mais barata!"></label>
-    <label class="check"><input type="checkbox" name="show_popup" {{ 'checked' if (posted.get('show_popup') if posted else (p.show_popup if p else true)) }}> Mostrar um aviso quando o cliente entrar no site</label>
+    <h2>5. Como aparece no site</h2>
+    <label>Descrição da promoção: o texto que o cliente lê no site<input name="message" maxlength="200" value="{{ val('message', p.message if p and p.message else '') }}" placeholder="Ex.: Na compra de 2 pizzas, o refrigerante sai de graça!"></label>
+    <p class="hint">Escreva do seu jeito. Se deixar em branco, o site monta a frase sozinho{% if auto_text %}: “{{ auto_text }}”{% endif %}.</p>
+    <label class="check"><input type="checkbox" name="show_popup" {{ 'checked' if (posted.get('show_popup') if posted else (p.show_popup if p else true)) }}> Abrir a promoção num pop-up quando o cliente entrar no site</label>
     <p class="hint">O selo “Promoção” no cardápio e o preço antigo riscado aparecem sempre.</p>
     <div class="row">
       {% if p and p.image %}<img class="promo-img" src="{{ url_for('public.uploaded_file', name=p.image) }}" alt="Imagem atual do aviso">
@@ -118,10 +155,29 @@
     if (fl) fl.hidden = !(some && some.value === "some");
     const kind = form.querySelector('input[name="discount_type"]:checked').value;
     form.querySelectorAll("[data-kind]").forEach((el) => { el.hidden = el.dataset.kind !== kind; });
+    drink(kind);
     preview(kind);
+  }
+  // bebida na promoção: mostra a lista e resume em uma frase o que o cliente ganha
+  function drink(kind) {
+    const on = document.getElementById("drink-on"); if (!on) return;
+    if (kind === "none" && !on.checked) on.checked = true;
+    document.getElementById("drink-box").hidden = !on.checked;
+    const some = (form.querySelector('input[name="drink_which"]:checked') || {}).value === "some";
+    document.getElementById("drink-list").hidden = !some;
+    const n = form.querySelectorAll('input[name="drink_ids"]:checked').length, v = num(form.querySelector('[name="drink_price"]').value);
+    const each = (form.querySelector('input[name="drink_count"]:checked') || {}).value === "each";
+    const need = Math.max(1, parseInt(form.querySelector('[name="drink_min"]').value, 10) || 1);
+    const when = each ? (need === 1 ? " a cada item da promoção (2 itens = 2 bebidas)" : ` a cada ${need} itens da promoção (${need * 2} itens = 2 bebidas)`)
+      : (need === 1 ? ": só 1 por pedido, mesmo com mais de um item da promoção" : ` quando pedir ${need} itens da promoção: só 1 bebida por pedido`);
+    const box = document.getElementById("drink-summary");
+    box.className = "days-summary" + (some && !n ? " bad" : "");
+    box.textContent = some && !n ? "Nenhuma bebida marcada: marque pelo menos uma."
+      : `O cliente leva 1 ${some ? (n === 1 ? "bebida (a marcada)" : `bebida (entre as ${n} marcadas)`) : "bebida à escolha"} ${v > 0 ? "por " + money(v) : "de graça"}${when}.`;
   }
   function preview(kind) {
     const box = document.getElementById("promo-preview"), c = data[cat.value], t = current();
+    if (kind === "none") { box.innerHTML = '<p class="hint">O preço do item continua o mesmo. O cliente ganha a bebida escolhida abaixo.</p>'; return; }
     const sizeSel = t.querySelector("select"), size = sizeSel ? sizeSel.value : "";
     const some = (t.querySelector('input[type="radio"]:checked') || {}).value === "some";
     const ids = [...t.querySelectorAll(".promo-flavors input:checked")].map((i) => Number(i.value));

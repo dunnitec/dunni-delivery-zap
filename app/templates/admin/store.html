@@ -1,5 +1,5 @@
 {% extends "admin/base.html" %}
-{% block title %}Loja e horário{% endblock %}
+{% block title %}Loja{% endblock %}
 {% block help %}
 <ul>
   <li>Aqui ficam nome, endereço, formas de pagamento, recados do topo do site, pedido mínimo e o <b>horário</b>.</li>
@@ -7,9 +7,8 @@
   <li>Depois de mudar, toque em <b>Salvar dados da loja</b> no fim da página.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Loja e horário{% endblock %}
-{% block lead %}Dados da loja, formas de pagamento, impressora e horário de atendimento.{% endblock %}
 {% block content %}
+<h1>Loja</h1>
 <form method="post" data-track>
   {{ csrf() }}
   <section class="card">
@@ -38,7 +37,8 @@
 
   <section class="card" id="pix">
     <h2>Pix pelo site (QR Code)</h2>
-    <p class="hint">Quando o cliente escolhe Pix no site, ele recebe na hora o QR Code e o “Pix copia e cola” com o valor exato do pedido, para pagar no app do banco. O dinheiro cai direto na sua conta, sem taxa. Confira no app do banco e marque <b>Pix recebido</b> na tela Pedidos.</p>
+    {% if pix_auto %}<p class="flash ok"><b>Pix automático ligado (Mercado Pago).</b> Cada pedido gera uma cobrança própria; quando o cliente paga, o pedido é confirmado sozinho e o dinheiro cai na conta do Mercado Pago. A chave abaixo só é usada se o Mercado Pago estiver fora do ar.</p>{% endif %}
+    <p class="hint">Quando o cliente escolhe Pix no site, ele recebe na hora o QR Code e o “Pix copia e cola” com o valor exato do pedido, para pagar no app do banco. O dinheiro cai direto na sua conta, sem taxa. Confira no app do banco e marque <b>Pix recebido</b> na aba Pedidos.</p>
     <div class="row">
       <label class="grow">Tipo da chave<select name="pix_key_type">
         {% for k, label in pix_types.items() %}<option value="{{ k }}" {{ 'selected' if k == (tenant.pix_key_type or 'email') }}>{{ label }}</option>{% endfor %}

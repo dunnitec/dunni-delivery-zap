@@ -1,5 +1,5 @@
 {% extends "admin/base.html" %}
-{% block title %}Taxas de entrega{% endblock %}
+{% block title %}Entrega{% endblock %}
 {% block help %}
 <ul>
   <li><b>Por bairro:</b> cada bairro tem sua taxa. O cliente escolhe o bairro e a taxa entra no total. Bairro fora da lista fica “a confirmar”.</li>
@@ -7,11 +7,10 @@
   <li>Endereço que o mapa não acha fica com a entrega “a confirmar” — você combina pelo WhatsApp.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Taxas de entrega{% endblock %}
-{% block lead %}Como cobrar a entrega: uma taxa para cada bairro ou pela distância até a loja.{% endblock %}
 {% block content %}
 {% set t = g.tenant %}
 {% set km = t.delivery_mode == 'km' %}
+<h1>Entrega</h1>
 
 <form method="post" action="{{ url_for('admin.delivery_mode') }}" class="card" data-track id="mode-form">
   {{ csrf() }}
@@ -58,7 +57,7 @@
       <a href="https://www.google.com/maps?q={{ t.store_lat }},{{ t.store_lng }}" target="_blank" rel="noopener">Conferir no mapa ›</a></p>
     <label class="check"><input type="checkbox" name="relocate"> procurar de novo (pelo CEP e número)</label>
     {% else %}
-    <p class="hint" id="map-auto" {{ 'hidden' if not km }}>Ao salvar, procuramos a pizzaria no mapa pelo CEP e número (ou pelo endereço cadastrado em Loja e horário: <b>{{ t.address or 'sem endereço' }}</b>).</p>
+    <p class="hint" id="map-auto" {{ 'hidden' if not km }}>Ao salvar, procuramos a pizzaria no mapa pelo CEP e número (ou pelo endereço da aba Loja: <b>{{ t.address or 'sem endereço' }}</b>).</p>
     <label class="check" id="map-find" {{ 'hidden' if km }}><input type="checkbox" name="relocate"> pôr a pizzaria no mapa (pelo CEP e número)</label>
     {% endif %}
     <details class="coords"><summary>O mapa errou o lugar? Colar a localização do Google Maps</summary>
@@ -89,25 +88,59 @@
     {{ csrf() }}
     <label class="grow">Bairro<input name="name" maxlength="120" required></label>
     <label class="money">Taxa<input name="fee" inputmode="decimal" placeholder="0,00" required></label>
+    <label class="money">Pedido mínimo<input name="min" inputmode="decimal" placeholder="opcional"></label>
     <button class="primary small">Adicionar</button>
   </form>
 </section>
 
+<form method="post" action="{{ url_for('admin.delivery_rules') }}" class="card" data-track>
+  {{ csrf() }}
+  <h2>Regras da entrega</h2>
+  <div class="row">
+    <label class="money">Entrega grátis em pedidos a partir de<input name="free_delivery_from" value="{{ tenant.free_delivery_from|money_input if tenant.free_delivery_from else '' }}" inputmode="decimal" placeholder="não usar"></label>
+    <span class="hint">Valor do pedido sem a entrega. Em branco: a taxa é sempre cobrada.</span>
+  </div>
+  <label class="check"><input type="checkbox" name="deliver_outside" {{ 'checked' if tenant.deliver_outside }}> aceitar pedido de <b>bairro fora da lista</b>, com a taxa combinada pelo WhatsApp (desmarcado: o site avisa que não entrega e não deixa fechar o pedido)</label>
+  {% if not tenant.deliver_outside and not hoods|selectattr("active")|list %}<p class="flash error">Nenhum bairro está marcado como “atende”. Enquanto for assim, o site continua aceitando qualquer bairro com taxa a confirmar, para a loja não ficar sem receber pedidos.</p>{% endif %}
+  <div class="savebar"><button class="primary">Salvar regras</button></div>
+</form>
+
 <form method="post" class="card" data-track>
   {{ csrf() }}
   <h2>Bairros atendidos</h2>
-  <p class="hint">Bairro fora da lista (ou desmarcado) aparece para o cliente como “taxa a confirmar”.</p>
+  <p class="hint">Só aparece para o cliente o bairro marcado como <b>atende</b>. A taxa cobrada fica gravada em cada pedido: mudar a tabela não altera pedidos já feitos. {{ hoods|selectattr("active")|list|length }} de {{ hoods|length }} bairros atendidos.</p>
+  <div class="row bulk-fee">
+    <label class="money">Taxa<input id="bulk-fee" inputmode="decimal" placeholder="0,00"></label>
+    <button type="button" class="ghost small" id="bulk-apply">Aplicar aos bairros da busca e marcar “atende”</button>
+    <span class="hint">Busque (ex.: “Jardim”), digite a taxa e aplique em todos de uma vez. Depois toque em Salvar bairros.</span>
+  </div>
   <div class="search-bar inline-search"><label class="grow">Buscar bairro<input id="search" type="search" autocomplete="off" data-items=".hood" data-sections=".none"></label><span id="search-count" class="hint" aria-live="polite"></span></div>
   {% for h in hoods %}
   <div class="row hood {{ 'off' if not h.active }}" data-name="{{ h.name }}">
     <label class="check"><input type="checkbox" name="active-{{ h.id }}" {{ 'checked' if h.active }}> atende</label>
     <label class="grow">Bairro<input name="name-{{ h.id }}" value="{{ h.name }}" maxlength="120" required></label>
     <label class="money">Taxa<input name="fee-{{ h.id }}" value="{{ h.fee|money_input }}" inputmode="decimal" required></label>
+    <label class="money">Pedido mínimo<input name="min-{{ h.id }}" value="{{ h.min_order|money_input if h.min_order else '' }}" inputmode="decimal" placeholder="—"></label>
     <button class="ghost small icon" form="del-hood-{{ h.id }}">Excluir</button>
   </div>
   {% endfor %}
   <div class="savebar"><button class="primary">Salvar bairros</button></div>
 </form>
+<script>
+  // aplica a mesma taxa em todos os bairros que estão aparecendo na busca
+  document.getElementById("bulk-apply")?.addEventListener("click", () => {
+    const value = document.getElementById("bulk-fee").value.trim();
+    if (!value) { alert("Digite a taxa antes de aplicar."); return; }
+    const rows = [...document.querySelectorAll(".hood")].filter((r) => !r.hidden);
+    if (!rows.length || !confirm(`Aplicar a taxa ${value} em ${rows.length} bairro(s) e marcar como “atende”?`)) return;
+    rows.forEach((r) => {
+      r.querySelector("input[name^=fee-]").value = value;
+      r.querySelector("input[name^=active-]").checked = true;
+      r.classList.remove("off");
+    });
+    rows[0].querySelector("input[name^=fee-]").dispatchEvent(new Event("input", { bubbles: true }));
+  });
+</script>
 {% for h in hoods %}<form id="del-hood-{{ h.id }}" method="post" action="{{ url_for('admin.delivery_delete', hood_id=h.id) }}" data-msg="Excluir o bairro {{ h.name }}? Se for só por um tempo, prefira desmarcar “atende”." onsubmit="return confirm(this.dataset.msg)">{{ csrf() }}</form>{% endfor %}
 {% endif %}
 

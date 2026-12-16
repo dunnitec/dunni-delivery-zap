@@ -201,7 +201,7 @@
   }
   function showSoundState() {
     const on = audio && audio.state === "running";
-    soundBtn.textContent = on ? "Som ligado" : "Ativar som de novos pedidos";
+    soundBtn.textContent = on ? "🔔 Som ligado" : "🔕 Ativar som de novos pedidos";
     soundBtn.classList.toggle("on", !!on);
   }
   function enableSound() {
@@ -235,6 +235,7 @@
   }
 
   let waiting = false; // há pedido novo esperando o toque em “toque para ver”
+  const pixSeen = () => { try { return JSON.parse(sessionStorage.getItem("pixSeen") || "[]"); } catch (e) { return []; } };
   async function poll() {
     try {
       const r = await fetch(`${live.dataset.poll}?desde=${latest}`, { credentials: "same-origin" });
@@ -242,6 +243,22 @@
       if (!r.ok) { status.textContent = "Sem conexão com o servidor. Tentando de novo…"; return; } // ex.: site sendo atualizado
       const data = await r.json();
       document.querySelectorAll("[data-pending]").forEach((b) => { b.textContent = data.pending; b.hidden = !data.pending; });
+      // Pix automático: o Mercado Pago confirmou o pagamento e o pedido já entrou como confirmado
+      const justPaid = (data.paid || []).filter((o) => !pixSeen().includes(o.id));
+      if (justPaid.length) {
+        try { sessionStorage.setItem("pixSeen", JSON.stringify(pixSeen().concat(justPaid.map((o) => o.id)).slice(-50))); } catch (e) { /* sem armazenamento */ }
+        const p = justPaid[justPaid.length - 1];
+        beep();
+        if (live.dataset.autoprint === "1") { // imprime como no botão “Confirmar e imprimir”
+          const go = new URL(location.href);
+          go.searchParams.set("imprimir", p.id);
+          location.href = go.toString();
+          return;
+        }
+        status.textContent = `Pix recebido: pedido #${p.ticket} confirmado — ${p.name} · ${p.total}`;
+        status.classList.add("alert");
+        if (window.scrollY < 80) await refreshList();
+      }
       if (data.new.length) {
         latest = data.latest;
         const last = data.new[data.new.length - 1];

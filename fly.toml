@@ -1,5 +1,4 @@
-# Troque "app" pelo nome do seu app no Fly (fly apps create <nome>)
-app = "pizzaria-delivery"
+app = "dunni-delivery"
 primary_region = "gru"
 
 [build]
@@ -7,18 +6,16 @@ primary_region = "gru"
 [env]
   PORT = "8080"
   # banco SQLite dentro do volume persistente montado em /data
-  DATABASE_URL = "sqlite:////data/app.db"
-  # fotos enviadas pelo painel, no mesmo volume (entram nos snapshots)
+  DATABASE_URL = "sqlite:////data/dunnitec.db"
+  # fotos dos sabores enviadas pelo painel, no mesmo volume (entram nos snapshots)
   UPLOAD_FOLDER = "/data/uploads"
-  # loja aberta em "/" (a raiz do site redireciona para /<slug>/)
-  # DEFAULT_TENANT_SLUG = "demo"
-  # vídeo "como pedir" do site (arquivo em /data/uploads); sem a linha, o botão não aparece
-  # HOWTO_VIDEO = "como-pedir.mp4"
+  # lojas com a opção de frete “até X km cobra R$ Y por km”
+  KM_NEAR_SLUGS = "dunnitec"
 
 # disco persistente: sobrevive a deploys e reinícios. O Fly tira uma cópia
 # (snapshot) por dia; aqui ficam guardadas as dos últimos 14 dias.
 [mounts]
-  source = "app_data"
+  source = "dunnitec_data"
   destination = "/data"
   initial_size = "1gb"
   snapshot_retention = 14

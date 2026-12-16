@@ -7,7 +7,7 @@ import json
 import re
 from decimal import Decimal
 
-from flask import abort, flash, g, jsonify, redirect, render_template, request, url_for
+from flask import abort, current_app, flash, g, jsonify, redirect, render_template, request, url_for
 
 from app.extensions import db
 from app.models import (
@@ -25,7 +25,7 @@ from app.models import (
     Promotion,
 )
 from app.routes.admin import (FormError, _category_or_404, _category_url, _name, _price, _reject, _save, admin_bp,
-                              save_category_look)
+                              rename_category, save_category_look)
 from app.services.business import MAX_PICKS
 from app.services.costs import MAX_FEE, PAY_METHODS, fee_rates
 from app.services.photos import PhotoError, delete_photo, normalize, save_photo
@@ -33,7 +33,7 @@ from app.services.promotions import forget_product
 
 MAX_SIZE_FLAVORS = 6
 BANNER_SIDE = 1600
-ROLES = {"dono": "Dono (acesso a tudo)", "funcionario": "Funcionário (pedidos, entregas e esgotados)"}
+ROLES = {"dono": "Dono (acesso a tudo)", "funcionario": "Funcionário (só pedidos)"}
 
 
 def _back(category_id=None, anchor=None):
@@ -138,7 +138,7 @@ def line_save(category_id):
         abort(400)
     form = request.form
     try:
-        category.name = _name(form.get("name"), "o nome da categoria", max_length=80)
+        rename_category(category, form.get("name"))
         save_category_look(category, form)
         category.allows_addons = "allows_addons" in form
         old_sizes = category.sizes()
@@ -241,6 +241,18 @@ def line_order():
         cats[cid].sort_order = i
     db.session.commit()
     return jsonify(ok=True)
+
+
+@admin_bp.route("/cardapio/<int:category_id>/renomear", methods=["POST"])
+def line_rename(category_id):
+    category = _category_or_404(category_id)
+    old = category.name
+    try:
+        rename_category(category, request.form.get("name"))
+        _save(f"“{old}” agora se chama “{category.name}”." if category.name != old else "O nome continua o mesmo.")
+    except FormError as e:
+        _reject(e)
+    return _back()
 
 
 @admin_bp.route("/cardapio/<int:category_id>/mover", methods=["POST"])
@@ -374,7 +386,8 @@ def _ordered_banners():
 def visual():
     from app.services.site_options import FONTS, options
 
-    return render_template("admin/visual.html", banners=_ordered_banners(), site=options(g.tenant), fonts=FONTS)
+    return render_template("admin/visual.html", banners=_ordered_banners(), site=options(g.tenant), fonts=FONTS,
+                           ai_ready=bool(current_app.config.get("ANTHROPIC_API_KEY")))
 
 
 @admin_bp.route("/visual/site", methods=["POST"])

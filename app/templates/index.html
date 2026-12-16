@@ -44,7 +44,7 @@
     <div class="fact st-wrap"><button type="button" class="st" id="st" onclick="toggleHours(this)" aria-expanded="false" aria-controls="pop-h"><span class="dot" aria-hidden="true"></span><b id="st-txt">Fechado</b><small>ver horários</small></button>
       <div class="pop" id="pop-h" hidden>{% for h in d.hours_rows %}<div><span>{{ h[0] }}</span><span>{{ h[1] }}</span></div>{% endfor %}</div></div>
     <div class="fact"><span>Entrega</span><b>{{ d.tenant.eta }}</b></div>
-    {% if d.tenant.pickup_eta %}<div class="fact"><span>Retirada</span><b>{{ d.tenant.pickup_eta }}</b></div>{% endif %}
+    {% if d.tenant.pickup_eta and d.site.allow_pickup %}<div class="fact"><span>Retirada</span><b>{{ d.tenant.pickup_eta }}</b></div>{% endif %}
     <div class="fact"><span>Taxa</span><b>{% if d.km %}pela distância{% else %}a partir de R$ {{ "%.2f"|format(d.min_fee)|replace(".", ",") }}{% endif %}</b></div>
     {% if d.min_order %}<div class="fact"><span>Pedido mínimo</span><b>R$ {{ "%.2f"|format(d.min_order)|replace(".", ",") }}</b></div>{% endif %}
     <div class="fact"><span>Pagamento</span><b>{{ d.payments|join(", ") }}</b></div>
@@ -61,7 +61,6 @@
   <div class="offers" id="offers" hidden></div>
   {% if d.notices %}<div class="notices">{% for n in d.notices %}<p>{{ n }}</p>{% endfor %}</div>{% endif %}
   {% if howto_video %}<button type="button" class="howto" onclick="howtoOpen()"><span class="howto-ic" aria-hidden="true">▶</span><span><b>Primeira vez aqui?</b><small>Veja no vídeo como pedir e acompanhar o pedido.</small></span></button>{% endif %}
-  <div id="app-bar"></div>
   <div id="acc-card"></div>
 </div>
 
@@ -83,7 +82,7 @@
   <div><h2>{{ d.tenant.name }}</h2><p>WhatsApp: {{ d.tenant.whatsapp_fmt }}</p>{% if d.tenant.instagram %}<p>Instagram: @{{ d.tenant.instagram }}</p>{% endif %}{% if d.tenant.address %}<p>{{ d.tenant.address }}</p>{% endif %}</div>
   <div><h2>Horário</h2><p class="st-foot" id="ft-st">Fechado agora</p>{% for h in d.hours_rows %}<p>{{ h[0] }}: {{ h[1] }}</p>{% endfor %}</div>
   <div><h2>Pagamento na entrega</h2><p>{{ d.payments|join(", ") }}</p><h2>Área de entrega</h2>{% if d.km %}<p>Taxa pela distância{% if d.km.max %}, até {{ "%.1f"|format(d.km.max)|replace(".0", "")|replace(".", ",") }} km{% endif %}</p>{% else %}<p>Taxa por bairro, a partir de R$ {{ "%.2f"|format(d.min_fee)|replace(".", ",") }}</p>{% endif %}</div>
-</div></footer>
+</div><div class="wrap foot-app" id="app-bar"></div></footer>
 
 <button type="button" class="mbar" id="mbar" onclick="openCart()" hidden><span>Ver pedido · <b id="mbar-count">0</b> <span class="sr">itens</span></span><span id="mbar-total">R$ 0,00</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

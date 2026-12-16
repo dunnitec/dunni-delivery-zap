@@ -75,7 +75,9 @@ def data_from_json(cardapio, order_url="#", assets=None):
 def data_from_db(tenant, order_url, assets):
     import json
 
+    from app.extensions import name_order
     from app.models import Addon, Border, Category, Neighborhood
+    from app.services.delivery import outside_allowed
     from app.services.coupons import showcase
     from app.services.hours import is_open, open_hours, store_weekday, wait_text
     from app.services.photos import photo_url
@@ -86,7 +88,8 @@ def data_from_db(tenant, order_url, assets):
 
     from app.services.loyalty import first_order_on, first_order_text
     from app.services.loyalty import public_info as loyalty_public
-    from app.services.promotions import badge, best_price, describe, running
+    from app.services.assistant import enabled as assistant_on
+    from app.services.promotions import badge, best_price, describe, has_drink, running
 
     promos = running(tenant)
     used = set()  # promoções que baixaram o preço de algum item à venda
@@ -134,6 +137,7 @@ def data_from_db(tenant, order_url, assets):
                         "image": photo_url(p.image),
                         "description": p.description or "",
                         **({} if p.accepts_border else {"no_border": True}),
+                        **({"featured": True} if p.featured else {}),
                         **({"daily": True} if p.daily_days and c.kind in DAILY_KINDS else {}),
                         "variants": [variant_data(c, p, v) for v in p.variants if v.active],
                     }
@@ -159,7 +163,7 @@ def data_from_db(tenant, order_url, assets):
         "business": biz(tenant),  # tipo de loja: palavras do site (services/business.py)
         "hours": open_hours(tenant),
         "open": is_open(tenant),
-        "pix": bool(tenant.pix_key),  # QR Code do Pix no pedido feito (app/services/pix.py)
+        "pix": bool(tenant.pix_key) or bool(current_app.config.get("MP_ACCESS_TOKEN")),  # QR Code do Pix no pedido feito (app/services/pix.py)
         # cadastro do cliente: fidelidade e 1º pedido (app/services/loyalty.py); o desconto é calculado no servidor
         "loyalty": loyalty_public(tenant),  # cartões fidelidade ligados
         "coupons": showcase(tenant),  # vitrine de cupons (services/coupons.py)
@@ -176,6 +180,11 @@ def data_from_db(tenant, order_url, assets):
                      else ""),
         "notices": [line.strip() for line in (tenant.notices or "").splitlines() if line.strip()],
         "min_order": float(tenant.min_order or 0),
+        # atendente virtual: o botão “Dúvidas?” só existe com a chave da API e a opção ligada
+        "assistant": {"url": f"/{tenant.slug}/api/assistente"} if assistant_on(tenant) else None,
+        # taxas de entrega: entrega grátis a partir de um valor e se bairro fora da lista pode pedir
+        "delivery": {"free_from": float(tenant.free_delivery_from) if tenant.free_delivery_from else None,
+                     "outside": outside_allowed(tenant)},
         # como o site aparece (Aparência → Como o site funciona) e acréscimo por tipo de endereço (Entrega)
         "site": site_options(tenant),
         "residence_fees": {"apartamento": float(tenant.fee_apartment or 0), "condominio": float(tenant.fee_condo or 0)},
@@ -183,21 +192,25 @@ def data_from_db(tenant, order_url, assets):
         # promoções no ar: viram selo no cardápio e o aviso que abre ao entrar no site
         "promotions": [
             {"id": p.id, "name": p.name, "message": p.message or "", "text": describe(p), "badge": badge(p),
-             "category": p.category.slug, "image": photo_url(p.image), "popup": p.show_popup}
+             "category": p.category.slug, "image": photo_url(p.image), "popup": p.show_popup,
+             # bebida na promoção: o site faz a mesma conta do servidor para mostrar o total certo
+             "target": {"category_id": p.category_id, "ids": p.product_id_list(), "size": p.size_label or ""},
+             "drink": {"price": float(p.drink_price or 0), "each": bool(p.drink_each), "min": p.drink_min or 1,
+                       "ids": p.drink_id_list() if p.drink_mode == "some" else None} if has_drink(p) else None}
             for p in promos
-            if p.id in used
+            if p.id in used or has_drink(p)
         ],
         "addons": [
             {"id": a.id, "name": a.name, "price_whole": float(a.price_whole), "price_half": float(a.price_half)}
-            for a in Addon.query.filter_by(tenant_id=tenant.id, active=True).order_by(Addon.id)
+            for a in Addon.query.filter_by(tenant_id=tenant.id, active=True).order_by(name_order(Addon.name))
         ],
         "borders": [
             {"id": b.id, "group": b.group_name, "name": b.name, "price": float(b.price), **b.rules()}
             for b in Border.query.filter_by(tenant_id=tenant.id, active=True).order_by(Border.id)
         ],
         "neighborhoods": [
-            {"name": n.name, "fee": float(n.fee)}
-            for n in Neighborhood.query.filter_by(tenant_id=tenant.id, active=True).order_by(Neighborhood.name)
+            {"name": n.name, "fee": float(n.fee), **({"min": float(n.min_order)} if n.min_order else {})}
+            for n in Neighborhood.query.filter_by(tenant_id=tenant.id, active=True).order_by(name_order(Neighborhood.name))
         ],
     }
     return _finish(d, order_url, assets)

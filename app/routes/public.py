@@ -8,6 +8,7 @@ from pathlib import Path
 from flask import Blueprint, abort, current_app, make_response, redirect, render_template, request, send_from_directory, url_for
 from PIL import Image, ImageDraw, ImageFont
 
+from app.extensions import csrf
 from app.models import Tenant
 from app.services.menu_data import PAY_ICONS, data_from_db
 
@@ -86,6 +87,16 @@ QUOTES_PER_10_MIN = 40
 _quotes = defaultdict(deque)  # ip → horários das consultas de frete (protege o mapa grátis de abuso)
 
 
+def _too_many_quotes():
+    hits, now = _quotes[request.remote_addr or "?"], time.monotonic()
+    while hits and now - hits[0] > 600:
+        hits.popleft()
+    if len(hits) >= QUOTES_PER_10_MIN:
+        return True
+    hits.append(now)
+    return False
+
+
 def fee_quote(tenant, args):
     """Frete por distância para o checkout (site e painel): preenche o endereço pelo CEP e calcula."""
     from app.services.geo import cep_digits, lookup_cep, quote
@@ -108,13 +119,60 @@ def delivery_quote(slug):
 
     if not km_on(tenant):
         abort(404)
-    hits, now = _quotes[request.remote_addr or "?"], time.monotonic()
+    if _too_many_quotes():
+        return {"ok": False, "error": "Muitas consultas seguidas. Espere alguns minutos."}, 429
+    resp = make_response(fee_quote(tenant, request.args))
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@public_bp.route("/<slug>/api/cep/<cep>")
+def cep_address(slug, cep):
+    """Fechamento por bairro: o cliente digita o CEP e a rua e o bairro vêm preenchidos."""
+    tenant = get_tenant_or_404(slug)
+    from app.services.geo import cep_digits, lookup_cep, plain
+
+    cep = cep_digits(cep)
+    if not cep:
+        return {"ok": True, "found": False}
+    if _too_many_quotes():
+        return {"ok": False, "error": "Muitas consultas seguidas. Espere alguns minutos."}, 429
+    info = lookup_cep(cep) or {}
+    # CEP de outra cidade não escolhe bairro daqui (toda cidade tem um “Centro”)
+    other = bool(info and tenant.store_city and plain(info.get("city", "")) != plain(tenant.store_city))
+    resp = make_response({"ok": True, "found": bool(info), "other_city": other, "street": info.get("street", ""),
+                          "neighborhood": info.get("neighborhood", ""), "city": info.get("city", ""),
+                          "uf": info.get("uf", "")})
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+# ---------- atendente virtual ----------
+
+CHATS_PER_10_MIN = 20
+_chats = defaultdict(deque)  # ip → horários das perguntas (cada resposta custa uma chamada à IA)
+
+
+@public_bp.route("/<slug>/api/assistente", methods=["POST"])
+@csrf.exempt  # JSON do site, sem formulário nem login (como o envio do pedido)
+def assistant_chat(slug):
+    tenant = get_tenant_or_404(slug)
+    from app.services import assistant
+
+    if not assistant.enabled(tenant):
+        abort(404)
+    hits, now = _chats[request.remote_addr or "?"], time.monotonic()
     while hits and now - hits[0] > 600:
         hits.popleft()
-    if len(hits) >= QUOTES_PER_10_MIN:
-        return {"ok": False, "error": "Muitas consultas seguidas. Espere alguns minutos."}, 429
+    if len(hits) >= CHATS_PER_10_MIN:
+        return {"ok": False, "error": "Muitas perguntas seguidas. Espere alguns minutos."}, 429
     hits.append(now)
-    resp = make_response(fee_quote(tenant, request.args))
+    body = request.get_json(silent=True) or {}
+    try:
+        text = assistant.reply(tenant, data_from_db(tenant, "", {}), body.get("messages"))
+    except assistant.AssistantError as e:
+        return {"ok": False, "error": str(e)}
+    resp = make_response({"ok": True, "reply": text})
     resp.headers["Cache-Control"] = "no-store"
     return resp
 

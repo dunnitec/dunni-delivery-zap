@@ -1,5 +1,5 @@
 {% extends "admin/base.html" %}
-{% block title %}Esgotados{% endblock %}
+{% block title %}Estoque{% endblock %}
 {% block help %}
 <ul>
   <li>Acabou algum ingrediente ou bebida? Toque no botão verde para ficar <b>cinza (Esgotado)</b>. O item some do site na hora.</li>
@@ -7,9 +7,9 @@
   <li>Quando chegar de novo, faça o mesmo e ligue outra vez.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Esgotados{% endblock %}
-{% block lead %}Acabou algo? Desligue aqui e o item some do site na hora (não precisa salvar). Ligue de novo quando voltar.{% endblock %}
 {% block content %}
+<h1>Estoque</h1>
+<p class="hint">Acabou algo? Desligue aqui e o item some do site na hora (não precisa salvar). Ligue de novo quando voltar.</p>
 
 <div class="card search-bar stock-tools">
   <label class="grow">Buscar por nome ou ingrediente<input id="search" type="search" autocomplete="off" placeholder="Ex.: calabresa, coca, catupiry"

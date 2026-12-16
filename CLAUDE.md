@@ -9,8 +9,12 @@ de pedidos em `/<slug>/`, o painel do dono em `/<slug>/admin/` e há um painel d
 (quem vende o sistema cria/suspende lojas). Nasceu de um sistema feito para uma loja real (a "loja piloto");
 este repositório é a versão limpa, sem nenhum dado dela.
 
-- Repositório: `dunnitec/dunni-delivery` (privado), branch `main`. É o **único** repositório do produto.
-- O repositório original da loja piloto é outro, na mesma conta do GitHub; ele não é mexido daqui.
+- Repositórios (todos privados, na conta `dunnitec` do GitHub, branch `main`):
+  - o da loja em produção guarda o **código oficial** e não é mexido daqui;
+  - `dunni-delivery` (este) tem o mesmo código, sem o nome daquela loja: loja padrão `dunnitec`, domínio padrão
+    `fomio.com.br`. Foi atualizado a partir do código oficial em 16/12/2026;
+  - `dunni-delivery-zap` é uma cópia deste, para os testes de comunicação com o WhatsApp.
+- O repositório original da loja piloto (de onde o sistema nasceu) também não é mexido daqui.
 
 ## Como trabalhar com o dono do projeto
 - Tudo em **português do Brasil**, linguagem simples.
@@ -23,30 +27,36 @@ este repositório é a versão limpa, sem nenhum dado dela.
 ## Rodar, testar e ver
 ```bash
 python -m venv venv && venv\Scripts\activate && pip install -r requirements-dev.txt
-python -m pytest -q                 # 723 testes, ~3 min; todos passam hoje
+python -m pytest -q                 # 775 testes, ~3 min; todos passam hoje
 python scripts/servidor_demo.py     # loja de exemplo completa em http://127.0.0.1:5055/demo/
 ```
 - Painel da demo: `/demo/admin/`, usuário `dono`, senha `demo12345` (banco recriado a cada partida em `instance/demo.db`).
 - Na máquina dele já existe um venv pronto em `C:\Users\eduardo.macedo\Documents\app-pizzaria\.venv-modelo`.
 - `.claude/launch.json` tem dois servidores para a prévia: `site-demo` (porta 5055) e `prototipos` (porta 8765).
-- Instalação do zero (sem demo): `flask db upgrade`, `python seed.py data/exemplo/cardapio.json`,
-  `flask create-admin demo dono`, `flask create-platform-admin admin`, `python run.py`.
+- Instalação do zero (sem demo): `flask db upgrade`, `python seed.py data/dunnitec/cardapio.json` (loja `dunnitec`,
+  cardápio vazio; `data/exemplo/cardapio.json` traz uma loja com cardápio), `flask create-admin dunnitec dono`,
+  `flask create-platform-admin admin`, `python run.py`.
 
 ## Mapa do código
-- `app/models.py` — todas as tabelas. Migrações em `migrations/versions/` (Alembic; última: `e1f4a7c9b236` remove planos).
+- `app/models.py` — todas as tabelas. Migrações em `migrations/versions/` (Alembic; última: `a7e2c9d4b681`, bebida
+  na promoção). A coluna `tenants.plan` ficou no banco, sem uso.
 - `app/services/order_create.py` (`place_order`) — **coração do pedido**: valida, recalcula preço (`pricing.py`),
   frete (bairro ou km, `geo.py`), descontos (fidelidade, 1º pedido, cupom — vale o maior), Pix, grava e monta a
   mensagem do WhatsApp. Usado pelo site e pelo PDV (balcão/mesa/telefone).
 - `app/services/pricing.py` — regra de preço oficial. Meio a meio cobra o sabor mais caro; adicional usa
   `price_half` **só em tamanho pequeno** (regex `broto|pequen|mini|individual|meia`), não no meio a meio.
+- `app/services/mercadopago.py` — Pix automático pelo Mercado Pago (com `MP_ACCESS_TOKEN` nos secrets); sem ele,
+  vale o Pix pela chave da loja, conferido à mão no painel.
+- `app/services/assistant.py` — atendente virtual do site com IA (Anthropic: `ANTHROPIC_API_KEY`, `AI_MODEL`,
+  `AI_DAILY_LIMIT`); o dono liga em Aparência.
 - `app/routes/` — `public.py` (site), `orders.py` (API do pedido), `account.py` (conta do cliente), `admin*.py`,
   `finance.py`, `dispatch.py`, `pos.py`, `promos.py`, `coupons.py`, `loyalty_admin.py`, `push_admin.py`, `platform.py`.
 - Site do cliente: `app/templates/index.html` + `app/static/js/delivery.js` + `app/static/css/delivery.css`
   (layout "Cardápio rápido"). Acompanhamento: `templates/track.html`.
 - Painel: `app/templates/admin/base.html` (casca: menu lateral em 5 grupos) + `app/static/css/admin.css`
   (os blocos do "Modelo A" no fim do arquivo valem por cima dos estilos antigos) + `app/static/js/admin.js`.
-  Cada tela monta o cabeçalho pelos blocos `page_title`, `lead`, `head_actions` e `back`/`back_label` do
-  `base.html` (não escreva `<h1>` direto no conteúdo); o título deve ser o mesmo nome do menu.
+  O acabamento de 18/11 (cabeçalho padrão em todas as telas) **não está** no código oficial: ficou só no
+  histórico, no commit `3ad91ae`.
 - `docs/` — levantamento das 155 funcionalidades, classificação (Essencial/Relevante/Opcional), decisões de
   produto, planilha `funcionalidades.xlsx` e o `handoff.md`.
 
@@ -61,3 +71,4 @@ python scripts/servidor_demo.py     # loja de exemplo completa em http://127.0.0
   fundo) **não têm efeito** no layout novo — ainda aparecem no painel (ver pendências no handoff).
 - WhatsApp: decisão de produto é **não usar a API paga da Meta**; os avisos automáticos ficam no Web Push e as
   mensagens de WhatsApp são links `wa.me` (alguém toca em Enviar). Nunca usar APIs não oficiais (risco de banimento).
+  Os testes de comunicação com o WhatsApp são feitos no repositório `dunni-delivery-zap`.

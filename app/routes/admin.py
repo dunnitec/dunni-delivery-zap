@@ -9,7 +9,7 @@ import re
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
-from flask import Blueprint, Response, abort, flash, g, redirect, render_template, request, session, url_for
+from flask import current_app, Blueprint, Response, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.extensions import db
@@ -135,7 +135,7 @@ def _template_context():
             "is_owner": bool(g.admin and g.admin.role == "dono"), "pending_count": pending,
             "sold_out_count": sold_out, "kinds": KINDS,
             "biz": biz(g.tenant), "kind_order": kind_order(g.tenant), "business_types": BUSINESS_TYPES,
-            "wait_text": wait_text}
+            "wait_text": wait_text, "now_utc": utcnow(), "pix_auto": bool(current_app.config.get("MP_ACCESS_TOKEN"))}
 
 
 def _price(text, what, positive=False):
@@ -291,8 +291,12 @@ def orders_poll():
     base = Order.query.filter_by(tenant_id=g.tenant.id)
     new = base.filter(Order.id > since).order_by(Order.id).limit(20).all() if since is not None else []
     latest = db.session.query(db.func.max(Order.id)).filter(Order.tenant_id == g.tenant.id).scalar() or 0
+    # Pix automático que caiu há pouco e ainda não foi impresso: o painel avisa e imprime (services/mercadopago.py)
+    paid = base.filter(Order.pix_charge_id.isnot(None), Order.pix_paid_at >= utcnow() - timedelta(minutes=10),
+                       Order.printed_at.is_(None), Order.status == "confirmado").order_by(Order.id).limit(10).all()
     return {
         "latest": latest,
+        "paid": [{"id": o.id, "ticket": o.ticket, "name": o.customer_name, "total": brl(o.total)} for o in paid],
         "pending": base.filter_by(status="pendente").count(),
         "new": [{"id": o.id, "ticket": o.ticket, "name": o.customer_name, "total": brl(o.total)} for o in new],
     }
@@ -414,6 +418,21 @@ def _category_or_404(category_id):
     return Category.query.filter_by(tenant_id=g.tenant.id, id=category_id).first_or_404()
 
 
+def rename_category(category, text, what="o nome da categoria"):
+    """Troca o nome da categoria. O site, o balcão, as promoções e a fidelidade leem o nome daqui; os pedidos
+    já feitos guardam uma cópia do nome, então ela é trocada junto para os relatórios não dividirem a categoria em duas."""
+    from app.models import OrderItem
+
+    name = _name(text, what, max_length=80)
+    if name == category.name:
+        return
+    taken = Category.query.filter(Category.tenant_id == category.tenant_id, Category.id != category.id).all()
+    if any(c.name.lower() == name.lower() for c in taken):
+        raise FormError(f"Já existe uma categoria chamada “{name}”. Escolha outro nome.")
+    OrderItem.query.filter_by(category_id=category.id).update({"category_name": name}, synchronize_session=False)
+    category.name = name
+
+
 def save_category_look(category, form):
     """Subtítulo, ícone e cor do título da categoria no site (valor desconhecido volta ao padrão)."""
     if "icon" not in form:
@@ -462,6 +481,8 @@ def menu_save(category_id):
             product.active = f"active-{product.id}" in form
             if "border_field" in form:
                 product.accepts_border = f"border-{product.id}" in form
+            if "featured_field" in form:
+                product.featured = f"featured-{product.id}" in form
             if "daily_field" in form:  # combo do dia: dias marcados (0 = domingo)
                 days = sorted({int(x) for x in form.getlist(f"daily-{product.id}") if x in "0123456" and len(x) == 1})
                 product.daily_days = ",".join(map(str, days)) or None
@@ -529,7 +550,7 @@ def combo_save(category_id):
         abort(400)
     form = request.form
     try:
-        category.name = _name(form.get("name"), "o nome do combo", max_length=80)
+        rename_category(category, form.get("name"), "o nome do combo")
         save_category_look(category, form)
         lines = Category.query.filter(Category.tenant_id == g.tenant.id, Category.kind.notin_(("metro", "bebida")))
         valid = {c.slug for c in lines}
@@ -931,7 +952,9 @@ def _save_border_groups(form, borders):
 
 @admin_bp.route("/entrega", methods=["GET", "POST"])
 def delivery():
-    hoods = Neighborhood.query.filter_by(tenant_id=g.tenant.id).order_by(Neighborhood.name).all()
+    from app.extensions import name_order
+
+    hoods = Neighborhood.query.filter_by(tenant_id=g.tenant.id).order_by(name_order(Neighborhood.name)).all()
     if request.method == "POST":
         form = request.form
         try:
@@ -941,6 +964,8 @@ def delivery():
                         hood.name = _name(form[f"name-{hood.id}"], "o nome do bairro")
                     hood.fee = _price(form[f"fee-{hood.id}"], f"taxa de {hood.name}")
                     hood.active = f"active-{hood.id}" in form
+                    if f"min-{hood.id}" in form:
+                        hood.min_order = _optional_money(form[f"min-{hood.id}"], f"o pedido mínimo de {hood.name}")
             _save("Taxas de entrega salvas.")
         except FormError as e:
             _reject(e)
@@ -1068,6 +1093,19 @@ def delivery_residence():
     return redirect(url_for("admin.delivery"))
 
 
+@admin_bp.route("/entrega/regras", methods=["POST"])
+def delivery_rules():
+    """Entrega grátis a partir de um valor e o que fazer com bairro fora da lista."""
+    tenant, form = g.tenant, request.form
+    try:
+        tenant.free_delivery_from = _optional_money(form.get("free_delivery_from"), "a entrega grátis") or None
+        tenant.deliver_outside = "deliver_outside" in form
+        _save("Regras de entrega salvas.")
+    except FormError as e:
+        _reject(e)
+    return redirect(url_for("admin.delivery"))
+
+
 @admin_bp.route("/entrega/novo", methods=["POST"])
 def delivery_new():
     try:
@@ -1077,7 +1115,8 @@ def delivery_new():
         ).first()
         if exists:
             raise FormError(f"O bairro “{exists.name}” já está na lista.")
-        db.session.add(Neighborhood(tenant_id=g.tenant.id, name=name, fee=_price(request.form.get("fee"), f"taxa de {name}")))
+        db.session.add(Neighborhood(tenant_id=g.tenant.id, name=name, fee=_price(request.form.get("fee"), f"taxa de {name}"),
+                                    min_order=_optional_money(request.form.get("min"), f"o pedido mínimo de {name}")))
         _save(f"Bairro “{name}” adicionado.")
     except FormError as e:
         _reject(e)

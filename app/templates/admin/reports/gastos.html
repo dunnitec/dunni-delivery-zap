@@ -19,7 +19,7 @@
       {% for p in sp.people %}<tr><td>{{ p.name }} <small class="hint">{{ p.kind }}</small></td><td class="v">{% if p.advances %}<small class="hint">vales {{ p.advances|brl }}</small>{% endif %}</td><td class="v"><b>{{ p.paid|brl }}</b></td></tr>
       {% else %}<tr><td class="empty">Nenhum pagamento de equipe no período.</td></tr>{% endfor %}
     </table>
-    <p class="hint">Pagamentos feitos pelo botão Pagar da tela <a href="{{ url_for('admin.team') }}">Equipe e pagamentos</a>.</p>
+    <p class="hint">Pagamentos feitos pelo botão Pagar da aba <a href="{{ url_for('admin.team') }}">Equipe</a>.</p>
   </section>
 </div>
 
@@ -31,6 +31,6 @@
     <tr><td>{{ e.day.strftime('%d/%m') }}</td><td><b>{{ e.category_name }}</b>{% if e.description %} · {{ e.description }}{% endif %}{% if e.is_advance %} <span class="tag">vale</span>{% endif %}</td><td class="v">{{ e.amount|brl }}</td></tr>
     {% endfor %}
   </table>
-  <p class="hint">Para lançar ou apagar: tela <a href="{{ url_for('admin.accounts') }}">Contas e gastos</a>.</p>
+  <p class="hint">Para lançar ou apagar: aba <a href="{{ url_for('admin.accounts') }}">Contas</a>.</p>
   {% else %}<p class="empty">Nenhum gasto lançado no período.</p>{% endif %}
 </section>

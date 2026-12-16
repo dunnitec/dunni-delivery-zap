@@ -7,8 +7,8 @@ e descarta as alterações feitas pelo painel.
 
 Uso:
     flask db upgrade                              # cria/atualiza as tabelas
-    python seed.py data/exemplo/cardapio.json        # primeira carga
-    python seed.py data/exemplo/cardapio.json --reset
+    python seed.py data/dunnitec/cardapio.json        # primeira carga
+    python seed.py data/dunnitec/cardapio.json --reset
 """
 
 import json
@@ -150,7 +150,7 @@ def seed_from_file(path, reset=False):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    file_path = args[0] if args else "data/exemplo/cardapio.json"
+    file_path = args[0] if args else "data/dunnitec/cardapio.json"
     app = create_app()
     with app.app_context():
         try:

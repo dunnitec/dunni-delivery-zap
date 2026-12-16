@@ -1,18 +1,17 @@
 {% extends "admin/base.html" %}
-{% block title %}Contas e gastos{% endblock %}
+{% block title %}Contas{% endblock %}
 {% block help %}
 <ul>
   <li><b>Vendido</b> soma os pedidos que você <b>confirmou</b> (os mesmos do Relatório). Pendentes e cancelados não entram.</li>
-  <li><b>Gastos</b> são o que você lança aqui (mercado, gás, aluguel...) e os pagamentos feitos em <a href="{{ url_for('admin.team') }}">Equipe e pagamentos</a> (motoboys e funcionários entram sozinhos).</li>
+  <li><b>Gastos</b> são o que você lança aqui (mercado, gás, aluguel...) e os pagamentos feitos na aba <a href="{{ url_for('admin.team') }}">Equipe</a> (motoboys e funcionários entram sozinhos).</li>
   <li><b>Sobrou</b> = vendido − gastos.</li>
   <li>Lançou errado? Toque em <b>Apagar</b> na linha do gasto.</li>
   <li>Para ver outro dia, use as setas ‹ › ou escolha a data. Qualquer período (semana, ano...) e o lucro real ficam em <a href="{{ url_for('admin.reports', tipo='gastos') }}">Relatórios</a>.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Contas e gastos{% endblock %}
-{% block lead %}Quanto entrou, quanto saiu e quanto sobrou no dia ou no mês. Lance aqui os gastos da loja.{% endblock %}
 {% block content %}
 {% set here = url_for('admin.accounts', periodo='mes' if month else None, dia=day.isoformat() if day != today else None) %}
+<h1>Contas</h1>
 
 <div class="filters">
   <a href="{{ url_for('admin.accounts') }}" class="{{ 'cur' if not month and day == today }}">Hoje</a>

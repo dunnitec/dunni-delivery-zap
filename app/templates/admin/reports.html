@@ -5,14 +5,13 @@
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="{{ url_for('admin.costs') }}">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="{{ url_for('admin.costs') }}">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Relatórios{% endblock %}
-{% block lead %}Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.{% endblock %}
 {% block content %}
 {% set args = {'tipo': kind, 'inicio': start.isoformat(), 'fim': end.isoformat()} if kind != 'fechamento' else {'tipo': kind, 'dia': end.isoformat()} %}
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   {% for k, name, hint in kinds %}

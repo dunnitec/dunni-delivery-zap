@@ -1,16 +1,20 @@
 {% extends "admin/base.html" %}
-{% block title %}Itens e preços{% endblock %}
+{% block title %}Cardápio{% endblock %}
 {% block help %}
 <ul>
   <li>Toque em <b>Editar itens e preços</b> para mudar preço, nome, foto ou adicionar um item novo.</li>
   <li><b>+ Nova categoria</b> cria um grupo novo (ex.: Refrigerantes, Esfihas).</li>
-  <li>As setas ↑ ↓ mudam a ordem no site. <b>Excluir</b> apaga a categoria inteira; para tirar só por um tempo, use a tela Esgotados.</li>
+  <li>As setas ↑ ↓ mudam a ordem no site. <b>Renomear</b> troca o nome da categoria no site, no balcão e nos relatórios. <b>Excluir</b> apaga a categoria inteira; para tirar só por um tempo, use o Estoque.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Itens e preços{% endblock %}
-{% block lead %}O cardápio é dividido em <b>categorias</b> (ex.: Pizzas Premium, Refrigerantes). Dentro de cada categoria ficam os <b>itens</b> com os preços.{% endblock %}
-{% block head_actions %}<a class="button primary" href="{{ url_for('admin.category_new') }}">{{ nav_icon('mais') }}Nova categoria</a>{% endblock %}
 {% block content %}
+<div class="page-head">
+  <div>
+    <h1>Cardápio</h1>
+    <p class="hint">O cardápio é dividido em <b>categorias</b> (ex.: Pizzas Premium, Refrigerantes). Dentro de cada categoria ficam os <b>itens</b> com os preços.</p>
+  </div>
+  <a class="button primary" href="{{ url_for('admin.category_new') }}">+ Nova categoria</a>
+</div>
 
 <div class="card search-bar">
   <label class="grow">Procurar um item<input id="search" type="search" placeholder="Ex.: calabresa, coca" autocomplete="off"
@@ -40,6 +44,10 @@
         <form method="post" action="{{ url_for('admin.line_move', category_id=c.id) }}">{{ csrf() }}<input type="hidden" name="dir" value="up"><button class="ghost small" {{ 'disabled' if loop.first }} title="Mostrar mais para cima no site" aria-label="Subir {{ c.name }}">↑</button></form>
         <form method="post" action="{{ url_for('admin.line_move', category_id=c.id) }}">{{ csrf() }}<input type="hidden" name="dir" value="down"><button class="ghost small" {{ 'disabled' if loop.last }} title="Mostrar mais para baixo no site" aria-label="Descer {{ c.name }}">↓</button></form>
       </div>
+      <form method="post" action="{{ url_for('admin.line_rename', category_id=c.id) }}" data-name="{{ c.name }}"
+            onsubmit="const n=prompt('Novo nome da categoria (aparece no site):',this.dataset.name);if(!n||!n.trim()||n.trim()===this.dataset.name)return false;this.elements.name.value=n.trim();">
+        {{ csrf() }}<input type="hidden" name="name"><button class="ghost small">Renomear</button>
+      </form>
       {% if c.kind != 'metro' %}
       <form method="post" action="{{ url_for('admin.line_delete', category_id=c.id) }}"
             data-msg="Excluir a categoria “{{ c.name }}” e os {{ c.products|length }} itens dela? Os pedidos antigos continuam nos relatórios. Não dá para desfazer."
@@ -52,7 +60,7 @@
   {% endfor %}
 </div>
 
-<p class="hint">Arraste uma categoria (pelo ⠿) ou use as setas ↑ ↓ para mudar a ordem em que aparecem no site. Para tirar um item do ar por um tempo, use a tela <a href="{{ url_for('admin.stock') }}">Esgotados</a>.
+<p class="hint">Arraste uma categoria (pelo ⠿) ou use as setas ↑ ↓ para mudar a ordem em que aparecem no site. Para tirar um item do ar por um tempo, use a aba <a href="{{ url_for('admin.stock') }}">Estoque</a>.
   Fotos de todos os itens de uma vez: <a href="{{ url_for('admin.photos') }}">ver fotos</a>.</p>
 <script>
   // arrastar e soltar: muda a ordem na tela e salva sozinho

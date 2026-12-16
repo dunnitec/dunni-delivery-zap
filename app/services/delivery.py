@@ -32,3 +32,26 @@ def calculate_fee(tenant_id, neighborhood_name):
     if hood:
         return Decimal(str(hood.fee)), True
     return None, False
+
+
+def find_hood(tenant_id, neighborhood_name):
+    """Bairro atendido com este nome, ou None (não cadastrado ou desligado)."""
+    if not neighborhood_name:
+        return None
+    return Neighborhood.query.filter_by(tenant_id=tenant_id, name=neighborhood_name, active=True).first()
+
+
+def outside_allowed(tenant):
+    """Bairro fora da lista pode pedir (taxa combinada pelo WhatsApp)?
+
+    Só deixa de poder quando o dono desligou a opção E já existe pelo menos um bairro atendido:
+    com a lista vazia a loja ficaria sem conseguir receber nenhum pedido de entrega.
+    """
+    if tenant.deliver_outside:
+        return True
+    return not Neighborhood.query.filter_by(tenant_id=tenant.id, active=True).first()
+
+
+def free_delivery(tenant, subtotal):
+    """Pedido (sem a entrega) alcançou o valor de entrega grátis da loja?"""
+    return bool(tenant.free_delivery_from) and subtotal >= tenant.free_delivery_from

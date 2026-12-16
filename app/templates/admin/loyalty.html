@@ -45,9 +45,9 @@
   <div class="promo-actions"><button class="primary">{{ title }}</button></div>
 </form>
 {% endmacro %}
-{% block page_title %}Fidelidade e 1º pedido{% endblock %}
-{% block lead %}{{ registered }} cliente(s) com cadastro no site. Veja os selos de cada um em <a href="{{ url_for('admin.customers') }}">Clientes</a>.{% endblock %}
 {% block content %}
+<h1>Fidelidade e 1º pedido</h1>
+<p class="hint">{{ registered }} cliente(s) com cadastro no site. Veja os selos de cada um em <a href="{{ url_for('admin.customers') }}">Clientes</a>.</p>
 
 {% for r in rows %}
 {% set p = r.p %}

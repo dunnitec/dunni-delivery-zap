@@ -1,5 +1,5 @@
 {% extends "admin/base.html" %}
-{% block title %}Custo dos produtos{% endblock %}
+{% block title %}Custos{% endblock %}
 {% block help %}
 <ul>
   <li>Aqui você diz <b>quanto custa fazer</b> cada item (ingredientes + caixa). Com isso o relatório <a href="{{ url_for('admin.reports', tipo='lucro') }}">Lucro real</a> mostra o lucro de verdade, a margem e o markup de cada pizza.</li>
@@ -8,11 +8,11 @@
   <li><b>Taxa da maquininha</b>: a % que a operadora desconta no débito, no crédito e no Pix (se o Pix cai pela maquininha).</li>
 </ul>
 {% endblock %}
-{% block page_title %}Custo dos produtos{% endblock %}
-{% block lead %}Preencha o que souber e toque em <b>Salvar custos</b> no fim da página. Vale para as vendas de agora em diante e para estimar as antigas.{% endblock %}
 {% block content %}
+<h1>Custos</h1>
+<p class="hint">Preencha o que souber e toque em <b>Salvar custos</b> no fim da página. Vale para as vendas de agora em diante e para estimar as antigas.</p>
 
-<form method="post" class="costs-form" data-track>
+<form method="post" class="costs-form">
   {{ csrf() }}
   <section class="card" id="taxas">
     <h2>Taxa da maquininha</h2>
@@ -64,6 +64,6 @@
   </section>
   {% endif %}
 
-  <div class="savebar"><button class="primary">Salvar custos</button></div>
+  <div class="sticky-save"><button class="primary big">Salvar custos</button></div>
 </form>
 {% endblock %}

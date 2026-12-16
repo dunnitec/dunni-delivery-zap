@@ -15,7 +15,7 @@ from markupsafe import Markup
 from app.services.menu_data import PAY_ICONS, data_from_json
 
 ROOT = Path(__file__).parent
-src = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data/exemplo/cardapio.json")
+src = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data/dunnitec/cardapio.json")
 cardapio = json.loads(src.read_text(encoding="utf-8"))
 slug = cardapio["tenant"]["slug"]
 out = Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / f"{slug}-pizzaria-previa.html")

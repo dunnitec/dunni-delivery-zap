@@ -144,3 +144,36 @@ def import_static_banners(slug):
             db.session.add(Banner(tenant_id=tenant.id, image=save_photo(f, slug, max_side=1600), sort_order=i))
     db.session.commit()
     click.echo(f"{len(files)} banner(s) copiado(s) para o painel.")
+
+
+@click.command("importar-bairros")
+@click.argument("slug")
+@click.argument("arquivo", type=click.Path(exists=True, dir_okay=False))
+@click.option("--taxa", default="0", help="Taxa inicial de cada bairro (padrão 0,00).")
+@click.option("--atende", is_flag=True, help="Já entra marcado como atendido (padrão: desligado, até o dono pôr a taxa).")
+def import_neighborhoods(slug, arquivo, taxa, atende):
+    """Cadastra os bairros de um arquivo de texto (um por linha). Não mexe nos que já existem.
+
+    Linhas em branco e títulos de grupo como "A – C" são ignorados; o "- " do começo é retirado.
+    Exemplo: flask importar-bairros dunnitec data/dunnitec/bairros_salto.txt
+    """
+    import re
+    from decimal import Decimal
+
+    from app.models import Neighborhood
+
+    tenant = Tenant.query.filter_by(slug=slug).first()
+    if not tenant:
+        raise click.ClickException(f"Loja '{slug}' não encontrada.")
+    fee = Decimal(taxa.replace(",", "."))
+    have = {n.name.strip().lower() for n in Neighborhood.query.filter_by(tenant_id=tenant.id)}
+    added = 0
+    for line in Path(arquivo).read_text(encoding="utf-8").splitlines():
+        name = " ".join(line.strip().lstrip("-•*").split())
+        if not name or re.fullmatch(r"[A-ZÀ-Ý] [–-] [A-ZÀ-Ý]", name) or name.lower() in have:
+            continue
+        db.session.add(Neighborhood(tenant_id=tenant.id, name=name[:120], fee=fee, active=atende))
+        have.add(name.lower())
+        added += 1
+    db.session.commit()
+    click.echo(f"{added} bairro(s) cadastrado(s) em {tenant.name}; total agora: {len(have)}.")

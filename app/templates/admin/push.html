@@ -8,9 +8,8 @@
   <li>Texto curto funciona melhor: título com até 60 letras e uma frase com até 160.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Avisos no celular{% endblock %}
-{% block lead %}Mensagens que chegam no celular de quem ativou os avisos no site.{% endblock %}
 {% block content %}
+<h1>Avisos no celular</h1>
 {% if not enabled %}<p class="flash error">Os avisos ainda não estão ligados no servidor (faltam as chaves VAPID). Fale com quem cuida do site.</p>{% endif %}
 <div class="kpis">
   <div class="kpi"><span>Celulares com avisos</span><b>{{ stats.total }}</b></div>

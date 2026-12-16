@@ -1,4 +1,4 @@
-# Handoff — onde o projeto está (18/11/2026)
+# Handoff — onde o projeto está (16/12/2026)
 
 Resumo de tudo que foi feito nas conversas com o Claude entre 10/11 e 18/11/2026, para continuar o trabalho
 numa conta nova sem o histórico das conversas. Atualize este arquivo quando fechar ou abrir frentes de trabalho.
@@ -20,9 +20,11 @@ numa conta nova sem o histórico das conversas. Atualize este arquivo quando fec
 | 16/11 | 3 modelos do painel (A Lateral / B Seções / C Central) | `prototipos/painel/` |
 | 16/11 | **Escolhido o Modelo A "Lateral"** e aplicado no painel real (menu em 5 grupos, visual neutro, gaveta no celular) | commit `30f0033` |
 | 16/11 | Busca do cardápio no padrão iFood: "Buscar no cardápio" + seletor de categorias, preso no topo | commit `197126e` |
-| 18/11 | **Todas as telas do painel no padrão do Modelo A**: cabeçalho padrão (título igual ao menu, frase do que a tela faz, botões), faixa de números, seletor segmentado, tabelas, barra de salvar escura quando há alteração, cartões de escolha sem emoji; textos de ajuda sem os nomes antigos das abas | `base.html`, `admin.css`, telas do painel |
+| 18/11 | **Todas as telas do painel no padrão do Modelo A**: cabeçalho padrão (título igual ao menu, frase do que a tela faz, botões), faixa de números, seletor segmentado, tabelas, barra de salvar escura quando há alteração, cartões de escolha sem emoji; textos de ajuda sem os nomes antigos das abas. **Não está no código oficial** (ver 16/12) | commit `3ad91ae` |
+| 16/12 | **Código trocado pela versão oficial** (a da loja em produção), sem o nome daquela loja: loja padrão `dunnitec`, domínio padrão `fomio.com.br`, sem a logo. Vieram Pix automático (Mercado Pago), atendente com IA, promoção com bebida, regras de taxa por bairro, CEP no fechamento, renomear categoria, sabor mais vendido, loja só com entrega e outros | este repositório |
+| 16/12 | Criado `dunnitec/dunni-delivery-zap`, cópia deste repositório, para os testes de comunicação com o WhatsApp | GitHub |
 
-Estado dos testes no fim: **723 passam** (`python -m pytest -q`).
+Estado dos testes no fim: **775 passam** (`python -m pytest -q`, 16/12).
 
 ## 2. Decisões de produto já tomadas (não reabrir sem o dono pedir)
 Detalhes em `docs/decisoes-produto.md`.
@@ -40,6 +42,8 @@ Detalhes em `docs/decisoes-produto.md`.
   horário, Pagamento e Pix, Impressora, Taxas de entrega, Aparência do site, Usuários e senha).
 
 ## 3. O que está pela metade
+0. **O código agora é o oficial.** O que foi feito aqui entre 16/11 e 18/11 e não estava nele (o acabamento das
+   telas do painel) ficou só no histórico, no commit `3ad91ae`. Para trazer de volta, é preciso aplicar por cima.
 1. **"Pagamento e Pix" e "Impressora"** aparecem no menu, mas são âncoras dentro de "Loja e horário"
    (`store.html#pagamento`, `#impressora`). Separar em telas próprias exige rotas novas.
 2. **Aparência do site com opções mortas:** grade/lista, tema claro/escuro, "sabores numa tela ou um por tela",
@@ -54,10 +58,10 @@ Detalhes em `docs/decisoes-produto.md`.
 - Separar "Pagamento e Pix" e "Impressora" em telas (3.1) e limpar a Aparência (3.2).
 - Varredura de qualidade: código sem uso (`vulture`), cobertura dos testes, revisão de segurança e performance.
   Os comandos do plugin agent-skills (`/review`, `/ship`) revisam só a mudança atual: passar o escopo.
-- Lacunas que o mercado tem e o produto não (`docs/classificacao-funcionalidades.md`, seção 6): Pix automático
-  e cartão online (hoje o Pix é conferido à mão), nota fiscal NFC-e, integração com iFood/99Food, tela de cozinha (KDS).
+- Lacunas que o mercado tem e o produto não (`docs/classificacao-funcionalidades.md`, seção 6): cartão online
+  (o Pix automático já existe, pelo Mercado Pago), nota fiscal NFC-e, integração com iFood/99Food, tela de cozinha (KDS).
 - Novo desenho dos planos de assinatura do SaaS (depois do corte de funcionalidades).
-- Deploy: `fly.toml` está genérico (`pizzaria-delivery`, volume `app_data`); nunca foi publicado.
+- Deploy: `fly.toml` usa o app `dunni-delivery` e o volume `dunnitec_data`; este repositório nunca foi publicado.
   O banco de produção é SQLite em volume (uma máquina só); para crescer, PostgreSQL (`DATABASE_URL`).
 
 ## 5. Ainda não testado
@@ -76,5 +80,5 @@ Detalhes em `docs/decisoes-produto.md`.
 - `scripts/servidor_demo.py`: loja de exemplo completa e servidor (ver CLAUDE.md).
 - Fora do repositório, na máquina do dono: `..\_scripts\` (scripts usados uma vez: limpeza da loja piloto,
   remoção dos planos, geração da planilha) e `..\.venv-modelo\` (venv com tudo instalado).
-- Contas no `gh` da máquina: `dunnitec` (ativa, dona do repositório), `ejmacedo` e `acokorte-ti`.
+- GitHub nesta máquina: o `gh` mostra a conta `ejmacedo`, e o token em uso age como `dunnitec` (dona dos repositórios).
 - Plugin instalado no Claude Code: **agent-skills** (Addy Osmani), escopo de usuário.

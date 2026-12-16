@@ -7,10 +7,10 @@ from decimal import Decimal
 from flask import flash, g, redirect, render_template, request, url_for
 
 from app.extensions import db
-from app.models import Category, Promotion
+from app.models import Category, Product, Promotion
 from app.routes.admin import FormError, _name, _price, _reject, admin_bp
 from app.services.photos import PhotoError, delete_photo, save_photo
-from app.services.promotions import WEEKDAY_NAMES, describe, discounted, status, store_today
+from app.services.promotions import WEEKDAY_NAMES, describe, discounted, has_drink, status, store_today
 
 MAX_PERCENT = 90
 POPUP_IMAGE_SIDE = 1200
@@ -34,6 +34,12 @@ def _date(text, what):
         return date.fromisoformat(text)
     except ValueError:
         raise FormError(f"Data inválida em {what}.") from None
+
+
+def _drinks():
+    """Bebidas do cardápio, para escolher quais entram na promoção."""
+    return (Product.query.join(Category).filter(Product.tenant_id == g.tenant.id, Category.kind == "bebida")
+            .order_by(Product.name).all())
 
 
 def examples(promo, limit=4):
@@ -96,9 +102,39 @@ def _fill(promo, form):
             # entraria na promoção com o mesmo preço fixo
             promo.size_label = sizes[0]
         promo.value = _price(form.get("price"), "o preço promocional", positive=True)
+    elif kind == "none":
+        if "drink_on" not in form:
+            raise FormError("Sem desconto no item, a promoção precisa dar a bebida: marque “Dar bebida nesta promoção”.")
+        promo.value = Decimal("0")
     else:
-        raise FormError("Escolha o tipo de desconto: porcentagem ou preço fixo.")
+        raise FormError("Escolha o tipo de desconto: porcentagem, preço fixo ou só a bebida.")
     promo.discount_type = kind
+
+    if "drink_on" in form:
+        if category.kind == "bebida":
+            raise FormError("A bebida é o brinde: escolha em “Categoria” o que o cliente precisa pedir para ganhar (ex.: Pizzas).")
+        valid = {p.id for p in _drinks()}
+        if not valid:
+            raise FormError("Cadastre as bebidas no cardápio antes de criar uma promoção com bebida.")
+        text = form.get("drink_price", "").strip()
+        promo.drink_price = _price(text, "o preço da bebida na promoção") if text else Decimal("0")
+        promo.drink_each = form.get("drink_count") == "each"
+        need = form.get("drink_min", "").strip() or "1"
+        if not need.isdigit() or not 1 <= int(need) <= 20:
+            raise FormError("Em “quantos itens o cliente precisa pedir”, digite um número de 1 a 20.")
+        promo.drink_min = int(need)
+        if promo.drink_price < 0:
+            raise FormError("O preço da bebida na promoção não pode ser negativo.")
+        if form.get("drink_which") == "some":
+            ids = [int(x) for x in form.getlist("drink_ids") if x.isdigit() and int(x) in valid]
+            if not ids:
+                raise FormError("Marque pelo menos uma bebida, ou escolha “Todas as bebidas”.")
+            promo.drink_mode, promo.drink_ids = "some", json.dumps(ids)
+        else:
+            promo.drink_mode, promo.drink_ids = "all", None
+    else:
+        promo.drink_mode = promo.drink_ids = promo.drink_price = None
+        promo.drink_each, promo.drink_min = False, 1
 
     days = sorted({int(d) for d in form.getlist("days") if d.isdigit() and 0 <= int(d) <= 6})
     if not days:
@@ -133,7 +169,7 @@ def promos():
         code, text = status(p, today)
         sample, total, skipped = examples(p)
         rows.append({"p": p, "code": code, "status": text, "text": describe(p), "sample": sample, "total": total,
-                     "skipped": skipped})
+                     "skipped": skipped, "drink": has_drink(p)})
     order = {"no_ar": 0, "hoje_nao": 1, "agendada": 2, "pausada": 3, "encerrada": 4}
     rows.sort(key=lambda r: order[r["code"]])
     return render_template("admin/promos.html", rows=rows)
@@ -160,14 +196,14 @@ def promo_edit(promo_id=None):
             db.session.add(promo)
         db.session.commit()
         sample, total, skipped = examples(promo)
-        if not total:
+        if not total and not has_drink(promo):
             flash(f"“{promo.name}” foi salva, mas não baixa o preço de nenhum item: confira o valor "
                   "(o preço promocional precisa ser menor que o normal).", "error")
         else:
             msg = f"Promoção “{promo.name}” salva."
             code, text = status(promo)
             msg += " Já está no ar no site." if code == "no_ar" else f" Situação: {text.lower()}."
-            if skipped:
+            if skipped and total:
                 msg += f" Não vale para: {', '.join(skipped[:5])} (o preço normal já é menor)."
             flash(msg, "ok")
         return redirect(url_for("admin.promos"))
@@ -181,6 +217,7 @@ def _form(promo, posted):
         {"id": p.id, "name": p.name, "variants": [{"label": v.label, "price": float(v.price)} for v in p.variants]}
         for p in c.products]} for c in cats}, ensure_ascii=False).replace("</", "<\\/")
     return render_template("admin/promo_form.html", promo=promo, posted=posted, cats=cats, sizes=sizes, cats_json=cats_json,
+                           drinks=_drinks(), auto_text=describe(promo) if promo is not None and promo.id and posted is None else None,
                            days=[(d, WEEKDAY_NAMES[d]) for d in FORM_DAYS], max_percent=MAX_PERCENT)
 
 

@@ -10,7 +10,7 @@
 {% if p.mode == 'ficha' and p.covered_share < 100 %}
 <p class="notice">{{ m.pct(100 - p.covered_share, 0) }} das vendas ({{ p.uncovered_sales|brl }}) são de itens <b>sem custo cadastrado</b> e contam como custo zero. O lucro real é menor do que aparece. <a href="{{ url_for('admin.costs') }}">Preencher custos</a></p>
 {% elif p.mode == 'compras' %}
-<p class="notice">Nenhum custo cadastrado ainda: o custo dos produtos é o que você lançou em Contas e gastos como <b>Mercado, Bebidas e Embalagens</b>. Para ver o lucro de cada pizza, preencha a tela <a href="{{ url_for('admin.costs') }}">Custo dos produtos</a>.</p>
+<p class="notice">Nenhum custo cadastrado ainda: o custo dos produtos é o que você lançou em Contas como <b>Mercado, Bebidas e Embalagens</b>. Para ver o lucro de cada pizza, preencha a aba <a href="{{ url_for('admin.costs') }}">Custos</a>.</p>
 {% endif %}
 
 <div class="two">

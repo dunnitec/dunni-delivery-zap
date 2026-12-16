@@ -721,160 +721,6 @@ a.tile.attention{border:1px solid #FCD34D;background:var(--amber-bg)}
 }
 @media (max-width:720px){h1{font-size:24px}}
 @media print{.side,.topbar,.tabbar,.scrim,.skip{display:none!important}.main{padding:0;max-width:none}}
-
-/* ======================================================================
-   Todas as telas no padrão do Modelo A: cabeçalho da página, faixa de números,
-   seletor segmentado, tabelas, barra de salvar, cartões de escolha e situação colorida.
-   ====================================================================== */
-/* cabeçalho: voltar, título, frase do que a tela faz e botões principais */
-.back,a.back{display:inline-flex;align-items:center;gap:4px;min-height:32px;margin:0 0 12px;color:var(--mute);text-decoration:none;font-size:14px}
-.back:hover{color:var(--ink)}
-.back .ic{width:16px;height:16px}
-.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 24px}
-.page-head h1{margin:0}
-.ph-txt{flex:1 1 320px;min-width:0}
-.lead{margin:4px 0 0;color:var(--mute);max-width:72ch}
-.head-acts{display:flex;flex-wrap:wrap;gap:8px}
-.main>h2,.main>form>h2{margin:32px 0 12px}
-.card>h2:first-of-type,.card>.cost-cat-head h2{margin-bottom:4px}
-.card>h2:first-of-type+.hint{margin-top:0}
-.card>h2:first-of-type+:not(.hint){margin-top:12px}
-.card h3{margin:20px 0 8px}
-
-/* formulários: rótulo acima do campo, como no protótipo */
-label{font-size:14px;color:var(--ink-2);font-weight:500}
-input:not([type=checkbox]):not([type=radio]),select,textarea{margin-top:6px}
-.row{gap:12px;padding:12px 0}
-.check,.radio{font-size:14px}
-fieldset{border-color:var(--line)}
-fieldset.where{background:#FBFBFA}
-.line-settings{border-color:var(--line)}
-details{border-top-color:var(--line)}
-summary{color:var(--ink-2);font-weight:500}
-code{background:var(--side)}
-label.file{display:inline-flex;align-items:center;justify-content:center;min-height:36px;border-radius:var(--r-sm);font-weight:600}
-.card label.file{padding:0 16px;min-height:44px}
-
-/* faixa de números: um bloco só, com divisórias (antes eram cartões soltos) */
-.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0 0 16px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.kpis.kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kpi{background:var(--surface);border:0;border-radius:0;padding:16px 20px;min-width:0}
-.kpi span{font-size:13px;font-weight:500}
-.kpi b{font-size:22px;font-weight:600}
-.kpis-mini .kpi b{font-size:17px}
-.kpi-ok b{color:var(--green)}
-.kpi-bad b,.neg{color:var(--danger)}
-.delta.good{color:var(--green)}
-.delta.bad{color:var(--danger)}
-
-/* seletor segmentado (períodos, situação dos pedidos, atalhos de categoria) */
-.filters{flex-wrap:nowrap;gap:4px;width:fit-content;max-width:100%;padding:4px;margin:0 0 16px;background:var(--side);border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;scrollbar-width:none}
-.cost-table td.v input:not([type=checkbox]){width:120px;margin-left:auto;text-align:right}
-.row .money{flex:0 1 140px}
-.row .time{flex:0 1 160px}
-.team-row .row .money,.add-row .money{flex:0 0 168px}
-.filters a{flex:1 0 auto;justify-content:center;min-height:40px;padding:0 14px;border:0;border-radius:var(--r-sm);background:none;color:var(--ink-2);font-size:14px;font-weight:500;white-space:nowrap}
-.filters a:hover{background:var(--hover);color:var(--ink)}
-.filters a.cur{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line-2)}
-
-/* tabelas */
-table.list,table.rank{font-size:14px}
-.list td,.rank td{padding:10px 8px;border-top-color:var(--line)}
-.list thead th{padding:0 8px 10px;border-bottom:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mute)}
-.list td:first-child,.list th:first-child,.rank td:first-child{padding-left:0}
-.list td:last-child,.list th:last-child,.rank td:last-child{padding-right:0}
-.list tr.total td{border-top:1px solid var(--line-2)}
-.hbar{background:var(--ink-2)}
-.bar{background:var(--ink-2)}
-.bar-col:hover .bar,.bar-col:focus .bar{background:var(--ink)}
-.cal td{border-color:var(--line)}
-.cal td.out{background:#FBFBFA}
-.cal td.has{background:var(--side)}
-.cal td a:hover{background:var(--hover)}
-.cal-head a{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:20px;color:var(--ink-2)}
-.cal-head a:hover{background:var(--hover)}
-
-/* navegação por dia (Contas, Equipe, fechamento) */
-.day-nav{gap:12px;margin:0 0 8px}
-.day-nav .button,.day-nav span.button{width:44px;padding:0;font-size:20px}
-.period-title{font-size:20px;font-weight:600}
-.day-pick{gap:8px 12px;margin:0 0 24px}
-.day-pick label{font-size:14px;color:var(--ink-2)}
-
-/* barra de salvar: fica no fim do formulário e, quando há alteração não salva, gruda embaixo em escuro */
-.main form .savebar,.main .savebar{position:static;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;margin-top:16px;padding:0;background:none;border-radius:var(--r)}
-.main form.dirty .savebar{position:sticky;bottom:16px;z-index:15;padding:12px 12px 12px 20px;background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(28,25,23,.18)}
-.main form.dirty .savebar::before{content:"Alterações não salvas";margin-right:auto;color:#fff;font-size:14px;font-weight:500}
-.main form.dirty .savebar button.primary{background:#fff;color:var(--ink)}
-.main form.dirty .savebar button.primary:hover{background:var(--hover)}
-.main form.dirty .savebar button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-
-/* cartões de escolha (tipo de loja, forma de cobrar, origem do pedido...): sem emoji, borda marca a escolha */
-.kind-choices{gap:12px}
-.kind-choice{gap:2px;padding:14px 16px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);font-size:15px}
-.kind-choice b{font-weight:600}
-.kind-choice .kind-icon,.cat-overview .cat-icon{display:none}
-.kind-choice:hover{background:#FBFBFA}
-.kind-choice:has(input:checked){border-color:var(--ink);background:var(--side);box-shadow:inset 0 0 0 1px var(--ink)}
-
-/* situação com pílula colorida (promoções, cupons, fidelidade), igual aos pedidos */
-.card.promo{border-left:4px solid var(--line-2)}
-.card.promo.st-no_ar{border-left-color:var(--green-dot)}
-.card.promo.st-agendada,.card.promo.st-hoje_nao{border-left-color:var(--amber-dot)}
-.card.promo.st-pausada,.card.promo.st-encerrada{opacity:1}
-.card.promo.st-pausada .promo-text,.card.promo.st-encerrada .promo-text{color:var(--mute)}
-.tag.promo{border:0}
-.promo-head h2{margin:0 0 4px}
-.promo-status{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:var(--side);color:var(--ink-2);font-size:13px;font-weight:600}
-.promo-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.st-no_ar .promo-status{background:var(--green-bg);color:var(--green)}
-.st-agendada .promo-status,.st-hoje_nao .promo-status{background:var(--amber-bg);color:var(--amber)}
-.promo-prices b,.promo-preview b{color:var(--ink)}
-.promo-actions{margin-top:16px}
-.promo-preview,.stamp-preview{background:#FBFBFA;border-color:var(--line-2)}
-.stamps span.gift{border-color:var(--amber-dot);background:var(--amber-bg)}
-
-/* avisos, vazios e blocos de apoio */
-.notice{background:var(--amber-bg);color:var(--amber);border:0;border-radius:var(--r-sm);padding:12px 16px}
-.notice a{color:inherit;font-weight:600}
-.card.empty,.card.empty-promos{padding:32px;border-style:dashed;border-color:var(--line-2);text-align:center}
-.card.empty-promos .big-status{font-size:17px}
-.money-check div,.pos-customer,.worked{background:var(--side);border-radius:var(--r-sm)}
-.money-check b{font-weight:600}
-.photo-item .no-photo,.item-row .thumb span{background:var(--side)}
-.add-card{border:1px dashed var(--line-2)}
-.pos-builder{border:1px solid var(--ink)}
-.cat-overview.dragging{outline-color:var(--ink)}
-.report-kinds{gap:8px}
-.report-kinds a{border-radius:var(--r-sm)}
-.report-kinds a:hover{border-color:var(--line-2);background:#FBFBFA}
-.report-kinds a.cur{background:var(--side)}
-.search-bar{padding:16px 20px}
-.live{padding:12px 20px}
-.team-row,.stock-item,.steps li,.ready-order,.d-orders li,.drink-row,.cart-line,.time-row,.item-row{border-top-color:var(--line)}
-.cust-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-.cust-head b{font-weight:600}
-.user .cust-head span{color:var(--mute)}
-.card.narrow{margin:0}
-
-@media (max-width:960px){
-  .main form.dirty .savebar{bottom:72px}
-}
-@media (max-width:720px){
-  .page-head{align-items:stretch}
-  .head-acts{width:100%}
-  .head-acts .btn,.head-acts .button,.head-acts button{flex:1}
-  .kpis{grid-template-columns:1fr 1fr}
-  .kpis.kpis-3{grid-template-columns:1fr}
-  .kpi{padding:12px 14px}
-  .kpi b{font-size:18px}
-  .main form.dirty .savebar{padding:12px}
-  .main form.dirty .savebar::before{width:100%}
-  .main form.dirty .savebar button{flex:1}
-  .search-bar{padding:12px 16px}
-  .check{white-space:normal;align-items:flex-start;min-width:0}
-  .check input{flex:none;margin-top:2px}
-}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* só nesta cópia: aviso que nada é salvo */
@@ -994,27 +840,17 @@ table.list,table.rank{font-size:14px}
     <main class="main" id="main" tabindex="-1"><section class="scr" id="tela-inicio" data-tela="inicio" data-title="Início · Pizzaria Modelo" data-nav="inicio"><template class="trilha"><span>Operação</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Início</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Início</h1>
-          <p class="lead">A situação da loja agora, o fechamento de hoje e o que precisa de atenção.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <p>Esta é a primeira tela do painel. Aqui você vê se a loja está recebendo pedidos e o resumo do dia.</p>
 <ul>
   <li><b>Fechar agora</b>: o site para de aceitar pedidos na hora (bom para feriado ou imprevisto). Fica fechado até você abrir de novo.</li>
-  <li><b>Voltar a seguir o horário</b>: o site abre e fecha sozinho, no horário cadastrado em Loja e horário.</li>
-  <li>Os números de hoje contam só os pedidos que você <b>confirmou</b> na tela Pedidos.</li>
+  <li><b>Voltar a seguir o horário</b>: o site abre e fecha sozinho, no horário da aba Loja.</li>
+  <li>Os números de hoje contam só os pedidos que você <b>confirmou</b> na aba Pedidos.</li>
 </ul>
 </div></details>
       
       
+<h1>Início</h1>
 
 <section class="card store-now is-open" data-open="1">
   <p class="big-status">A loja está <b>ABERTA</b> para pedidos</p>
@@ -1038,10 +874,10 @@ table.list,table.rank{font-size:14px}
   </div>
   
 <dl class="closing-list">
-  <div class="cl-row cl-big"><dt>Faturamento total do dia</dt><dd>R$ 336,00</dd></div>
+  <div class="cl-row cl-big"><dt>Faturamento total do dia</dt><dd>R$ 328,00</dd></div>
   <div class="cl-row"><dt>Quantidade de pedidos</dt><dd>5</dd></div>
   <div class="cl-sep"></div>
-  <div class="cl-row"><dt>Dinheiro</dt><dd>R$ 67,00</dd></div><div class="cl-row"><dt>PIX</dt><dd>R$ 133,00</dd></div><div class="cl-row"><dt>Cartão de débito</dt><dd>R$ 61,00</dd></div><div class="cl-row"><dt>Cartão de crédito</dt><dd>R$ 75,00</dd></div>
+  <div class="cl-row"><dt>Dinheiro</dt><dd>R$ 67,00</dd></div><div class="cl-row"><dt>PIX</dt><dd>R$ 129,00</dd></div><div class="cl-row"><dt>Cartão de débito</dt><dd>R$ 61,00</dd></div><div class="cl-row"><dt>Cartão de crédito</dt><dd>R$ 71,00</dd></div>
   <div class="cl-sep"></div>
   <div class="cl-row"><dt>Taxas de entrega</dt><dd>R$ 30,00</dd></div>
   <div class="cl-row"><dt>Compras de ingredientes</dt><dd>R$ 186,40</dd></div>
@@ -1061,13 +897,13 @@ table.list,table.rank{font-size:14px}
   
   <p class="sl-group">Bebidas</p>
   <dl>
-    <div class="cl-row"><dt>Refrigerante Lata 350 ml</dt><dd>4</dd></div>
+    <div class="cl-row"><dt>Água 500 ml</dt><dd>4</dd></div>
   </dl>
   
   <p class="sl-note">Meio a meio conta meia pizza para cada sabor.</p>
 </div>
 
-  <p class="hint"><b>2 pedido(s) pendente(s)</b> (R$ 136,00) ainda não entraram — <a href="#pedidos">confirmar</a>.</p>
+  <p class="hint"><b>2 pedido(s) pendente(s)</b> (R$ 132,00) ainda não entraram — <a href="#pedidos">confirmar</a>.</p>
 </section>
 
 <section class="card times">
@@ -1099,7 +935,7 @@ table.list,table.rank{font-size:14px}
   <a class="card tile " href="#esgotados">
     <span class="tile-num">0</span>
     <span>itens esgotados (fora do site)</span>
-    <span class="tile-link">Ir para Esgotados ›</span>
+    <span class="tile-link">Ir para o Estoque ›</span>
   </a>
     <a class="card tile promo-on" href="#promocoes">
     <span class="tile-num">1</span>
@@ -1151,18 +987,6 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-pedidos" data-tela="pedidos" data-title="Pedidos · Pizzaria Modelo" data-nav="pedidos" hidden><template class="trilha"><span>Operação</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Pedidos</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Pedidos</h1>
-          <p class="lead">O pedido entra aqui quando o cliente clica em finalizar. Confirme quando a mensagem chegar no WhatsApp; cancele os que nunca chegaram.</p>
-        </div>
-        <div class="head-acts"><a class="button ghost" href="#" data-fora target="_blank" rel="noopener" title="Abra numa TV ou monitor da loja: mostra os pedidos de retirada preparando e prontos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Tela de retirada (TV)</a>
-<a class="button primary" href="#novo-pedido"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo pedido (balcão, mesa, telefone)</a></div>
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Todo pedido feito no site aparece aqui como <b>pendente</b>. A lista atualiza sozinha.</li>
@@ -1174,10 +998,16 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
-<div id="live" class="live card" data-poll="/demo/admin/pedidos/novos" data-latest="8">
-  <button type="button" class="sound ghost small">Ativar som de novos pedidos</button>
+<div class="page-head">
+  <h1>Pedidos</h1>
+  <a class="button primary" href="#novo-pedido">+ Novo pedido (balcão, mesa, telefone)</a>
+  <a class="button ghost" href="#" data-fora target="_blank" rel="noopener" title="Abra numa TV ou monitor da loja: mostra os pedidos de retirada preparando e prontos">📺 Tela de retirada (TV)</a>
+</div>
+<div id="live" class="live card" data-poll="/demo/admin/pedidos/novos" data-latest="8" data-autoprint="1">
+  <button type="button" class="sound ghost small">🔕 Ativar som de novos pedidos</button>
   <span class="live-status" role="status" aria-live="polite">A lista atualiza sozinha a cada 15 segundos.</span>
 </div>
+<p class="hint">O pedido entra aqui quando o cliente clica em finalizar. Confirme quando a mensagem chegar no WhatsApp; cancele os que nunca chegaram.</p>
 <div class="filters">
   <a href="#pedidos" class="cur">Todos</a>
   <a href="#pedidos" class="">Pendente</a><a href="#pedidos" class="">Confirmado</a><a href="#pedidos" class="">Saiu para entrega</a><a href="#pedidos" class="">Entregue</a><a href="#pedidos" class="">Cancelado</a>
@@ -1188,11 +1018,11 @@ table.list,table.rank{font-size:14px}
 <article class="card order confirmado">
   <div class="order-head">
     <b>#8</b>
-    <span>18/11 08:36</span>
+    <span>16/12 11:28</span>
     <span class="status">Confirmado</span>
     <span class="tag">Site</span>
     <span class="tag tag-delivery">Entrega</span>
-    <span class="tag tag-eta">Previsão 09:11 a 09:26</span>
+    <span class="tag tag-eta">Previsão 12:03 a 12:18</span>
     
     <b class="total">R$ 63,00</b>
   </div>
@@ -1230,13 +1060,13 @@ table.list,table.rank{font-size:14px}
 <article class="card order cancelado">
   <div class="order-head">
     <b>#7</b>
-    <span>18/11 08:36</span>
+    <span>16/12 11:28</span>
     <span class="status">Cancelado</span>
     <span class="tag">Site</span>
     <span class="tag ">Retirada / no local</span>
     
     
-    <b class="total">R$ 68,00</b>
+    <b class="total">R$ 64,00</b>
   </div>
   <p><b>Gabi Nunes</b> · (11) 90000-0007</p>
   <p class="addr">Retirada na loja</p>
@@ -1247,8 +1077,8 @@ table.list,table.rank{font-size:14px}
       <br><small>Grande (8 pedaços) — R$ 56,00</small></li>
     
     
-    <li><b>2x Refrigerante</b>
-      <br><small>Lata 350 ml — R$ 12,00</small></li>
+    <li><b>2x Água</b>
+      <br><small>500 ml — R$ 8,00</small></li>
     
   </ul>
   
@@ -1270,7 +1100,7 @@ table.list,table.rank{font-size:14px}
 <article class="card order entregue">
   <div class="order-head">
     <b>#6</b>
-    <span>18/11 08:36</span>
+    <span>16/12 11:28</span>
     <span class="status">Entregue</span>
     <span class="tag">Site</span>
     <span class="tag tag-delivery">Entrega</span>
@@ -1306,13 +1136,13 @@ table.list,table.rank{font-size:14px}
 <article class="card order confirmado">
   <div class="order-head">
     <b>#5</b>
-    <span>18/11 08:36</span>
+    <span>16/12 11:28</span>
     <span class="status">Confirmado</span>
     <span class="tag">Site</span>
     <span class="tag ">Retirada / no local</span>
-    <span class="tag tag-eta">Previsão 08:51 a 09:01</span>
+    <span class="tag tag-eta">Previsão 11:43 a 11:53</span>
     
-    <b class="total">R$ 70,00</b>
+    <b class="total">R$ 66,00</b>
   </div>
   <p><b>Elisa Prado</b> · (11) 90000-0005</p>
   <p class="addr">Retirada na loja</p>
@@ -1323,8 +1153,8 @@ table.list,table.rank{font-size:14px}
       <br><small>Grande (8 pedaços) — R$ 58,00</small></li>
     
     
-    <li><b>2x Refrigerante</b>
-      <br><small>Lata 350 ml — R$ 12,00</small></li>
+    <li><b>2x Água</b>
+      <br><small>500 ml — R$ 8,00</small></li>
     
   </ul>
   
@@ -1356,11 +1186,11 @@ table.list,table.rank{font-size:14px}
 <article class="card order confirmado">
   <div class="order-head">
     <b>#4</b>
-    <span>18/11 08:36</span>
+    <span>16/12 11:28</span>
     <span class="status">Confirmado</span>
     <span class="tag">Site</span>
     <span class="tag tag-delivery">Entrega</span>
-    <span class="tag tag-eta">Previsão 09:11 a 09:26</span>
+    <span class="tag tag-eta">Previsão 12:03 a 12:18</span>
     
     <b class="total">R$ 61,00</b>
   </div>
@@ -1392,13 +1222,13 @@ table.list,table.rank{font-size:14px}
 <article class="card order saiu">
   <div class="order-head">
     <b>#3</b>
-    <span>18/11 08:36</span>
+    <span>16/12 11:28</span>
     <span class="status">Saiu para entrega</span>
     <span class="tag">Site</span>
     <span class="tag tag-delivery">Entrega</span>
-    <span class="tag tag-eta">Previsão 09:11 a 09:26</span>
+    <span class="tag tag-eta">Previsão 12:03 a 12:18</span>
     <span class="tag">Comanda 1 · Carlos</span>
-    <b class="total">R$ 75,00</b>
+    <b class="total">R$ 71,00</b>
   </div>
   <p><b>Carla Dias</b> · (11) 90000-0003</p>
   <p class="addr">Rua das Flores, 114 · Bairro Exemplo 2</p>
@@ -1409,8 +1239,8 @@ table.list,table.rank{font-size:14px}
       <br><small>Grande (8 pedaços) — R$ 54,00</small></li>
     
     
-    <li><b>2x Refrigerante</b>
-      <br><small>Lata 350 ml — R$ 12,00</small></li>
+    <li><b>2x Água</b>
+      <br><small>500 ml — R$ 8,00</small></li>
     
   </ul>
   
@@ -1432,11 +1262,11 @@ table.list,table.rank{font-size:14px}
 <article class="card order pendente">
   <div class="order-head">
     <b>#2</b>
-    <span>18/11 08:36</span>
+    <span>16/12 11:28</span>
     <span class="status">Pendente</span>
     <span class="tag">Site</span>
     <span class="tag tag-delivery">Entrega</span>
-    <span class="tag tag-eta">Previsão 09:11 a 09:26</span>
+    <span class="tag tag-eta">Previsão 12:03 a 12:18</span>
     
     <b class="total">R$ 63,00</b>
   </div>
@@ -1468,13 +1298,13 @@ table.list,table.rank{font-size:14px}
 <article class="card order pendente">
   <div class="order-head">
     <b>#1</b>
-    <span>18/11 08:36</span>
+    <span>16/12 11:28</span>
     <span class="status">Pendente</span>
     <span class="tag">Site</span>
     <span class="tag tag-delivery">Entrega</span>
-    <span class="tag tag-eta">Previsão 09:11 a 09:26</span>
+    <span class="tag tag-eta">Previsão 12:03 a 12:18</span>
     
-    <b class="total">R$ 73,00</b>
+    <b class="total">R$ 69,00</b>
   </div>
   <p><b>Ana Souza</b> · (11) 90000-0001</p>
   <p class="addr">Rua das Flores, 100 · Centro</p>
@@ -1485,8 +1315,8 @@ table.list,table.rank{font-size:14px}
       <br><small>Grande (8 pedaços) — R$ 56,00</small></li>
     
     
-    <li><b>2x Refrigerante</b>
-      <br><small>Lata 350 ml — R$ 12,00</small></li>
+    <li><b>2x Água</b>
+      <br><small>500 ml — R$ 8,00</small></li>
     
   </ul>
   
@@ -1516,17 +1346,6 @@ table.list,table.rank{font-size:14px}
     </section>
 <section class="scr" id="tela-novo-pedido" data-tela="novo-pedido" data-title="Novo pedido · Pizzaria Modelo" data-nav="pedidos" hidden><template class="trilha"><span>Operação</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Pedidos</b></template>
       
-      <a class="back" href="#pedidos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar para pedidos</a>
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Novo pedido</h1>
-          <p class="lead">Pedido de balcão, mesa ou telefone. Ele já entra confirmado na lista de pedidos.</p>
-        </div>
-        
-      </div>
-      
-      
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ol>
@@ -1538,6 +1357,8 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<a class="back" href="#pedidos">‹ Voltar para pedidos</a>
+<h1>Novo pedido</h1>
 
 <form id="pos" autocomplete="off">
   <section class="card">
@@ -1609,17 +1430,6 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-entregas" data-tela="entregas" data-title="Entregas · Pizzaria Modelo" data-nav="entregas" hidden><template class="trilha"><span>Operação</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Entregas</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Entregas</h1>
-          <p class="lead">Junte os pedidos prontos numa comanda para o motoboy e dê baixa quando ele voltar.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ol>
   <li>Os pedidos de entrega <b>confirmados</b> aparecem em “Prontos para sair”.</li>
@@ -1630,6 +1440,7 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Entregas</h1>
 
 <section class="card">
   <h2>Prontos para sair (2)</h2>
@@ -1666,13 +1477,13 @@ table.list,table.rank{font-size:14px}
   <div class="order-head">
     <b class="d-num">Comanda 1</b>
     <span>Carlos</span>
-    <span>saiu às 08:36</span>
+    <span>saiu às 11:28</span>
     <a class="button ghost small" href="#" data-fora target="_blank" rel="noopener">Imprimir comanda</a>
   </div>
   <ul class="d-orders">
     
     <li>
-      <span><b>#3</b> Carla Dias · Rua das Flores, 114 · Bairro Exemplo 2 — R$ 75,00 (Crédito)</span>
+      <span><b>#3</b> Carla Dias · Rua das Flores, 114 · Bairro Exemplo 2 — R$ 71,00 (Crédito)</span>
       <form method="post" action="#"
             data-msg="O pedido #3 não foi entregue? Ele volta para “Prontos para sair”." onsubmit="return confirm(this.dataset.msg)">
         <button class="ghost small">Não entregue</button>
@@ -1683,7 +1494,7 @@ table.list,table.rank{font-size:14px}
   <div class="money-check">
     <div><span>Trazer em dinheiro</span><b>R$ 0,00</b></div>
     <div><span>Troco que levou</span><b>R$ 0,00</b></div>
-    <div><span>Na maquininha</span><b>R$ 75,00</b></div>
+    <div><span>Na maquininha</span><b>R$ 71,00</b></div>
     <div><span>Pix</span><b>R$ 0,00</b></div>
   </div>
   <form method="post" action="#"
@@ -1713,18 +1524,7 @@ table.list,table.rank{font-size:14px}
 
 
     </section>
-<section class="scr" id="tela-esgotados" data-tela="esgotados" data-title="Esgotados · Pizzaria Modelo" data-nav="esgotados" hidden><template class="trilha"><span>Operação</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Esgotados</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Esgotados</h1>
-          <p class="lead">Acabou algo? Desligue aqui e o item some do site na hora (não precisa salvar). Ligue de novo quando voltar.</p>
-        </div>
-        
-      </div>
-      
+<section class="scr" id="tela-esgotados" data-tela="esgotados" data-title="Estoque · Pizzaria Modelo" data-nav="esgotados" hidden><template class="trilha"><span>Operação</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Esgotados</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
@@ -1736,6 +1536,8 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Estoque</h1>
+<p class="hint">Acabou algo? Desligue aqui e o item some do site na hora (não precisa salvar). Ligue de novo quando voltar.</p>
 
 <div class="card search-bar stock-tools">
   <label class="grow">Buscar por nome ou ingrediente<input id="search" type="search" autocomplete="off" placeholder="Ex.: calabresa, coca, catupiry"
@@ -1906,6 +1708,16 @@ table.list,table.rank{font-size:14px}
 <section class="card cat-card">
   <h2>Bebidas</h2>
   
+  <div class="stock-item " data-name="Água " data-type="product" data-id="10">
+    <label class="switch">
+      <input type="checkbox" data-toggle="product" data-id="10" checked>
+      <span class="knob" aria-hidden="true"></span>
+      <span class="name">Água</span>
+    </label>
+    <span class="state">Disponível</span>
+    
+  </div>
+  
   <div class="stock-item " data-name="Refrigerante " data-type="product" data-id="9">
     <label class="switch">
       <input type="checkbox" data-toggle="product" data-id="9" checked>
@@ -1921,16 +1733,6 @@ table.list,table.rank{font-size:14px}
       <label class="chip "><input type="checkbox" data-toggle="variant" data-id="18" checked> Garrafa 2 L</label>
       
     </div>
-    
-  </div>
-  
-  <div class="stock-item " data-name="Água " data-type="product" data-id="10">
-    <label class="switch">
-      <input type="checkbox" data-toggle="product" data-id="10" checked>
-      <span class="knob" aria-hidden="true"></span>
-      <span class="name">Água</span>
-    </label>
-    <span class="state">Disponível</span>
     
   </div>
   
@@ -2037,29 +1839,25 @@ table.list,table.rank{font-size:14px}
 <div id="stock-urls" data-toggle-url="/demo/admin/estoque/alternar" data-bulk-url="/demo/admin/estoque/lote" hidden></div>
 
     </section>
-<section class="scr" id="tela-cardapio" data-tela="cardapio" data-title="Itens e preços · Pizzaria Modelo" data-nav="cardapio" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Itens e preços</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Itens e preços</h1>
-          <p class="lead">O cardápio é dividido em <b>categorias</b> (ex.: Pizzas Premium, Refrigerantes). Dentro de cada categoria ficam os <b>itens</b> com os preços.</p>
-        </div>
-        <div class="head-acts"><a class="button primary" href="#nova-categoria"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova categoria</a></div>
-      </div>
-      
+<section class="scr" id="tela-cardapio" data-tela="cardapio" data-title="Cardápio · Pizzaria Modelo" data-nav="cardapio" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Itens e preços</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Toque em <b>Editar itens e preços</b> para mudar preço, nome, foto ou adicionar um item novo.</li>
   <li><b>+ Nova categoria</b> cria um grupo novo (ex.: Refrigerantes, Esfihas).</li>
-  <li>As setas ↑ ↓ mudam a ordem no site. <b>Excluir</b> apaga a categoria inteira; para tirar só por um tempo, use a tela Esgotados.</li>
+  <li>As setas ↑ ↓ mudam a ordem no site. <b>Renomear</b> troca o nome da categoria no site, no balcão e nos relatórios. <b>Excluir</b> apaga a categoria inteira; para tirar só por um tempo, use o Estoque.</li>
 </ul>
 </div></details>
       
       
+<div class="page-head">
+  <div>
+    <h1>Cardápio</h1>
+    <p class="hint">O cardápio é dividido em <b>categorias</b> (ex.: Pizzas Premium, Refrigerantes). Dentro de cada categoria ficam os <b>itens</b> com os preços.</p>
+  </div>
+  <a class="button primary" href="#nova-categoria">+ Nova categoria</a>
+</div>
 
 <div class="card search-bar">
   <label class="grow">Procurar um item<input id="search" type="search" placeholder="Ex.: calabresa, coca" autocomplete="off"
@@ -2089,6 +1887,10 @@ table.list,table.rank{font-size:14px}
         <form method="post" action="#"><input type="hidden" name="dir" value="up"><button class="ghost small" disabled title="Mostrar mais para cima no site" aria-label="Subir Pizzas Tradicionais">↑</button></form>
         <form method="post" action="#"><input type="hidden" name="dir" value="down"><button class="ghost small"  title="Mostrar mais para baixo no site" aria-label="Descer Pizzas Tradicionais">↓</button></form>
       </div>
+      <form method="post" action="#" data-name="Pizzas Tradicionais"
+            onsubmit="const n=prompt('Novo nome da categoria (aparece no site):',this.dataset.name);if(!n||!n.trim()||n.trim()===this.dataset.name)return false;this.elements.name.value=n.trim();">
+        <input type="hidden" name="name"><button class="ghost small">Renomear</button>
+      </form>
       
       <form method="post" action="#"
             data-msg="Excluir a categoria “Pizzas Tradicionais” e os 6 itens dela? Os pedidos antigos continuam nos relatórios. Não dá para desfazer."
@@ -2119,6 +1921,10 @@ table.list,table.rank{font-size:14px}
         <form method="post" action="#"><input type="hidden" name="dir" value="up"><button class="ghost small"  title="Mostrar mais para cima no site" aria-label="Subir Pizzas Doces">↑</button></form>
         <form method="post" action="#"><input type="hidden" name="dir" value="down"><button class="ghost small"  title="Mostrar mais para baixo no site" aria-label="Descer Pizzas Doces">↓</button></form>
       </div>
+      <form method="post" action="#" data-name="Pizzas Doces"
+            onsubmit="const n=prompt('Novo nome da categoria (aparece no site):',this.dataset.name);if(!n||!n.trim()||n.trim()===this.dataset.name)return false;this.elements.name.value=n.trim();">
+        <input type="hidden" name="name"><button class="ghost small">Renomear</button>
+      </form>
       
       <form method="post" action="#"
             data-msg="Excluir a categoria “Pizzas Doces” e os 2 itens dela? Os pedidos antigos continuam nos relatórios. Não dá para desfazer."
@@ -2131,7 +1937,7 @@ table.list,table.rank{font-size:14px}
   
   
   
-  <article class="card cat-overview" draggable="true" data-id="3" data-name="Bebidas Refrigerante Água ">
+  <article class="card cat-overview" draggable="true" data-id="3" data-name="Bebidas Água Refrigerante ">
     <div class="cat-drag" aria-hidden="true" title="Arraste para mudar a ordem">⠿</div>
     <div class="cat-icon" aria-hidden="true">🥤</div>
     <div class="cat-info">
@@ -2149,6 +1955,10 @@ table.list,table.rank{font-size:14px}
         <form method="post" action="#"><input type="hidden" name="dir" value="up"><button class="ghost small"  title="Mostrar mais para cima no site" aria-label="Subir Bebidas">↑</button></form>
         <form method="post" action="#"><input type="hidden" name="dir" value="down"><button class="ghost small"  title="Mostrar mais para baixo no site" aria-label="Descer Bebidas">↓</button></form>
       </div>
+      <form method="post" action="#" data-name="Bebidas"
+            onsubmit="const n=prompt('Novo nome da categoria (aparece no site):',this.dataset.name);if(!n||!n.trim()||n.trim()===this.dataset.name)return false;this.elements.name.value=n.trim();">
+        <input type="hidden" name="name"><button class="ghost small">Renomear</button>
+      </form>
       
       <form method="post" action="#"
             data-msg="Excluir a categoria “Bebidas” e os 2 itens dela? Os pedidos antigos continuam nos relatórios. Não dá para desfazer."
@@ -2179,6 +1989,10 @@ table.list,table.rank{font-size:14px}
         <form method="post" action="#"><input type="hidden" name="dir" value="up"><button class="ghost small"  title="Mostrar mais para cima no site" aria-label="Subir Lanches">↑</button></form>
         <form method="post" action="#"><input type="hidden" name="dir" value="down"><button class="ghost small"  title="Mostrar mais para baixo no site" aria-label="Descer Lanches">↓</button></form>
       </div>
+      <form method="post" action="#" data-name="Lanches"
+            onsubmit="const n=prompt('Novo nome da categoria (aparece no site):',this.dataset.name);if(!n||!n.trim()||n.trim()===this.dataset.name)return false;this.elements.name.value=n.trim();">
+        <input type="hidden" name="name"><button class="ghost small">Renomear</button>
+      </form>
       
       <form method="post" action="#"
             data-msg="Excluir a categoria “Lanches” e os 3 itens dela? Os pedidos antigos continuam nos relatórios. Não dá para desfazer."
@@ -2209,6 +2023,10 @@ table.list,table.rank{font-size:14px}
         <form method="post" action="#"><input type="hidden" name="dir" value="up"><button class="ghost small"  title="Mostrar mais para cima no site" aria-label="Subir Açaí">↑</button></form>
         <form method="post" action="#"><input type="hidden" name="dir" value="down"><button class="ghost small" disabled title="Mostrar mais para baixo no site" aria-label="Descer Açaí">↓</button></form>
       </div>
+      <form method="post" action="#" data-name="Açaí"
+            onsubmit="const n=prompt('Novo nome da categoria (aparece no site):',this.dataset.name);if(!n||!n.trim()||n.trim()===this.dataset.name)return false;this.elements.name.value=n.trim();">
+        <input type="hidden" name="name"><button class="ghost small">Renomear</button>
+      </form>
       
       <form method="post" action="#"
             data-msg="Excluir a categoria “Açaí” e os 1 itens dela? Os pedidos antigos continuam nos relatórios. Não dá para desfazer."
@@ -2221,23 +2039,12 @@ table.list,table.rank{font-size:14px}
   
 </div>
 
-<p class="hint">Arraste uma categoria (pelo ⠿) ou use as setas ↑ ↓ para mudar a ordem em que aparecem no site. Para tirar um item do ar por um tempo, use a tela <a href="#esgotados">Esgotados</a>.
+<p class="hint">Arraste uma categoria (pelo ⠿) ou use as setas ↑ ↓ para mudar a ordem em que aparecem no site. Para tirar um item do ar por um tempo, use a aba <a href="#esgotados">Estoque</a>.
   Fotos de todos os itens de uma vez: <a href="#fotos">ver fotos</a>.</p>
 
 
     </section>
 <section class="scr" id="tela-nova-categoria" data-tela="nova-categoria" data-title="Nova categoria · Pizzaria Modelo" data-nav="cardapio" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Itens e preços</b></template>
-      
-      <a class="back" href="#cardapio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar para itens e preços</a>
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Nova categoria</h1>
-          <p class="lead">Escolha o que vai na categoria, o nome e os tamanhos. Depois você cadastra os itens com os preços.</p>
-        </div>
-        
-      </div>
-      
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
@@ -2249,6 +2056,8 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<a class="back" href="#cardapio">‹ Voltar para o cardápio</a>
+<h1>Nova categoria</h1>
 
 <form method="post" action="#" id="new-category" data-track>
   
@@ -2327,17 +2136,6 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-bordas" data-tela="bordas" data-title="Bordas e adicionais · Pizzaria Modelo" data-nav="bordas" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Bordas e adicionais</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Bordas e adicionais</h1>
-          <p class="lead">As bordas recheadas e os adicionais que o cliente escolhe ao montar o item, com o preço e onde cada um aparece.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Em <b>Onde aparece</b>, desmarque os tamanhos ou categorias em que um tipo de borda não deve ser oferecido (ex.: Vulcão fora do Broto).</li>
@@ -2348,6 +2146,7 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Bordas e adicionais</h1>
 <form method="post" id="extras" data-track>
   
   <h2>Bordas recheadas</h2>
@@ -2454,18 +2253,7 @@ table.list,table.rank{font-size:14px}
 </div>
 
     </section>
-<section class="scr" id="tela-fotos" data-tela="fotos" data-title="Fotos dos itens · Pizzaria Modelo" data-nav="fotos" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Fotos dos itens</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Fotos dos itens</h1>
-          <p class="lead">A foto aparece ao lado do nome quando o cliente escolhe o item. Pode mandar a foto do celular: o site reduz o tamanho sozinho.</p>
-        </div>
-        
-      </div>
-      
+<section class="scr" id="tela-fotos" data-tela="fotos" data-title="Fotos · Pizzaria Modelo" data-nav="fotos" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Fotos dos itens</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
@@ -2476,6 +2264,8 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Fotos dos sabores</h1>
+<p class="hint">A foto aparece ao lado do nome quando o cliente escolhe o sabor. Pode mandar a foto do celular: o site reduz o tamanho sozinho.</p>
 <div class="card search-bar">
   <label class="grow">Buscar sabor<input id="search" type="search" placeholder="Digite parte do nome" autocomplete="off"
          data-items=".photo-item" data-sections="section.cat-card"></label>
@@ -2583,9 +2373,9 @@ table.list,table.rank{font-size:14px}
   <h2>Bebidas</h2>
   <div class="photo-grid">
     
-    <div class="photo-item" id="p-9" data-name="Refrigerante">
+    <div class="photo-item" id="p-10" data-name="Água">
       <div class="no-photo">Sem foto</div>
-      <b>Refrigerante</b>
+      <b>Água</b>
       <form method="post" action="#" enctype="multipart/form-data">
         
         <label class="file">Enviar foto<input type="file" name="photo" accept="image/*" onchange="this.form.submit()"></label>
@@ -2593,9 +2383,9 @@ table.list,table.rank{font-size:14px}
       
     </div>
     
-    <div class="photo-item" id="p-10" data-name="Água">
+    <div class="photo-item" id="p-9" data-name="Refrigerante">
       <div class="no-photo">Sem foto</div>
-      <b>Água</b>
+      <b>Refrigerante</b>
       <form method="post" action="#" enctype="multipart/form-data">
         
         <label class="file">Enviar foto<input type="file" name="photo" accept="image/*" onchange="this.form.submit()"></label>
@@ -2665,17 +2455,6 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-promocoes" data-tela="promocoes" data-title="Promoções · Pizzaria Modelo" data-nav="promocoes" hidden><template class="trilha"><span>Promoções e clientes</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Promoções</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Promoções</h1>
-          <p class="lead">Descontos que aparecem sozinhos no site, nos dias e nos itens que você escolher.</p>
-        </div>
-        <div class="head-acts"><a class="button primary" href="#nova-promocao"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova promoção</a></div>
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Uma promoção baixa o preço de uma <b>categoria inteira</b> ou só de <b>alguns sabores</b>, em um tamanho ou em todos.</li>
@@ -2687,6 +2466,10 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<div class="page-head">
+  <h1>Promoções</h1>
+  <a class="button primary" href="#nova-promocao">+ Nova promoção</a>
+</div>
 
 
 
@@ -2697,6 +2480,7 @@ table.list,table.rank{font-size:14px}
     <div>
       <h2>Terça da Calabresa</h2>
       <p class="promo-text">20% de desconto em Calabresa (Pizzas Tradicionais)</p>
+      <p class="hint">No site o cliente lê: “Calabresa grande com 20% de desconto”</p>
     </div>
     <span class="promo-status">No ar agora</span>
   </div>
@@ -2719,17 +2503,6 @@ table.list,table.rank{font-size:14px}
     </section>
 <section class="scr" id="tela-nova-promocao" data-tela="nova-promocao" data-title="Nova promoção · Pizzaria Modelo" data-nav="promocoes" hidden><template class="trilha"><span>Promoções e clientes</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Promoções</b></template>
       
-      <a class="back" href="#promocoes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar para promoções</a>
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Nova promoção</h1>
-          <p class="lead">Escolha os itens, o desconto e quando a promoção vale. Ela aparece sozinha no site nesses dias.</p>
-        </div>
-        
-      </div>
-      
-      
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
@@ -2737,10 +2510,13 @@ table.list,table.rank{font-size:14px}
   <li><b>Preço fixo</b> vale para um tamanho só (ex.: Grande). Para todos os tamanhos, use porcentagem.</li>
   <li>Meio a meio continua cobrando o sabor mais caro, já com o desconto de cada sabor.</li>
   <li>Bordas e adicionais não entram no desconto.</li>
+  <li><b>Bebida na promoção</b>: com um item da promoção no pedido, 1 bebida sai grátis ou pelo preço que você puser (se quiser, 1 bebida a cada item). O cliente põe a bebida no pedido e o valor muda sozinho.</li>
 </ul>
 </div></details>
       
       
+<a href="#promocoes">‹ Voltar para promoções</a>
+<h1>Nova promoção</h1>
 
 <form method="post" enctype="multipart/form-data" id="promo-form" data-track>
   
@@ -2882,6 +2658,7 @@ table.list,table.rank{font-size:14px}
     <div class="kind-choices">
       <label class="kind-choice"><input type="radio" name="discount_type" value="percent" checked><span class="kind-icon" aria-hidden="true">%</span><b>Porcentagem</b><small>Ex.: 15% de desconto. Vale para qualquer tamanho.</small></label>
       <label class="kind-choice"><input type="radio" name="discount_type" value="price" ><span class="kind-icon" aria-hidden="true">R$</span><b>Preço fixo</b><small>Ex.: Calabresa Grande por R$ 34,90. Escolha o tamanho acima.</small></label>
+      <label class="kind-choice"><input type="radio" name="discount_type" value="none" ><span class="kind-icon" aria-hidden="true">🥤</span><b>Só a bebida</b><small>O preço do item não muda: a promoção é a bebida (abaixo).</small></label>
     </div>
     <div class="row">
       <label class="money" data-kind="percent" >Desconto (%)<input name="percent" inputmode="decimal" placeholder="15" value=""></label>
@@ -2891,7 +2668,41 @@ table.list,table.rank{font-size:14px}
   </section>
 
   <section class="card">
-    <h2>3. Quando vale</h2>
+    <h2>3. Bebida na promoção (opcional)</h2>
+    
+    <label class="check"><input type="checkbox" name="drink_on" id="drink-on" > Dar bebida nesta promoção</label>
+    <div id="drink-box" hidden>
+      <div class="row">
+        <label class="money">Preço da bebida na promoção<input name="drink_price" inputmode="decimal" placeholder="0,00" value=""></label>
+      </div>
+      <p class="hint">Deixe em branco ou 0,00 para a bebida sair <b>de graça</b>.</p>
+      <div class="row">
+        <label class="radio"><input type="radio" name="drink_which" value="all" checked> Todas as bebidas</label>
+        <label class="radio"><input type="radio" name="drink_which" value="some" > Só algumas bebidas</label>
+      </div>
+      <div class="promo-flavors" id="drink-list" hidden>
+        
+        <label class="chip"><input type="checkbox" name="drink_ids" value="9" > Refrigerante Lata 350 ml (R$ 6,00)</label>
+        
+        <label class="chip"><input type="checkbox" name="drink_ids" value="10" > Água 500 ml (R$ 4,00)</label>
+        
+      </div>
+      <div class="row">
+        <label>Quantos itens da promoção o cliente precisa pedir<input name="drink_min" type="number" min="1" max="20" inputmode="numeric" value="1"></label>
+      </div>
+      <p class="hint">Ex.: 2 = a bebida só vale com 2 pizzas da promoção no pedido.</p>
+      <div class="row">
+        <label class="radio"><input type="radio" name="drink_count" value="one" checked> Só 1 bebida por pedido</label>
+        <label class="radio"><input type="radio" name="drink_count" value="each" > Repete (ex.: 1 bebida a cada pizza, ou a cada 2 pizzas)</label>
+      </div>
+      <p class="days-summary" id="drink-summary" aria-live="polite"></p>
+      <p class="hint">O cliente escolhe a bebida no cardápio e o preço muda sozinho no pedido.</p>
+    </div>
+    
+  </section>
+
+  <section class="card">
+    <h2>4. Quando vale</h2>
     <fieldset class="where"><legend>Em quais dias a promoção vale? (marque os dias em que ela vale)</legend>
       <p class="flavor-tools"><button type="button" class="ghost small" data-days="all">Todos os dias</button> <button type="button" class="ghost small" data-days="none">Desmarcar todos</button></p>
       <div class="where-row"><label class="check"><input type="checkbox" name="days" value="1" checked> Segunda</label><label class="check"><input type="checkbox" name="days" value="2" checked> Terça</label><label class="check"><input type="checkbox" name="days" value="3" checked> Quarta</label><label class="check"><input type="checkbox" name="days" value="4" checked> Quinta</label><label class="check"><input type="checkbox" name="days" value="5" checked> Sexta</label><label class="check"><input type="checkbox" name="days" value="6" checked> Sábado</label><label class="check"><input type="checkbox" name="days" value="0" checked> Domingo</label></div>
@@ -2905,9 +2716,10 @@ table.list,table.rank{font-size:14px}
   </section>
 
   <section class="card">
-    <h2>4. Como aparece no site</h2>
-    <label>Frase do aviso (opcional)<input name="message" maxlength="200" value="" placeholder="Ex.: Toda terça, a Calabresa Grande sai mais barata!"></label>
-    <label class="check"><input type="checkbox" name="show_popup" checked> Mostrar um aviso quando o cliente entrar no site</label>
+    <h2>5. Como aparece no site</h2>
+    <label>Descrição da promoção: o texto que o cliente lê no site<input name="message" maxlength="200" value="" placeholder="Ex.: Na compra de 2 pizzas, o refrigerante sai de graça!"></label>
+    <p class="hint">Escreva do seu jeito. Se deixar em branco, o site monta a frase sozinho.</p>
+    <label class="check"><input type="checkbox" name="show_popup" checked> Abrir a promoção num pop-up quando o cliente entrar no site</label>
     <p class="hint">O selo “Promoção” no cardápio e o preço antigo riscado aparecem sempre.</p>
     <div class="row">
       
@@ -2925,17 +2737,6 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-cupons" data-tela="cupons" data-title="Cupons · Pizzaria Modelo" data-nav="cupons" hidden><template class="trilha"><span>Promoções e clientes</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Cupons</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Cupons</h1>
-          <p class="lead">Códigos de desconto que o cliente digita ao fechar o pedido.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Crie um cupom com <b>código</b>, desconto em <b>%</b> ou em <b>R$</b> e, se quiser, pedido mínimo, período e limite de usos.</li>
@@ -2946,6 +2747,7 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<div class="page-head"><h1>Cupons</h1></div>
 
 <section class="card">
   <h2>Novo cupom</h2>
@@ -2979,7 +2781,7 @@ table.list,table.rank{font-size:14px}
   <div class="promo-head">
     <div>
       <h2>BEMVINDO15</h2>
-      <p class="promo-text">R$ 15 de desconto no primeiro pedido pelo site · R$ 15,00 de desconto · pedido mínimo R$ 60,00 · até 08/12</p>
+      <p class="promo-text">R$ 15 de desconto no primeiro pedido pelo site · R$ 15,00 de desconto · pedido mínimo R$ 60,00 · até 05/01</p>
       <p class="hint">Usado 0 vez(es) · uma vez por cliente · aparece no site</p>
     </div>
     <span class="promo-status">Valendo</span>
@@ -2995,17 +2797,6 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-fidelidade" data-tela="fidelidade" data-title="Fidelidade · Pizzaria Modelo" data-nav="fidelidade" hidden><template class="trilha"><span>Promoções e clientes</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Fidelidade</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Fidelidade e 1º pedido</h1>
-          <p class="lead">0 cliente(s) com cadastro no site. Veja os selos de cada um em <a href="#clientes">Clientes</a>.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Você pode ter <b>vários cartões fidelidade</b>. Ex.: <b>Promocional</b> (a cada 10 promocionais, 1 promocional grátis) e <b>Premium</b> (Premium e Doces somam selos; a cada 10, 1 premium grátis).</li>
@@ -3017,6 +2808,8 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Fidelidade e 1º pedido</h1>
+<p class="hint">0 cliente(s) com cadastro no site. Veja os selos de cada um em <a href="#clientes">Clientes</a>.</p>
 
 
 
@@ -3202,17 +2995,6 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-avisos" data-tela="avisos" data-title="Avisos no celular · Pizzaria Modelo" data-nav="avisos" hidden><template class="trilha"><span>Promoções e clientes</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Avisos no celular</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Avisos no celular</h1>
-          <p class="lead">Mensagens que chegam no celular de quem ativou os avisos no site.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Os avisos chegam no celular de quem tocou em <b>Ativar avisos</b> no site (no iPhone, só com o app instalado na tela de início).</li>
@@ -3223,6 +3005,7 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Avisos no celular</h1>
 <p class="flash error">Os avisos ainda não estão ligados no servidor (faltam as chaves VAPID). Fale com quem cuida do site.</p>
 <div class="kpis">
   <div class="kpi"><span>Celulares com avisos</span><b>0</b></div>
@@ -3246,7 +3029,7 @@ table.list,table.rank{font-size:14px}
       <label class="radio"><input type="radio" name="when" value="agendar"> Agendar</label>
     </div>
     <div class="row" id="when-fields" hidden>
-      <label class="grow">Dia<input type="date" name="date" min="2026-11-18" value="2026-11-18"></label>
+      <label class="grow">Dia<input type="date" name="date" min="2026-12-16" value="2026-12-16"></label>
       <label class="grow">Hora<input type="time" name="time" value="18:00"></label>
       <label class="check"><input type="checkbox" name="repeat"> Repetir toda semana</label>
     </div>
@@ -3271,21 +3054,10 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-clientes" data-tela="clientes" data-title="Clientes · Pizzaria Modelo" data-nav="clientes" hidden><template class="trilha"><span>Promoções e clientes</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Clientes</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Clientes</h1>
-          <p class="lead">O cliente é cadastrado sozinho no primeiro pedido, pelo telefone. Pedidos e total gasto contam só os confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Quem faz um pedido entra aqui sozinho, pelo telefone. Não precisa cadastrar ninguém.</li>
-  <li><b>Cadastro no site</b> é quando o próprio cliente cria uma senha no site para ver os pedidos e participar da fidelidade (tela Fidelidade).</li>
+  <li><b>Cadastro no site</b> é quando o próprio cliente cria uma senha no site para ver os pedidos e participar da fidelidade (aba Fidelidade).</li>
   <li>Cliente esqueceu a senha? Toque em <b>Gerar senha nova</b> e mande a senha que aparecer pelo WhatsApp.</li>
   <li>Toque no telefone para abrir a conversa no WhatsApp.</li>
   <li>Se um cliente pedir para apagar os dados dele (LGPD), use <b>Apagar dados</b>.</li>
@@ -3293,6 +3065,8 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Clientes</h1>
+<p class="hint">O cliente é cadastrado sozinho no primeiro pedido, pelo telefone. Pedidos e total gasto contam só os confirmados.</p>
 <form method="get" class="card row">
   <label class="grow">Buscar por nome ou telefone<input name="q" value="" placeholder="Ex.: Maria ou 99999" autocomplete="off"></label>
   <button class="primary small">Buscar</button>
@@ -3312,7 +3086,7 @@ table.list,table.rank{font-size:14px}
   <div class="cust-stats">
     <span><b>1</b> pedido(s)</span>
     <span><b>R$ 63,00</b> gasto</span>
-    <span>Último pedido: 18/11/2026</span>
+    <span>Último pedido: 16/12/2026</span>
   </div>
   <form method="post" action="#"
         data-msg="Apagar os dados de Hugo Melo? Nome, telefone e endereço saem do cadastro e dos pedidos dele. Os valores continuam nos relatórios. Não dá para desfazer."
@@ -3333,7 +3107,7 @@ table.list,table.rank{font-size:14px}
   <div class="cust-stats">
     <span><b>0</b> pedido(s)</span>
     <span><b>R$ 0,00</b> gasto</span>
-    <span>Último pedido: 18/11/2026</span>
+    <span>Último pedido: 16/12/2026</span>
   </div>
   <form method="post" action="#"
         data-msg="Apagar os dados de Gabi Nunes? Nome, telefone e endereço saem do cadastro e dos pedidos dele. Os valores continuam nos relatórios. Não dá para desfazer."
@@ -3354,7 +3128,7 @@ table.list,table.rank{font-size:14px}
   <div class="cust-stats">
     <span><b>1</b> pedido(s)</span>
     <span><b>R$ 67,00</b> gasto</span>
-    <span>Último pedido: 18/11/2026</span>
+    <span>Último pedido: 16/12/2026</span>
   </div>
   <form method="post" action="#"
         data-msg="Apagar os dados de Fábio Reis? Nome, telefone e endereço saem do cadastro e dos pedidos dele. Os valores continuam nos relatórios. Não dá para desfazer."
@@ -3374,8 +3148,8 @@ table.list,table.rank{font-size:14px}
   
   <div class="cust-stats">
     <span><b>1</b> pedido(s)</span>
-    <span><b>R$ 70,00</b> gasto</span>
-    <span>Último pedido: 18/11/2026</span>
+    <span><b>R$ 66,00</b> gasto</span>
+    <span>Último pedido: 16/12/2026</span>
   </div>
   <form method="post" action="#"
         data-msg="Apagar os dados de Elisa Prado? Nome, telefone e endereço saem do cadastro e dos pedidos dele. Os valores continuam nos relatórios. Não dá para desfazer."
@@ -3396,7 +3170,7 @@ table.list,table.rank{font-size:14px}
   <div class="cust-stats">
     <span><b>1</b> pedido(s)</span>
     <span><b>R$ 61,00</b> gasto</span>
-    <span>Último pedido: 18/11/2026</span>
+    <span>Último pedido: 16/12/2026</span>
   </div>
   <form method="post" action="#"
         data-msg="Apagar os dados de Diego Alves? Nome, telefone e endereço saem do cadastro e dos pedidos dele. Os valores continuam nos relatórios. Não dá para desfazer."
@@ -3416,8 +3190,8 @@ table.list,table.rank{font-size:14px}
   <p class="addr">Rua das Flores, 114 · Bairro Exemplo 2</p>
   <div class="cust-stats">
     <span><b>1</b> pedido(s)</span>
-    <span><b>R$ 75,00</b> gasto</span>
-    <span>Último pedido: 18/11/2026</span>
+    <span><b>R$ 71,00</b> gasto</span>
+    <span>Último pedido: 16/12/2026</span>
   </div>
   <form method="post" action="#"
         data-msg="Apagar os dados de Carla Dias? Nome, telefone e endereço saem do cadastro e dos pedidos dele. Os valores continuam nos relatórios. Não dá para desfazer."
@@ -3438,7 +3212,7 @@ table.list,table.rank{font-size:14px}
   <div class="cust-stats">
     <span><b>0</b> pedido(s)</span>
     <span><b>R$ 0,00</b> gasto</span>
-    <span>Último pedido: 18/11/2026</span>
+    <span>Último pedido: 16/12/2026</span>
   </div>
   <form method="post" action="#"
         data-msg="Apagar os dados de Bruno Lima? Nome, telefone e endereço saem do cadastro e dos pedidos dele. Os valores continuam nos relatórios. Não dá para desfazer."
@@ -3459,7 +3233,7 @@ table.list,table.rank{font-size:14px}
   <div class="cust-stats">
     <span><b>0</b> pedido(s)</span>
     <span><b>R$ 0,00</b> gasto</span>
-    <span>Último pedido: 18/11/2026</span>
+    <span>Último pedido: 16/12/2026</span>
   </div>
   <form method="post" action="#"
         data-msg="Apagar os dados de Ana Souza? Nome, telefone e endereço saem do cadastro e dos pedidos dele. Os valores continuam nos relatórios. Não dá para desfazer."
@@ -3474,28 +3248,18 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-relatorios" data-tela="relatorios" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -3574,15 +3338,15 @@ table.list,table.rank{font-size:14px}
 </div>
 <form method="get" class="card row period">
   <input type="hidden" name="tipo" value="resumo">
-  <label class="time">De<input type="date" name="inicio" value="2026-11-01"></label>
-  <label class="time">Até<input type="date" name="fim" value="2026-11-18"></label>
+  <label class="time">De<input type="date" name="inicio" value="2026-12-01"></label>
+  <label class="time">Até<input type="date" name="fim" value="2026-12-16"></label>
   <button class="primary small">Ver período</button>
 </form>
 
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Resumo · 1 a 18 de novembro de 2026</h2>
+  <h2 class="period-title">Resumo · 1 a 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -3592,22 +3356,22 @@ table.list,table.rank{font-size:14px}
 
 
 <div class="kpis">
-  <div class="kpi"><span>Vendido</span><b>R$ 336,00</b><small class="delta">sem comparação</small></div>
+  <div class="kpi"><span>Vendido</span><b>R$ 328,00</b><small class="delta">sem comparação</small></div>
   <div class="kpi"><span>Pedidos</span><b>5</b><small class="delta">sem comparação</small></div>
-  <div class="kpi"><span>Ticket médio</span><b>R$ 67,20</b><small class="delta">sem comparação</small></div>
-    <div class="kpi kpi-ok"><span>Lucro real</span><b>R$ 149,60</b><small class="delta">sem comparação</small></div>
+  <div class="kpi"><span>Ticket médio</span><b>R$ 65,60</b><small class="delta">sem comparação</small></div>
+    <div class="kpi kpi-ok"><span>Lucro real</span><b>R$ 141,60</b><small class="delta">sem comparação</small></div>
   
 </div>
 <p class="hint">
-  Comparando com 14 a 31 de outubro de 2026. Inclui R$ 30,00 de taxas de entrega.
-  <b>2 pedido(s) pendente(s)</b> somando R$ 136,00 ainda não entraram — confirme ou cancele em <a href="#pedidos">Pedidos</a>.
+  Comparando com 15 a 30 de novembro de 2026. Inclui R$ 30,00 de taxas de entrega.
+  <b>2 pedido(s) pendente(s)</b> somando R$ 132,00 ainda não entraram — confirme ou cancele em <a href="#pedidos">Pedidos</a>.
   1 cancelado(s).
 </p>
 
 <div class="kpis kpis-mini">
   <div class="kpi"><span>Pizzas</span><b>5</b></div>
-  <div class="kpi"><span>Lucro bruto</span><b>R$ 149,60</b><small>margem 44,5%</small></div>
-  <div class="kpi"><span>Custo dos produtos</span><b>R$ 186,40</b><small>60,9% dos produtos</small></div>
+  <div class="kpi"><span>Lucro bruto</span><b>R$ 141,60</b><small>margem 43,2%</small></div>
+  <div class="kpi"><span>Custo dos produtos</span><b>R$ 186,40</b><small>62,6% dos produtos</small></div>
   <div class="kpi"><span>Vendas pelo site</span><b>100%</b><small>do vendido</small></div>
 </div>
 
@@ -3617,94 +3381,84 @@ table.list,table.rank{font-size:14px}
   <h2>Vendido por dia</h2>
   <div class="bars" role="img" aria-label="Vendido por dia no período; os valores estão no calendário abaixo">
     
-    <div class="bar-col" tabindex="0" data-tip="01/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="01/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      <span class="tick">01/11</span>
+      <span class="tick">01/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="02/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="02/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">02/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="03/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="03/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">03/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="04/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="04/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">04/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="05/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="05/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">05/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="06/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="06/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">06/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="07/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="07/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">07/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="08/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="08/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">08/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="09/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="09/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">09/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="10/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="10/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      <span class="tick">10/11</span>
+      <span class="tick">10/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="11/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="11/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">11/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="12/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="12/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">12/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="13/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="13/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">13/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="14/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="14/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">14/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="15/11: R$ 0,00 · 0 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="15/12: R$ 0,00 · 0 pedido(s)">
       <div class="bar" style="height:0.0%"></div>
-      
+      <span class="tick">15/12</span>
     </div>
     
-    <div class="bar-col" tabindex="0" data-tip="16/11: R$ 0,00 · 0 pedido(s)">
-      <div class="bar" style="height:0.0%"></div>
-      
-    </div>
-    
-    <div class="bar-col" tabindex="0" data-tip="17/11: R$ 0,00 · 0 pedido(s)">
-      <div class="bar" style="height:0.0%"></div>
-      
-    </div>
-    
-    <div class="bar-col" tabindex="0" data-tip="18/11: R$ 336,00 · 5 pedido(s)">
+    <div class="bar-col" tabindex="0" data-tip="16/12: R$ 328,00 · 5 pedido(s)">
       <div class="bar" style="height:100.0%"></div>
-      <span class="tick">18/11</span>
+      <span class="tick">16/12</span>
     </div>
     
   </div>
@@ -3735,8 +3489,8 @@ table.list,table.rank{font-size:14px}
   <section class="card">
     <h2>Formas de pagamento</h2>
     <table class="list">
-      <tr><td>Pix</td><td class="v">2 ped.</td><td class="v">R$ 133,00</td></tr>
-      <tr><td>Crédito</td><td class="v">1 ped.</td><td class="v">R$ 75,00</td></tr>
+      <tr><td>Pix</td><td class="v">2 ped.</td><td class="v">R$ 129,00</td></tr>
+      <tr><td>Crédito</td><td class="v">1 ped.</td><td class="v">R$ 71,00</td></tr>
       <tr><td>Dinheiro</td><td class="v">1 ped.</td><td class="v">R$ 67,00</td></tr>
       <tr><td>Débito</td><td class="v">1 ped.</td><td class="v">R$ 61,00</td></tr>
       
@@ -3747,7 +3501,7 @@ table.list,table.rank{font-size:14px}
 <section class="card">
   <div class="cal-head">
     <a href="#" data-fora aria-label="Mês anterior">‹</a>
-    <h2>Calendário · novembro de 2026</h2>
+    <h2>Calendário · dezembro de 2026</h2>
     <a href="#" data-fora aria-label="Próximo mês">›</a>
   </div>
   <p class="hint">Toque em um dia para ver o fechamento dele.</p>
@@ -3755,6 +3509,14 @@ table.list,table.rank{font-size:14px}
     <tr><th>Dom</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th></tr>
     
     <tr>
+      
+      <td class="out  ">
+        
+      </td>
+      
+      <td class="out  ">
+        
+      </td>
       
       <td class="  ">
         
@@ -3801,6 +3563,10 @@ table.list,table.rank{font-size:14px}
         
       </td>
       
+    </tr>
+    
+    <tr>
+      
       <td class="  ">
         
         <a href="#" data-fora>
@@ -3818,10 +3584,6 @@ table.list,table.rank{font-size:14px}
         </a>
         
       </td>
-      
-    </tr>
-    
-    <tr>
       
       <td class="  ">
         
@@ -3868,6 +3630,10 @@ table.list,table.rank{font-size:14px}
         
       </td>
       
+    </tr>
+    
+    <tr>
+      
       <td class="  ">
         
         <a href="#" data-fora>
@@ -3886,10 +3652,6 @@ table.list,table.rank{font-size:14px}
         
       </td>
       
-    </tr>
-    
-    <tr>
-      
       <td class="  ">
         
         <a href="#" data-fora>
@@ -3899,11 +3661,11 @@ table.list,table.rank{font-size:14px}
         
       </td>
       
-      <td class="  ">
+      <td class=" has today">
         
-        <a href="#" data-fora>
+        <a href="#relatorio-fechamento">
           <span class="day">16</span>
-          
+          <span class="money">R$ 328,00</span><span class="cnt">5 ped.</span>
         </a>
         
       </td>
@@ -3917,11 +3679,11 @@ table.list,table.rank{font-size:14px}
         
       </td>
       
-      <td class=" has today">
+      <td class="  ">
         
-        <a href="#relatorio-fechamento">
+        <a href="#" data-fora>
           <span class="day">18</span>
-          <span class="money">R$ 336,00</span><span class="cnt">5 ped.</span>
+          
         </a>
         
       </td>
@@ -3934,6 +3696,10 @@ table.list,table.rank{font-size:14px}
         </a>
         
       </td>
+      
+    </tr>
+    
+    <tr>
       
       <td class="  ">
         
@@ -3952,10 +3718,6 @@ table.list,table.rank{font-size:14px}
         </a>
         
       </td>
-      
-    </tr>
-    
-    <tr>
       
       <td class="  ">
         
@@ -4002,6 +3764,10 @@ table.list,table.rank{font-size:14px}
         
       </td>
       
+    </tr>
+    
+    <tr>
+      
       <td class="  ">
         
         <a href="#" data-fora>
@@ -4019,10 +3785,6 @@ table.list,table.rank{font-size:14px}
         </a>
         
       </td>
-      
-    </tr>
-    
-    <tr>
       
       <td class="  ">
         
@@ -4042,15 +3804,12 @@ table.list,table.rank{font-size:14px}
         
       </td>
       
-      <td class="out  ">
+      <td class="  ">
         
-      </td>
-      
-      <td class="out  ">
-        
-      </td>
-      
-      <td class="out  ">
+        <a href="#" data-fora>
+          <span class="day">31</span>
+          
+        </a>
         
       </td>
       
@@ -4068,24 +3827,13 @@ table.list,table.rank{font-size:14px}
 </section>
 
     </section>
-<section class="scr" id="tela-contas" data-tela="contas" data-title="Contas e gastos · Pizzaria Modelo" data-nav="contas" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Contas e gastos</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Contas e gastos</h1>
-          <p class="lead">Quanto entrou, quanto saiu e quanto sobrou no dia ou no mês. Lance aqui os gastos da loja.</p>
-        </div>
-        
-      </div>
-      
+<section class="scr" id="tela-contas" data-tela="contas" data-title="Contas · Pizzaria Modelo" data-nav="contas" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Contas e gastos</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li><b>Vendido</b> soma os pedidos que você <b>confirmou</b> (os mesmos do Relatório). Pendentes e cancelados não entram.</li>
-  <li><b>Gastos</b> são o que você lança aqui (mercado, gás, aluguel...) e os pagamentos feitos em <a href="#equipe">Equipe e pagamentos</a> (motoboys e funcionários entram sozinhos).</li>
+  <li><b>Gastos</b> são o que você lança aqui (mercado, gás, aluguel...) e os pagamentos feitos na aba <a href="#equipe">Equipe</a> (motoboys e funcionários entram sozinhos).</li>
   <li><b>Sobrou</b> = vendido − gastos.</li>
   <li>Lançou errado? Toque em <b>Apagar</b> na linha do gasto.</li>
   <li>Para ver outro dia, use as setas ‹ › ou escolha a data. Qualquer período (semana, ano...) e o lucro real ficam em <a href="#" data-fora>Relatórios</a>.</li>
@@ -4094,6 +3842,7 @@ table.list,table.rank{font-size:14px}
       
       
 
+<h1>Contas</h1>
 
 <div class="filters">
   <a href="#contas" class="cur">Hoje</a>
@@ -4107,15 +3856,15 @@ table.list,table.rank{font-size:14px}
 </div>
 <form method="get" class="day-pick center">
   
-  <label>Escolher o dia <input type="date" name="dia" value="2026-11-18" max="2026-11-18" onchange="this.form.submit()"></label>
+  <label>Escolher o dia <input type="date" name="dia" value="2026-12-16" max="2026-12-16" onchange="this.form.submit()"></label>
   <button class="ghost small">Ver</button>
   <a class="hint" href="#" data-fora>Lucro real deste período ›</a>
 </form>
 
 <div class="kpis kpis-3">
-  <div class="kpi"><span>Vendido</span><b>R$ 336,00</b><small>5 pedidos</small></div>
+  <div class="kpi"><span>Vendido</span><b>R$ 328,00</b><small>5 pedidos</small></div>
   <div class="kpi"><span>Gastos</span><b class="neg">R$ 186,40</b><small>1 lançamento</small></div>
-  <div class="kpi kpi-ok"><span>Sobrou</span><b>R$ 149,60</b><small>vendido − gastos</small></div>
+  <div class="kpi kpi-ok"><span>Sobrou</span><b>R$ 141,60</b><small>vendido − gastos</small></div>
 </div>
 
 <form method="post" action="#" class="card" data-track>
@@ -4125,7 +3874,7 @@ table.list,table.rank{font-size:14px}
     <label class="grow">Tipo<select name="category" required><option value="">Escolha…</option><option value="mercado">Mercado</option><option value="bebidas">Bebidas</option><option value="embalagens">Embalagens</option><option value="gas">Gás</option><option value="aluguel">Aluguel</option><option value="contas">Luz, água e internet</option><option value="manutencao">Manutenção</option><option value="outros">Outros</option></select></label>
     <label class="grow2">O que foi (opcional)<input name="description" maxlength="160" placeholder="Ex.: queijo e calabresa no atacadão"></label>
     <label class="money">Valor (R$)<input name="amount" inputmode="decimal" required placeholder="0,00"></label>
-    <label class="time">Dia<input type="date" name="day" value="2026-11-18" max="2026-11-18"></label>
+    <label class="time">Dia<input type="date" name="day" value="2026-12-16" max="2026-12-16"></label>
     <button class="primary">Lançar</button>
   </div>
 </form>
@@ -4135,7 +3884,7 @@ table.list,table.rank{font-size:14px}
     <h2>Vendido por forma de pagamento</h2>
     
     <table class="list">
-      <tr><td>Pix</td><td class="v">2 ped.</td><td class="v"><b>R$ 133,00</b></td></tr><tr><td>Crédito</td><td class="v">1 ped.</td><td class="v"><b>R$ 75,00</b></td></tr><tr><td>Dinheiro</td><td class="v">1 ped.</td><td class="v"><b>R$ 67,00</b></td></tr><tr><td>Débito</td><td class="v">1 ped.</td><td class="v"><b>R$ 61,00</b></td></tr>
+      <tr><td>Pix</td><td class="v">2 ped.</td><td class="v"><b>R$ 129,00</b></td></tr><tr><td>Crédito</td><td class="v">1 ped.</td><td class="v"><b>R$ 71,00</b></td></tr><tr><td>Dinheiro</td><td class="v">1 ped.</td><td class="v"><b>R$ 67,00</b></td></tr><tr><td>Débito</td><td class="v">1 ped.</td><td class="v"><b>R$ 61,00</b></td></tr>
     </table>
     
   </section>
@@ -4166,18 +3915,7 @@ table.list,table.rank{font-size:14px}
 
 
     </section>
-<section class="scr" id="tela-custos" data-tela="custos" data-title="Custo dos produtos · Pizzaria Modelo" data-nav="custos" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Custo dos produtos</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Custo dos produtos</h1>
-          <p class="lead">Preencha o que souber e toque em <b>Salvar custos</b> no fim da página. Vale para as vendas de agora em diante e para estimar as antigas.</p>
-        </div>
-        
-      </div>
-      
+<section class="scr" id="tela-custos" data-tela="custos" data-title="Custos · Pizzaria Modelo" data-nav="custos" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Custo dos produtos</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
@@ -4190,8 +3928,10 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Custos</h1>
+<p class="hint">Preencha o que souber e toque em <b>Salvar custos</b> no fim da página. Vale para as vendas de agora em diante e para estimar as antigas.</p>
 
-<form method="post" class="costs-form" data-track>
+<form method="post" class="costs-form">
   
   <section class="card" id="taxas">
     <h2>Taxa da maquininha</h2>
@@ -4399,6 +4139,22 @@ table.list,table.rank{font-size:14px}
       <thead><tr><th>Item</th><th class="v">Lata 350 ml</th><th class="v">Garrafa 2 L</th><th class="v">500 ml</th></tr></thead>
       
       <tr>
+        <td>Água</td>
+        
+        <td class="v"></td>
+        
+        <td class="v"></td>
+        
+        <td class="v">
+          <input name="cost-19" inputmode="decimal" aria-label="Custo de Água 500 ml"
+                 value=""
+                 placeholder="custo">
+          <small class="hint">vende R$ 4,00</small>
+        </td>
+        
+      </tr>
+      
+      <tr>
         <td>Refrigerante</td>
         
         <td class="v">
@@ -4416,22 +4172,6 @@ table.list,table.rank{font-size:14px}
         </td>
         
         <td class="v"></td>
-        
-      </tr>
-      
-      <tr>
-        <td>Água</td>
-        
-        <td class="v"></td>
-        
-        <td class="v"></td>
-        
-        <td class="v">
-          <input name="cost-19" inputmode="decimal" aria-label="Custo de Água 500 ml"
-                 value=""
-                 placeholder="custo">
-          <small class="hint">vende R$ 4,00</small>
-        </td>
         
       </tr>
       
@@ -4539,27 +4279,16 @@ table.list,table.rank{font-size:14px}
   </section>
   
 
-  <div class="savebar"><button class="primary">Salvar custos</button></div>
+  <div class="sticky-save"><button class="primary big">Salvar custos</button></div>
 </form>
 
     </section>
-<section class="scr" id="tela-equipe" data-tela="equipe" data-title="Equipe e pagamentos · Pizzaria Modelo" data-nav="equipe" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Equipe e pagamentos</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Equipe e pagamentos</h1>
-          <p class="lead">Quanto pagar a cada motoboy e funcionário no dia, e o que já foi pago.</p>
-        </div>
-        
-      </div>
-      
+<section class="scr" id="tela-equipe" data-tela="equipe" data-title="Equipe · Pizzaria Modelo" data-nav="equipe" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Equipe e pagamentos</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
-  <li><b>Motoboys:</b> escolha como paga cada um. O sistema soma as entregas do dia pelas comandas da tela <a href="#entregas">Entregas</a> e mostra quanto pagar. Ao tocar em <b>Pagar</b>, o valor entra nos gastos da tela <a href="#contas">Contas e gastos</a>.</li>
+  <li><b>Motoboys:</b> escolha como paga cada um. O sistema soma as entregas do dia pelas comandas da aba <a href="#entregas">Entregas</a> e mostra quanto pagar. Ao tocar em <b>Pagar</b>, o valor entra nos gastos da aba <a href="#contas">Contas</a>.</li>
   <li><b>Funcionários diaristas:</b> marque quem trabalhou no dia. <b>Mensalistas:</b> o salário do mês aparece sozinho.</li>
   <li><b>Vale</b> é um adiantamento: entra nos gastos e desconta do que falta pagar no mês.</li>
   <li>Use as setas ‹ › ou escolha a data para ver ou acertar outro dia.</li>
@@ -4568,13 +4297,14 @@ table.list,table.rank{font-size:14px}
       
       
 
+<h1>Equipe</h1>
 <div class="day-nav">
   <a class="button ghost small" href="#equipe" aria-label="Dia anterior">‹</a>
   <h2 class="period-title">Hoje</h2>
   <span class="button ghost small" aria-hidden="true" style="visibility:hidden">›</span>
 </div>
 <form method="get" class="day-pick center">
-  <label>Escolher o dia <input type="date" name="dia" value="2026-11-18" max="2026-11-18" onchange="this.form.submit()"></label>
+  <label>Escolher o dia <input type="date" name="dia" value="2026-12-16" max="2026-12-16" onchange="this.form.submit()"></label>
   <button class="ghost small">Ver</button>
   <a class="hint" href="#" data-fora>Quanto cada um recebeu no mês ›</a>
 </form>
@@ -4595,7 +4325,7 @@ table.list,table.rank{font-size:14px}
       <div><span>Falta pagar</span><b class="neg">R$ 9,00</b></div>
     </div>
     <form method="post" action="#" class="row"
-          data-msg="Pagar Carlos? O valor entra nos gastos de 18/11." onsubmit="return confirm(this.dataset.msg)">
+          data-msg="Pagar Carlos? O valor entra nos gastos de 16/12." onsubmit="return confirm(this.dataset.msg)">
       <input type="hidden" name="deliveries" value="1">
       <label class="money">Valor (R$)<input name="amount" inputmode="decimal" value="9,00" placeholder="0,00" required></label>
       <button class="primary small green">Pagar</button>
@@ -4646,17 +4376,17 @@ table.list,table.rank{font-size:14px}
   <article class="team-row " id="func-1">
     <div class="team-head">
       <b>Marina</b> · Atendente
-      <span class="hint">Diarista: R$ 120,00 por dia · 0 dias em novembro</span>
+      <span class="hint">Diarista: R$ 120,00 por dia · 0 dias em dezembro</span>
     </div>
     <div class="money-check">
       <div><span>Hoje</span><b>R$ 0,00</b></div>
-      <div><span>Ganhou em novembro</span><b>R$ 0,00</b></div>
+      <div><span>Ganhou em dezembro</span><b>R$ 0,00</b></div>
       <div><span>Pago no mês</span><b>R$ 0,00</b></div>
       <div><span>Falta pagar</span><b class="">R$ 0,00</b></div>
     </div>
     
     <form method="post" action="#" class="row"
-          data-msg="Lançar para Marina? O valor entra nos gastos de 18/11." onsubmit="return confirm(this.dataset.msg)">
+          data-msg="Lançar para Marina? O valor entra nos gastos de 16/12." onsubmit="return confirm(this.dataset.msg)">
       
       <label class="money">Valor (R$)<input name="amount" inputmode="decimal" value="" placeholder="0,00" required></label>
       <button class="primary small green" name="kind" value="pagamento">Pagar</button>
@@ -4691,18 +4421,7 @@ table.list,table.rank{font-size:14px}
 
 
     </section>
-<section class="scr" id="tela-loja" data-tela="loja" data-title="Loja e horário · Pizzaria Modelo" data-nav="loja" hidden><template class="trilha"><span>Configurações</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Loja e horário</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Loja e horário</h1>
-          <p class="lead">Dados da loja, formas de pagamento, impressora e horário de atendimento.</p>
-        </div>
-        
-      </div>
-      
+<section class="scr" id="tela-loja" data-tela="loja" data-title="Loja · Pizzaria Modelo" data-nav="loja" hidden><template class="trilha"><span>Configurações</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Loja e horário</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
@@ -4714,6 +4433,7 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Loja</h1>
 <form method="post" data-track>
   
   <section class="card">
@@ -4742,7 +4462,8 @@ table.list,table.rank{font-size:14px}
 
   <section class="card" id="pix">
     <h2>Pix pelo site (QR Code)</h2>
-    <p class="hint">Quando o cliente escolhe Pix no site, ele recebe na hora o QR Code e o “Pix copia e cola” com o valor exato do pedido, para pagar no app do banco. O dinheiro cai direto na sua conta, sem taxa. Confira no app do banco e marque <b>Pix recebido</b> na tela Pedidos.</p>
+    
+    <p class="hint">Quando o cliente escolhe Pix no site, ele recebe na hora o QR Code e o “Pix copia e cola” com o valor exato do pedido, para pagar no app do banco. O dinheiro cai direto na sua conta, sem taxa. Confira no app do banco e marque <b>Pix recebido</b> na aba Pedidos.</p>
     <div class="row">
       <label class="grow">Tipo da chave<select name="pix_key_type">
         <option value="email" selected>E-mail</option><option value="celular" >Celular</option><option value="cpf" >CPF ou CNPJ</option><option value="aleatoria" >Chave aleatória</option>
@@ -4885,18 +4606,7 @@ table.list,table.rank{font-size:14px}
 
 
     </section>
-<section class="scr" id="tela-taxas" data-tela="taxas" data-title="Taxas de entrega · Pizzaria Modelo" data-nav="taxas" hidden><template class="trilha"><span>Configurações</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Taxas de entrega</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Taxas de entrega</h1>
-          <p class="lead">Como cobrar a entrega: uma taxa para cada bairro ou pela distância até a loja.</p>
-        </div>
-        
-      </div>
-      
+<section class="scr" id="tela-taxas" data-tela="taxas" data-title="Entrega · Pizzaria Modelo" data-nav="taxas" hidden><template class="trilha"><span>Configurações</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Taxas de entrega</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
@@ -4910,6 +4620,7 @@ table.list,table.rank{font-size:14px}
       
 
 
+<h1>Entrega</h1>
 
 <form method="post" action="#" class="card" data-track id="mode-form">
   
@@ -4945,7 +4656,7 @@ table.list,table.rank{font-size:14px}
       <p class="hint grow2">Com o CEP e o número achamos a pizzaria no mapa com mais exatidão.</p>
     </div>
     
-    <p class="hint" id="map-auto" hidden>Ao salvar, procuramos a pizzaria no mapa pelo CEP e número (ou pelo endereço cadastrado em Loja e horário: <b>Rua Exemplo, 100 - Centro</b>).</p>
+    <p class="hint" id="map-auto" hidden>Ao salvar, procuramos a pizzaria no mapa pelo CEP e número (ou pelo endereço da aba Loja: <b>Rua Exemplo, 100 - Centro</b>).</p>
     <label class="check" id="map-find" ><input type="checkbox" name="relocate"> pôr a pizzaria no mapa (pelo CEP e número)</label>
     
     <details class="coords"><summary>O mapa errou o lugar? Colar a localização do Google Maps</summary>
@@ -4974,20 +4685,39 @@ table.list,table.rank{font-size:14px}
     
     <label class="grow">Bairro<input name="name" maxlength="120" required></label>
     <label class="money">Taxa<input name="fee" inputmode="decimal" placeholder="0,00" required></label>
+    <label class="money">Pedido mínimo<input name="min" inputmode="decimal" placeholder="opcional"></label>
     <button class="primary small">Adicionar</button>
   </form>
 </section>
 
+<form method="post" action="#" class="card" data-track>
+  
+  <h2>Regras da entrega</h2>
+  <div class="row">
+    <label class="money">Entrega grátis em pedidos a partir de<input name="free_delivery_from" value="" inputmode="decimal" placeholder="não usar"></label>
+    <span class="hint">Valor do pedido sem a entrega. Em branco: a taxa é sempre cobrada.</span>
+  </div>
+  <label class="check"><input type="checkbox" name="deliver_outside" checked> aceitar pedido de <b>bairro fora da lista</b>, com a taxa combinada pelo WhatsApp (desmarcado: o site avisa que não entrega e não deixa fechar o pedido)</label>
+  
+  <div class="savebar"><button class="primary">Salvar regras</button></div>
+</form>
+
 <form method="post" class="card" data-track>
   
   <h2>Bairros atendidos</h2>
-  <p class="hint">Bairro fora da lista (ou desmarcado) aparece para o cliente como “taxa a confirmar”.</p>
+  <p class="hint">Só aparece para o cliente o bairro marcado como <b>atende</b>. A taxa cobrada fica gravada em cada pedido: mudar a tabela não altera pedidos já feitos. 3 de 3 bairros atendidos.</p>
+  <div class="row bulk-fee">
+    <label class="money">Taxa<input id="bulk-fee" inputmode="decimal" placeholder="0,00"></label>
+    <button type="button" class="ghost small" id="bulk-apply">Aplicar aos bairros da busca e marcar “atende”</button>
+    <span class="hint">Busque (ex.: “Jardim”), digite a taxa e aplique em todos de uma vez. Depois toque em Salvar bairros.</span>
+  </div>
   <div class="search-bar inline-search"><label class="grow">Buscar bairro<input id="search" type="search" autocomplete="off" data-items=".hood" data-sections=".none"></label><span id="search-count" class="hint" aria-live="polite"></span></div>
   
   <div class="row hood " data-name="Bairro Exemplo 1">
     <label class="check"><input type="checkbox" name="active-2" checked> atende</label>
     <label class="grow">Bairro<input name="name-2" value="Bairro Exemplo 1" maxlength="120" required></label>
     <label class="money">Taxa<input name="fee-2" value="7,00" inputmode="decimal" required></label>
+    <label class="money">Pedido mínimo<input name="min-2" value="" inputmode="decimal" placeholder="—"></label>
     <button class="ghost small icon" form="del-hood-2">Excluir</button>
   </div>
   
@@ -4995,6 +4725,7 @@ table.list,table.rank{font-size:14px}
     <label class="check"><input type="checkbox" name="active-3" checked> atende</label>
     <label class="grow">Bairro<input name="name-3" value="Bairro Exemplo 2" maxlength="120" required></label>
     <label class="money">Taxa<input name="fee-3" value="9,00" inputmode="decimal" required></label>
+    <label class="money">Pedido mínimo<input name="min-3" value="" inputmode="decimal" placeholder="—"></label>
     <button class="ghost small icon" form="del-hood-3">Excluir</button>
   </div>
   
@@ -5002,29 +4733,20 @@ table.list,table.rank{font-size:14px}
     <label class="check"><input type="checkbox" name="active-1" checked> atende</label>
     <label class="grow">Bairro<input name="name-1" value="Centro" maxlength="120" required></label>
     <label class="money">Taxa<input name="fee-1" value="5,00" inputmode="decimal" required></label>
+    <label class="money">Pedido mínimo<input name="min-1" value="" inputmode="decimal" placeholder="—"></label>
     <button class="ghost small icon" form="del-hood-1">Excluir</button>
   </div>
   
   <div class="savebar"><button class="primary">Salvar bairros</button></div>
 </form>
+
 <form id="del-hood-2" method="post" action="#" data-msg="Excluir o bairro Bairro Exemplo 1? Se for só por um tempo, prefira desmarcar “atende”." onsubmit="return confirm(this.dataset.msg)"></form><form id="del-hood-3" method="post" action="#" data-msg="Excluir o bairro Bairro Exemplo 2? Se for só por um tempo, prefira desmarcar “atende”." onsubmit="return confirm(this.dataset.msg)"></form><form id="del-hood-1" method="post" action="#" data-msg="Excluir o bairro Centro? Se for só por um tempo, prefira desmarcar “atende”." onsubmit="return confirm(this.dataset.msg)"></form>
 
 
 
 
     </section>
-<section class="scr" id="tela-aparencia" data-tela="aparencia" data-title="Aparência do site · Pizzaria Modelo" data-nav="aparencia" hidden><template class="trilha"><span>Configurações</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Aparência do site</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Aparência do site</h1>
-          <p class="lead">Cores, letras, fotos e banners do site da loja.</p>
-        </div>
-        
-      </div>
-      
+<section class="scr" id="tela-aparencia" data-tela="aparencia" data-title="Visual · Pizzaria Modelo" data-nav="aparencia" hidden><template class="trilha"><span>Configurações</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Aparência do site</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
@@ -5035,6 +4757,7 @@ table.list,table.rank{font-size:14px}
 </div></details>
       
       
+<h1>Aparência do site</h1>
 
 <form method="post" action="#" class="card" id="site" data-track>
   
@@ -5065,7 +4788,7 @@ table.list,table.rank{font-size:14px}
   <label class="check"><input type="checkbox" name="show_filter" checked> mostrar a caixa <b>“Filtrar cardápio”</b> em cima das categorias</label>
   <label class="check"><input type="checkbox" name="show_infobar" checked> mostrar a barra <b>aberto/fechado · entrega · pagamento</b> embaixo dos banners</label>
   <label class="check"><input type="checkbox" name="flavor_photos" checked> mostrar a <b>foto de cada sabor</b> na hora de escolher</label>
-  <p class="hint">A ordem das categorias no site muda em <a href="#cardapio">Itens e preços</a> (arraste ou use as setas).</p>
+  <p class="hint">A ordem das categorias no site muda na aba <a href="#cardapio">Cardápio</a> (arraste ou use as setas).</p>
 
   <h3>Pizza de 2 sabores ou mais</h3>
   <div class="kind-choices">
@@ -5080,7 +4803,11 @@ table.list,table.rank{font-size:14px}
   <label class="check"><input type="checkbox" name="ask_more" checked> depois da borda, perguntar <b>“Quer pedir mais alguma pizza?”</b>: no Sim, a pizza vai para a cesta e o cliente escolhe a próxima; no Não, segue para a bebida e o pagamento</label>
 
   <h3>Bebida junto com a pizza</h3>
+  <label class="check"><input type="checkbox" name="allow_pickup" checked> o cliente pode escolher <b>“Retirar na loja”</b> no site (desmarcado: o site só aceita pedido para entrega; balcão e mesa no painel continuam normais)</label>
   <label class="check"><input type="checkbox" name="offer_drink" checked> depois da borda, perguntar <b>“Quer uma bebida?”</b> e mostrar as bebidas do cardápio (o cliente pode pular)</label>
+
+  <h3>Atendente virtual</h3>
+  <label class="check"><input type="checkbox" name="ai_chat" checked> mostrar o botão <b>“Dúvidas?”</b> no site: uma inteligência artificial responde o cliente com o cardápio, os preços, as taxas e as promoções da loja <i>(ainda sem a chave da API: o botão só aparece depois que ela for configurada)</i></label>
 
   <div class="savebar"><button class="primary">Salvar como o site funciona</button>
     <button class="ghost" name="reset" value="1" onclick="return confirm('Voltar todas estas opções ao padrão?')">Voltar ao padrão</button></div>
@@ -5104,7 +4831,7 @@ table.list,table.rank{font-size:14px}
     <form method="post" action="#" enctype="multipart/form-data"><label class="file">Pôr foto do topo<input type="file" name="photo" accept="image/*" onchange="this.form.submit()"></label></form>
     
   </div>
-  <p class="hint">A frase embaixo do nome (ex.: “A melhor pizzaria da cidade”) fica em <a href="#loja">Loja e horário</a>.</p>
+  <p class="hint">A frase embaixo do nome (ex.: “A melhor pizzaria da cidade”) fica na aba <a href="#loja">Loja</a>.</p>
 </section>
 
 <section class="card">
@@ -5132,35 +4859,25 @@ table.list,table.rank{font-size:14px}
 
 
     </section>
-<section class="scr" id="tela-usuarios" data-tela="usuarios" data-title="Usuários e senha · Pizzaria Modelo" data-nav="usuarios" hidden><template class="trilha"><span>Configurações</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Usuários e senha</b></template>
-      
-      
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Usuários e senha</h1>
-          <p class="lead">A sua senha e as pessoas que entram no painel.</p>
-        </div>
-        
-      </div>
-      
+<section class="scr" id="tela-usuarios" data-tela="usuarios" data-title="Usuários · Pizzaria Modelo" data-nav="usuarios" hidden><template class="trilha"><span>Configurações</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Usuários e senha</b></template>
       
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
-  <li>Crie um usuário para cada funcionário. <b>Funcionário</b> vê só Pedidos, Entregas e Esgotados.</li>
+  <li>Crie um usuário para cada funcionário. <b>Funcionário</b> só vê Pedidos e Estoque.</li>
   <li>Se alguém esquecer a senha, use <b>Redefinir senha</b> e passe a nova para a pessoa.</li>
 </ul>
 </div></details>
       
       
+<h1>Conta</h1>
 <section class="card">
   <h2>Minha senha</h2>
   <p class="hint">Você está como <b>dono</b>.</p>
   <a class="button ghost small" href="#senha">Trocar minha senha</a>
 </section>
 <h2>Pessoas com acesso ao painel</h2>
-<p class="hint">Funcionário vê só Pedidos, Entregas e Esgotados, e pode trocar a própria senha.</p>
+<p class="hint">Funcionário só vê a aba Pedidos (confirmar e cancelar) e pode trocar a própria senha.</p>
 
 
 <article class="card user">
@@ -5176,7 +4893,7 @@ table.list,table.rank{font-size:14px}
     <div class="row">
       <label class="grow">Usuário (sem espaço)<input name="username" maxlength="60" required autocapitalize="none" placeholder="Ex.: caixa"></label>
       <label class="grow">Senha inicial (mín. 8)<input name="password" type="text" minlength="8" autocomplete="off" required></label>
-      <label class="grow">Acesso<select name="role"><option value="dono" >Dono (acesso a tudo)</option><option value="funcionario" selected>Funcionário (pedidos, entregas e esgotados)</option></select></label>
+      <label class="grow">Acesso<select name="role"><option value="dono" >Dono (acesso a tudo)</option><option value="funcionario" selected>Funcionário (só pedidos)</option></select></label>
       <button class="primary small">Criar</button>
     </div>
   </form>
@@ -5186,17 +4903,6 @@ table.list,table.rank{font-size:14px}
 <section class="scr" id="tela-senha" data-tela="senha" data-title="Senha · Pizzaria Modelo" data-nav="usuarios" hidden><template class="trilha"><span>Configurações</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Usuários e senha</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Trocar senha</h1>
-          
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <p>Escolha uma senha com pelo menos 8 caracteres que só você saiba. Ninguém da equipe ou do suporte vai pedir sua senha.</p>
 </div></details>
@@ -5204,6 +4910,7 @@ table.list,table.rank{font-size:14px}
       
 <form method="post" class="card narrow">
   
+  <h1>Trocar senha</h1>
   <label>Senha atual<input name="current" type="password" autocomplete="current-password" required></label>
   <label>Nova senha (mínimo 8 caracteres)<input name="new" type="password" autocomplete="new-password" minlength="8" required></label>
   <label>Repita a nova senha<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
@@ -5213,23 +4920,12 @@ table.list,table.rank{font-size:14px}
     </section>
 <section class="scr" id="tela-categoria-1" data-tela="categoria-1" data-title="Pizzas Tradicionais · Pizzaria Modelo" data-nav="cardapio" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Itens e preços</b></template>
       
-      <a class="back" href="#cardapio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar para itens e preços</a>
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Pizzas Tradicionais</h1>
-          <p class="lead">Pizza salgada · Tamanhos: Broto (4 pedaços) (1 sabor), Grande (8 pedaços) (2 sabores)</p>
-        </div>
-        
-      </div>
-      
-      
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li><b>Adicionar</b>: escreva o nome, coloque o preço de cada tamanho e toque em Adicionar.</li>
   <li><b>Mudar preço</b>: altere o valor na lista e toque em <b>Salvar alterações</b> no fim da lista.</li>
-  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a tela Esgotados.</li>
+  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a aba Estoque.</li>
 </ul>
 </div></details>
       
@@ -5239,6 +4935,13 @@ table.list,table.rank{font-size:14px}
 
 
 
+<a class="back" href="#cardapio">‹ Voltar para o cardápio</a>
+<div class="page-head">
+  <div>
+    <h1><span aria-hidden="true">🍕</span> Pizzas Tradicionais</h1>
+    <p class="hint">Pizza salgada · Tamanhos: Broto (4 pedaços) (1 sabor), Grande (8 pedaços) (2 sabores)</p>
+  </div>
+</div>
 
 
 <section class="card">
@@ -5285,7 +4988,7 @@ table.list,table.rank{font-size:14px}
   </div>
   <div class="search-bar inline-search"><label class="grow">Procurar<input id="search" type="search" autocomplete="off" data-items=".flavor" data-sections=".none"></label><span id="search-count" class="hint" aria-live="polite"></span></div>
   <form method="post" action="#" data-track>
-    <input type="hidden" name="border_field" value="1">
+    <input type="hidden" name="border_field" value="1"><input type="hidden" name="featured_field" value="1">
     
     <div class="item-row flavor " data-name="Calabresa Molho de tomate, calabresa fatiada, cebola e orégano">
       <div class="thumb">
@@ -5309,6 +5012,7 @@ table.list,table.rank{font-size:14px}
           
           <label class="check"><input type="checkbox" name="active-2" checked> à venda</label>
           <label class="check"><input type="checkbox" name="border-2" checked> aceita borda</label>
+          <label class="check" title="Aparece primeiro na lista do site, com o selo “Mais vendida”"><input type="checkbox" name="featured-2" > mais vendida</label>
           <button class="ghost small danger icon" form="del-2">Excluir</button>
         </div>
         
@@ -5337,6 +5041,7 @@ table.list,table.rank{font-size:14px}
           
           <label class="check"><input type="checkbox" name="active-5" checked> à venda</label>
           <label class="check"><input type="checkbox" name="border-5" checked> aceita borda</label>
+          <label class="check" title="Aparece primeiro na lista do site, com o selo “Mais vendida”"><input type="checkbox" name="featured-5" > mais vendida</label>
           <button class="ghost small danger icon" form="del-5">Excluir</button>
         </div>
         
@@ -5365,6 +5070,7 @@ table.list,table.rank{font-size:14px}
           
           <label class="check"><input type="checkbox" name="active-3" checked> à venda</label>
           <label class="check"><input type="checkbox" name="border-3" checked> aceita borda</label>
+          <label class="check" title="Aparece primeiro na lista do site, com o selo “Mais vendida”"><input type="checkbox" name="featured-3" > mais vendida</label>
           <button class="ghost small danger icon" form="del-3">Excluir</button>
         </div>
         
@@ -5393,6 +5099,7 @@ table.list,table.rank{font-size:14px}
           
           <label class="check"><input type="checkbox" name="active-1" checked> à venda</label>
           <label class="check"><input type="checkbox" name="border-1" checked> aceita borda</label>
+          <label class="check" title="Aparece primeiro na lista do site, com o selo “Mais vendida”"><input type="checkbox" name="featured-1" > mais vendida</label>
           <button class="ghost small danger icon" form="del-1">Excluir</button>
         </div>
         
@@ -5421,6 +5128,7 @@ table.list,table.rank{font-size:14px}
           
           <label class="check"><input type="checkbox" name="active-4" checked> à venda</label>
           <label class="check"><input type="checkbox" name="border-4" checked> aceita borda</label>
+          <label class="check" title="Aparece primeiro na lista do site, com o selo “Mais vendida”"><input type="checkbox" name="featured-4" > mais vendida</label>
           <button class="ghost small danger icon" form="del-4">Excluir</button>
         </div>
         
@@ -5449,6 +5157,7 @@ table.list,table.rank{font-size:14px}
           
           <label class="check"><input type="checkbox" name="active-6" checked> à venda</label>
           <label class="check"><input type="checkbox" name="border-6" checked> aceita borda</label>
+          <label class="check" title="Aparece primeiro na lista do site, com o selo “Mais vendida”"><input type="checkbox" name="featured-6" > mais vendida</label>
           <button class="ghost small danger icon" form="del-6">Excluir</button>
         </div>
         
@@ -5459,27 +5168,27 @@ table.list,table.rank{font-size:14px}
   </form>
   
   <form id="del-2" method="post" action="#"
-        data-msg="Excluir “Calabresa” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Calabresa” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-2" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="1"></form>
   
   <form id="del-5" method="post" action="#"
-        data-msg="Excluir “Frango com Catupiry” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Frango com Catupiry” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-5" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="1"></form>
   
   <form id="del-3" method="post" action="#"
-        data-msg="Excluir “Margherita” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Margherita” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-3" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="1"></form>
   
   <form id="del-1" method="post" action="#"
-        data-msg="Excluir “Mussarela” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Mussarela” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-1" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="1"></form>
   
   <form id="del-4" method="post" action="#"
-        data-msg="Excluir “Portuguesa” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Portuguesa” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-4" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="1"></form>
   
   <form id="del-6" method="post" action="#"
-        data-msg="Excluir “Quatro Queijos” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Quatro Queijos” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-6" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="1"></form>
   
 </section>
@@ -5558,23 +5267,12 @@ table.list,table.rank{font-size:14px}
     </section>
 <section class="scr" id="tela-categoria-2" data-tela="categoria-2" data-title="Pizzas Doces · Pizzaria Modelo" data-nav="cardapio" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Itens e preços</b></template>
       
-      <a class="back" href="#cardapio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar para itens e preços</a>
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Pizzas Doces</h1>
-          <p class="lead">Pizza doce · Tamanhos: Broto (4 pedaços) (1 sabor), Grande (8 pedaços) (2 sabores)</p>
-        </div>
-        
-      </div>
-      
-      
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li><b>Adicionar</b>: escreva o nome, coloque o preço de cada tamanho e toque em Adicionar.</li>
   <li><b>Mudar preço</b>: altere o valor na lista e toque em <b>Salvar alterações</b> no fim da lista.</li>
-  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a tela Esgotados.</li>
+  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a aba Estoque.</li>
 </ul>
 </div></details>
       
@@ -5584,6 +5282,13 @@ table.list,table.rank{font-size:14px}
 
 
 
+<a class="back" href="#cardapio">‹ Voltar para o cardápio</a>
+<div class="page-head">
+  <div>
+    <h1><span aria-hidden="true">🍫</span> Pizzas Doces</h1>
+    <p class="hint">Pizza doce · Tamanhos: Broto (4 pedaços) (1 sabor), Grande (8 pedaços) (2 sabores)</p>
+  </div>
+</div>
 
 
 <section class="card">
@@ -5630,7 +5335,7 @@ table.list,table.rank{font-size:14px}
   </div>
   <div class="search-bar inline-search"><label class="grow">Procurar<input id="search" type="search" autocomplete="off" data-items=".flavor" data-sections=".none"></label><span id="search-count" class="hint" aria-live="polite"></span></div>
   <form method="post" action="#" data-track>
-    <input type="hidden" name="border_field" value="1">
+    <input type="hidden" name="border_field" value="1"><input type="hidden" name="featured_field" value="1">
     
     <div class="item-row flavor " data-name="Chocolate Chocolate ao leite e granulado">
       <div class="thumb">
@@ -5654,6 +5359,7 @@ table.list,table.rank{font-size:14px}
           
           <label class="check"><input type="checkbox" name="active-7" checked> à venda</label>
           <label class="check"><input type="checkbox" name="border-7" checked> aceita borda</label>
+          <label class="check" title="Aparece primeiro na lista do site, com o selo “Mais vendida”"><input type="checkbox" name="featured-7" > mais vendida</label>
           <button class="ghost small danger icon" form="del-7">Excluir</button>
         </div>
         
@@ -5682,6 +5388,7 @@ table.list,table.rank{font-size:14px}
           
           <label class="check"><input type="checkbox" name="active-8" checked> à venda</label>
           <label class="check"><input type="checkbox" name="border-8" checked> aceita borda</label>
+          <label class="check" title="Aparece primeiro na lista do site, com o selo “Mais vendida”"><input type="checkbox" name="featured-8" > mais vendida</label>
           <button class="ghost small danger icon" form="del-8">Excluir</button>
         </div>
         
@@ -5692,11 +5399,11 @@ table.list,table.rank{font-size:14px}
   </form>
   
   <form id="del-7" method="post" action="#"
-        data-msg="Excluir “Chocolate” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Chocolate” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-7" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="2"></form>
   
   <form id="del-8" method="post" action="#"
-        data-msg="Excluir “Romeu e Julieta” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Romeu e Julieta” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-8" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="2"></form>
   
 </section>
@@ -5775,23 +5482,12 @@ table.list,table.rank{font-size:14px}
     </section>
 <section class="scr" id="tela-categoria-3" data-tela="categoria-3" data-title="Bebidas · Pizzaria Modelo" data-nav="cardapio" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Itens e preços</b></template>
       
-      <a class="back" href="#cardapio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar para itens e preços</a>
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Bebidas</h1>
-          <p class="lead">Bebida · Tamanhos: Lata 350 ml, Garrafa 2 L, 500 ml</p>
-        </div>
-        
-      </div>
-      
-      
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li><b>Adicionar</b>: escreva o nome, coloque o preço de cada tamanho e toque em Adicionar.</li>
   <li><b>Mudar preço</b>: altere o valor na lista e toque em <b>Salvar alterações</b> no fim da lista.</li>
-  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a tela Esgotados.</li>
+  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a aba Estoque.</li>
 </ul>
 </div></details>
       
@@ -5801,6 +5497,13 @@ table.list,table.rank{font-size:14px}
 
 
 
+<a class="back" href="#cardapio">‹ Voltar para o cardápio</a>
+<div class="page-head">
+  <div>
+    <h1><span aria-hidden="true">🥤</span> Bebidas</h1>
+    <p class="hint">Bebida · Tamanhos: Lata 350 ml, Garrafa 2 L, 500 ml</p>
+  </div>
+</div>
 
 
 <section class="card">
@@ -5851,6 +5554,40 @@ table.list,table.rank{font-size:14px}
     <input type="hidden" name="daily_field" value="1">
     <p class="hint"><b>Combo do dia:</b> marque os dias em que o item vale. Nesses dias ele aparece com a foto no topo do site e um toque já põe na cesta; nos outros dias fica fora do site. Ponha uma foto e um preço só. Sem dia marcado, é um item comum.</p>
     
+    <div class="item-row flavor " data-name="Água ">
+      <div class="thumb">
+        <span>sem foto</span>
+        <label class="file small">Pôr foto<input type="file" name="photo" accept="image/*" form="photo-10" onchange="this.form.submit()"></label>
+      </div>
+      <div class="item-fields">
+        <div class="row">
+          <label class="grow">Nome<input name="name-10" value="Água" maxlength="120" required></label>
+          <label class="grow2">Descrição<input name="desc-10" value="" maxlength="500"></label>
+        </div>
+        <div class="row">
+          
+          
+          <label class="money">Preço Lata 350 ml<input name="newv-10-0" inputmode="decimal" placeholder="não tem"></label>
+          
+          
+          <label class="money">Preço Garrafa 2 L<input name="newv-10-1" inputmode="decimal" placeholder="não tem"></label>
+          
+          
+          <label class="money">Preço 500 ml<input name="price-19" value="4,00" inputmode="decimal"></label>
+          
+          
+          <label class="check"><input type="checkbox" name="active-10" checked> à venda</label>
+          
+          <button class="ghost small danger icon" form="del-10">Excluir</button>
+        </div>
+        
+        <div class="row daily-days" role="group" aria-label="Dias do combo do dia de Água">
+          <span class="hint">Combo do dia:</span>
+          <label class="check"><input type="checkbox" name="daily-10" value="0" > Dom</label><label class="check"><input type="checkbox" name="daily-10" value="1" > Seg</label><label class="check"><input type="checkbox" name="daily-10" value="2" > Ter</label><label class="check"><input type="checkbox" name="daily-10" value="3" > Qua</label><label class="check"><input type="checkbox" name="daily-10" value="4" > Qui</label><label class="check"><input type="checkbox" name="daily-10" value="5" > Sex</label><label class="check"><input type="checkbox" name="daily-10" value="6" > Sáb</label>
+        </div>
+      </div>
+    </div>
+    
     <div class="item-row flavor " data-name="Refrigerante ">
       <div class="thumb">
         <span>sem foto</span>
@@ -5886,50 +5623,16 @@ table.list,table.rank{font-size:14px}
       </div>
     </div>
     
-    <div class="item-row flavor " data-name="Água ">
-      <div class="thumb">
-        <span>sem foto</span>
-        <label class="file small">Pôr foto<input type="file" name="photo" accept="image/*" form="photo-10" onchange="this.form.submit()"></label>
-      </div>
-      <div class="item-fields">
-        <div class="row">
-          <label class="grow">Nome<input name="name-10" value="Água" maxlength="120" required></label>
-          <label class="grow2">Descrição<input name="desc-10" value="" maxlength="500"></label>
-        </div>
-        <div class="row">
-          
-          
-          <label class="money">Preço Lata 350 ml<input name="newv-10-0" inputmode="decimal" placeholder="não tem"></label>
-          
-          
-          <label class="money">Preço Garrafa 2 L<input name="newv-10-1" inputmode="decimal" placeholder="não tem"></label>
-          
-          
-          <label class="money">Preço 500 ml<input name="price-19" value="4,00" inputmode="decimal"></label>
-          
-          
-          <label class="check"><input type="checkbox" name="active-10" checked> à venda</label>
-          
-          <button class="ghost small danger icon" form="del-10">Excluir</button>
-        </div>
-        
-        <div class="row daily-days" role="group" aria-label="Dias do combo do dia de Água">
-          <span class="hint">Combo do dia:</span>
-          <label class="check"><input type="checkbox" name="daily-10" value="0" > Dom</label><label class="check"><input type="checkbox" name="daily-10" value="1" > Seg</label><label class="check"><input type="checkbox" name="daily-10" value="2" > Ter</label><label class="check"><input type="checkbox" name="daily-10" value="3" > Qua</label><label class="check"><input type="checkbox" name="daily-10" value="4" > Qui</label><label class="check"><input type="checkbox" name="daily-10" value="5" > Sex</label><label class="check"><input type="checkbox" name="daily-10" value="6" > Sáb</label>
-        </div>
-      </div>
-    </div>
-    
     <div class="savebar"><button class="primary">Salvar alterações</button></div>
   </form>
   
-  <form id="del-9" method="post" action="#"
-        data-msg="Excluir “Refrigerante” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
-  <form id="photo-9" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="3"></form>
-  
   <form id="del-10" method="post" action="#"
-        data-msg="Excluir “Água” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Água” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-10" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="3"></form>
+  
+  <form id="del-9" method="post" action="#"
+        data-msg="Excluir “Refrigerante” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
+  <form id="photo-9" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="3"></form>
   
 </section>
 
@@ -5997,23 +5700,12 @@ table.list,table.rank{font-size:14px}
     </section>
 <section class="scr" id="tela-categoria-4" data-tela="categoria-4" data-title="Lanches · Pizzaria Modelo" data-nav="cardapio" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Itens e preços</b></template>
       
-      <a class="back" href="#cardapio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar para itens e preços</a>
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Lanches</h1>
-          <p class="lead">Lanche, porção ou prato · Tamanhos: Único</p>
-        </div>
-        
-      </div>
-      
-      
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li><b>Adicionar</b>: escreva o nome, coloque o preço de cada tamanho e toque em Adicionar.</li>
   <li><b>Mudar preço</b>: altere o valor na lista e toque em <b>Salvar alterações</b> no fim da lista.</li>
-  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a tela Esgotados.</li>
+  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a aba Estoque.</li>
 </ul>
 </div></details>
       
@@ -6023,6 +5715,13 @@ table.list,table.rank{font-size:14px}
 
 
 
+<a class="back" href="#cardapio">‹ Voltar para o cardápio</a>
+<div class="page-head">
+  <div>
+    <h1><span aria-hidden="true">🍔</span> Lanches</h1>
+    <p class="hint">Lanche, porção ou prato · Tamanhos: Único</p>
+  </div>
+</div>
 
 
 <section class="card">
@@ -6157,15 +5856,15 @@ table.list,table.rank{font-size:14px}
   </form>
   
   <form id="del-13" method="post" action="#"
-        data-msg="Excluir “Combo do dia: X-Burguer + refri lata” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Combo do dia: X-Burguer + refri lata” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-13" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="4"></form>
   
   <form id="del-12" method="post" action="#"
-        data-msg="Excluir “X-Bacon” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “X-Bacon” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-12" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="4"></form>
   
   <form id="del-11" method="post" action="#"
-        data-msg="Excluir “X-Burguer” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “X-Burguer” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-11" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="4"></form>
   
 </section>
@@ -6220,23 +5919,12 @@ table.list,table.rank{font-size:14px}
     </section>
 <section class="scr" id="tela-categoria-5" data-tela="categoria-5" data-title="Açaí · Pizzaria Modelo" data-nav="cardapio" hidden><template class="trilha"><span>Cardápio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Itens e preços</b></template>
       
-      <a class="back" href="#cardapio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar para itens e preços</a>
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Açaí</h1>
-          <p class="lead">Monte o seu (açaí, marmita) · Tamanhos: 300 ml (3 grátis), 500 ml (5 grátis)</p>
-        </div>
-        
-      </div>
-      
-      
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li><b>Adicionar</b>: escreva o nome, coloque o preço de cada tamanho e toque em Adicionar.</li>
   <li><b>Mudar preço</b>: altere o valor na lista e toque em <b>Salvar alterações</b> no fim da lista.</li>
-  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a tela Esgotados.</li>
+  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a aba Estoque.</li>
 </ul>
 </div></details>
       
@@ -6246,6 +5934,13 @@ table.list,table.rank{font-size:14px}
 
 
 
+<a class="back" href="#cardapio">‹ Voltar para o cardápio</a>
+<div class="page-head">
+  <div>
+    <h1><span aria-hidden="true">🥣</span> Açaí</h1>
+    <p class="hint">Monte o seu (açaí, marmita) · Tamanhos: 300 ml (3 grátis), 500 ml (5 grátis)</p>
+  </div>
+</div>
 
 
 <section class="card">
@@ -6325,7 +6020,7 @@ table.list,table.rank{font-size:14px}
   </form>
   
   <form id="del-14" method="post" action="#"
-        data-msg="Excluir “Açaí na tigela” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)"></form>
+        data-msg="Excluir “Açaí na tigela” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)"></form>
   <form id="photo-14" method="post" action="#" enctype="multipart/form-data"><input type="hidden" name="back" value="5"></form>
   
 </section>
@@ -6408,17 +6103,6 @@ Leite condensado</textarea></label>
     </section>
 <section class="scr" id="tela-promocao-1" data-tela="promocao-1" data-title="Editar promoção · Pizzaria Modelo" data-nav="promocoes" hidden><template class="trilha"><span>Promoções e clientes</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Promoções</b></template>
       
-      <a class="back" href="#promocoes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar para promoções</a>
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Editar promoção</h1>
-          <p class="lead">Escolha os itens, o desconto e quando a promoção vale. Ela aparece sozinha no site nesses dias.</p>
-        </div>
-        
-      </div>
-      
-      
       
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
@@ -6426,10 +6110,13 @@ Leite condensado</textarea></label>
   <li><b>Preço fixo</b> vale para um tamanho só (ex.: Grande). Para todos os tamanhos, use porcentagem.</li>
   <li>Meio a meio continua cobrando o sabor mais caro, já com o desconto de cada sabor.</li>
   <li>Bordas e adicionais não entram no desconto.</li>
+  <li><b>Bebida na promoção</b>: com um item da promoção no pedido, 1 bebida sai grátis ou pelo preço que você puser (se quiser, 1 bebida a cada item). O cliente põe a bebida no pedido e o valor muda sozinho.</li>
 </ul>
 </div></details>
       
       
+<a href="#promocoes">‹ Voltar para promoções</a>
+<h1>Editar promoção</h1>
 
 <form method="post" enctype="multipart/form-data" id="promo-form" data-track>
   
@@ -6571,6 +6258,7 @@ Leite condensado</textarea></label>
     <div class="kind-choices">
       <label class="kind-choice"><input type="radio" name="discount_type" value="percent" checked><span class="kind-icon" aria-hidden="true">%</span><b>Porcentagem</b><small>Ex.: 15% de desconto. Vale para qualquer tamanho.</small></label>
       <label class="kind-choice"><input type="radio" name="discount_type" value="price" ><span class="kind-icon" aria-hidden="true">R$</span><b>Preço fixo</b><small>Ex.: Calabresa Grande por R$ 34,90. Escolha o tamanho acima.</small></label>
+      <label class="kind-choice"><input type="radio" name="discount_type" value="none" ><span class="kind-icon" aria-hidden="true">🥤</span><b>Só a bebida</b><small>O preço do item não muda: a promoção é a bebida (abaixo).</small></label>
     </div>
     <div class="row">
       <label class="money" data-kind="percent" >Desconto (%)<input name="percent" inputmode="decimal" placeholder="15" value="20"></label>
@@ -6580,7 +6268,41 @@ Leite condensado</textarea></label>
   </section>
 
   <section class="card">
-    <h2>3. Quando vale</h2>
+    <h2>3. Bebida na promoção (opcional)</h2>
+    
+    <label class="check"><input type="checkbox" name="drink_on" id="drink-on" > Dar bebida nesta promoção</label>
+    <div id="drink-box" hidden>
+      <div class="row">
+        <label class="money">Preço da bebida na promoção<input name="drink_price" inputmode="decimal" placeholder="0,00" value=""></label>
+      </div>
+      <p class="hint">Deixe em branco ou 0,00 para a bebida sair <b>de graça</b>.</p>
+      <div class="row">
+        <label class="radio"><input type="radio" name="drink_which" value="all" checked> Todas as bebidas</label>
+        <label class="radio"><input type="radio" name="drink_which" value="some" > Só algumas bebidas</label>
+      </div>
+      <div class="promo-flavors" id="drink-list" hidden>
+        
+        <label class="chip"><input type="checkbox" name="drink_ids" value="9" > Refrigerante Lata 350 ml (R$ 6,00)</label>
+        
+        <label class="chip"><input type="checkbox" name="drink_ids" value="10" > Água 500 ml (R$ 4,00)</label>
+        
+      </div>
+      <div class="row">
+        <label>Quantos itens da promoção o cliente precisa pedir<input name="drink_min" type="number" min="1" max="20" inputmode="numeric" value="1"></label>
+      </div>
+      <p class="hint">Ex.: 2 = a bebida só vale com 2 pizzas da promoção no pedido.</p>
+      <div class="row">
+        <label class="radio"><input type="radio" name="drink_count" value="one" checked> Só 1 bebida por pedido</label>
+        <label class="radio"><input type="radio" name="drink_count" value="each" > Repete (ex.: 1 bebida a cada pizza, ou a cada 2 pizzas)</label>
+      </div>
+      <p class="days-summary" id="drink-summary" aria-live="polite"></p>
+      <p class="hint">O cliente escolhe a bebida no cardápio e o preço muda sozinho no pedido.</p>
+    </div>
+    
+  </section>
+
+  <section class="card">
+    <h2>4. Quando vale</h2>
     <fieldset class="where"><legend>Em quais dias a promoção vale? (marque os dias em que ela vale)</legend>
       <p class="flavor-tools"><button type="button" class="ghost small" data-days="all">Todos os dias</button> <button type="button" class="ghost small" data-days="none">Desmarcar todos</button></p>
       <div class="where-row"><label class="check"><input type="checkbox" name="days" value="1" checked> Segunda</label><label class="check"><input type="checkbox" name="days" value="2" checked> Terça</label><label class="check"><input type="checkbox" name="days" value="3" checked> Quarta</label><label class="check"><input type="checkbox" name="days" value="4" checked> Quinta</label><label class="check"><input type="checkbox" name="days" value="5" checked> Sexta</label><label class="check"><input type="checkbox" name="days" value="6" checked> Sábado</label><label class="check"><input type="checkbox" name="days" value="0" checked> Domingo</label></div>
@@ -6594,9 +6316,10 @@ Leite condensado</textarea></label>
   </section>
 
   <section class="card">
-    <h2>4. Como aparece no site</h2>
-    <label>Frase do aviso (opcional)<input name="message" maxlength="200" value="Calabresa grande com 20% de desconto" placeholder="Ex.: Toda terça, a Calabresa Grande sai mais barata!"></label>
-    <label class="check"><input type="checkbox" name="show_popup" checked> Mostrar um aviso quando o cliente entrar no site</label>
+    <h2>5. Como aparece no site</h2>
+    <label>Descrição da promoção: o texto que o cliente lê no site<input name="message" maxlength="200" value="Calabresa grande com 20% de desconto" placeholder="Ex.: Na compra de 2 pizzas, o refrigerante sai de graça!"></label>
+    <p class="hint">Escreva do seu jeito. Se deixar em branco, o site monta a frase sozinho: “20% de desconto em Calabresa (Pizzas Tradicionais)”.</p>
+    <label class="check"><input type="checkbox" name="show_popup" checked> Abrir a promoção num pop-up quando o cliente entrar no site</label>
     <p class="hint">O selo “Promoção” no cardápio e o preço antigo riscado aparecem sempre.</p>
     <div class="row">
       
@@ -6614,28 +6337,18 @@ Leite condensado</textarea></label>
 <section class="scr" id="tela-relatorio-fechamento" data-tela="relatorio-fechamento" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -6696,7 +6409,7 @@ Leite condensado</textarea></label>
 <div class="day-nav">
   <a class="button ghost small" href="#" data-fora aria-label="Dia anterior">‹</a>
   <form method="get" class="day-pick"><input type="hidden" name="tipo" value="fechamento">
-    <input type="date" name="dia" value="2026-11-18" max="2026-11-18" aria-label="Escolher o dia" onchange="this.form.submit()">
+    <input type="date" name="dia" value="2026-12-16" max="2026-12-16" aria-label="Escolher o dia" onchange="this.form.submit()">
     <button class="ghost small">Ver dia</button>
   </form>
   <span class="button ghost small" aria-hidden="true" style="visibility:hidden">›</span>
@@ -6705,7 +6418,7 @@ Leite condensado</textarea></label>
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Fechamento do dia · 18 de novembro de 2026</h2>
+  <h2 class="period-title">Fechamento do dia · 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -6722,10 +6435,10 @@ Leite condensado</textarea></label>
   </div>
   
 <dl class="closing-list">
-  <div class="cl-row cl-big"><dt>Faturamento total do dia</dt><dd>R$ 336,00</dd></div>
+  <div class="cl-row cl-big"><dt>Faturamento total do dia</dt><dd>R$ 328,00</dd></div>
   <div class="cl-row"><dt>Quantidade de pedidos</dt><dd>5</dd></div>
   <div class="cl-sep"></div>
-  <div class="cl-row"><dt>Dinheiro</dt><dd>R$ 67,00</dd></div><div class="cl-row"><dt>PIX</dt><dd>R$ 133,00</dd></div><div class="cl-row"><dt>Cartão de débito</dt><dd>R$ 61,00</dd></div><div class="cl-row"><dt>Cartão de crédito</dt><dd>R$ 75,00</dd></div>
+  <div class="cl-row"><dt>Dinheiro</dt><dd>R$ 67,00</dd></div><div class="cl-row"><dt>PIX</dt><dd>R$ 129,00</dd></div><div class="cl-row"><dt>Cartão de débito</dt><dd>R$ 61,00</dd></div><div class="cl-row"><dt>Cartão de crédito</dt><dd>R$ 71,00</dd></div>
   <div class="cl-sep"></div>
   <div class="cl-row"><dt>Taxas de entrega</dt><dd>R$ 30,00</dd></div>
   <div class="cl-row"><dt>Compras de ingredientes</dt><dd>R$ 186,40</dd></div>
@@ -6745,7 +6458,7 @@ Leite condensado</textarea></label>
   
   <p class="sl-group">Bebidas</p>
   <dl>
-    <div class="cl-row"><dt>Refrigerante Lata 350 ml</dt><dd>4</dd></div>
+    <div class="cl-row"><dt>Água 500 ml</dt><dd>4</dd></div>
   </dl>
   
   <p class="sl-note">Meio a meio conta meia pizza para cada sabor.</p>
@@ -6753,16 +6466,16 @@ Leite condensado</textarea></label>
 
 </section>
 <div class="kpis">
-  <div class="kpi"><span>Vendido</span><b>R$ 336,00</b><small>5 pedidos</small></div>
-  <div class="kpi"><span>Ticket médio</span><b>R$ 67,20</b><small>5 pizzas · 4 entregas</small></div>
+  <div class="kpi"><span>Vendido</span><b>R$ 328,00</b><small>5 pedidos</small></div>
+  <div class="kpi"><span>Ticket médio</span><b>R$ 65,60</b><small>5 pizzas · 4 entregas</small></div>
   <div class="kpi"><span>Dinheiro na gaveta</span><b>R$ 67,00</b><small>vendas em dinheiro (fora o troco inicial)</small></div>
-    <div class="kpi kpi-ok"><span>Lucro real do dia</span><b>R$ 149,60</b><small>margem 44,5%</small></div>
+    <div class="kpi kpi-ok"><span>Lucro real do dia</span><b>R$ 141,60</b><small>margem 43,2%</small></div>
   
 </div>
 <p class="hint">
-  Primeiro pedido às 08:36, último às 08:36.
-  <b>2 pendente(s)</b> (R$ 136,00) ainda não entraram — <a href="#pedidos">confirmar</a>.
-  1 cancelado(s) (R$ 68,00).
+  Primeiro pedido às 11:28, último às 11:28.
+  <b>2 pendente(s)</b> (R$ 132,00) ainda não entraram — <a href="#pedidos">confirmar</a>.
+  1 cancelado(s) (R$ 64,00).
 </p>
 
 <div class="two">
@@ -6770,23 +6483,23 @@ Leite condensado</textarea></label>
     <h2>Recebido por forma de pagamento</h2>
     
     <table class="list">
-      <tr><td>Pix</td><td class="v">2 ped.</td><td class="v"><b>R$ 133,00</b></td></tr><tr><td>Crédito</td><td class="v">1 ped.</td><td class="v"><b>R$ 75,00</b></td></tr><tr><td>Dinheiro</td><td class="v">1 ped.</td><td class="v"><b>R$ 67,00</b></td></tr><tr><td>Débito</td><td class="v">1 ped.</td><td class="v"><b>R$ 61,00</b></td></tr>
-      <tr class="total"><td>Total</td><td class="v">5 ped.</td><td class="v"><b>R$ 336,00</b></td></tr>
+      <tr><td>Pix</td><td class="v">2 ped.</td><td class="v"><b>R$ 129,00</b></td></tr><tr><td>Crédito</td><td class="v">1 ped.</td><td class="v"><b>R$ 71,00</b></td></tr><tr><td>Dinheiro</td><td class="v">1 ped.</td><td class="v"><b>R$ 67,00</b></td></tr><tr><td>Débito</td><td class="v">1 ped.</td><td class="v"><b>R$ 61,00</b></td></tr>
+      <tr class="total"><td>Total</td><td class="v">5 ped.</td><td class="v"><b>R$ 328,00</b></td></tr>
     </table>
     
   </section>
   <section class="card">
     <h2>Conta do dia</h2>
     <table class="list dre">
-      <tr><td>Produtos vendidos</td><td class="v">R$ 306,00</td></tr>
+      <tr><td>Produtos vendidos</td><td class="v">R$ 298,00</td></tr>
       <tr><td>+ Taxas de entrega</td><td class="v">R$ 30,00</td></tr>
       
-      <tr class="total"><td>= Vendido</td><td class="v">R$ 336,00</td></tr>
+      <tr class="total"><td>= Vendido</td><td class="v">R$ 328,00</td></tr>
       <tr><td>− Taxa da maquininha</td><td class="v neg">-R$ 0,00</td></tr>
       <tr><td>− Custo dos produtos</td><td class="v neg">-R$ 186,40</td></tr>
-      <tr class="total"><td>= Lucro bruto</td><td class="v">R$ 149,60</td></tr>
+      <tr class="total"><td>= Lucro bruto</td><td class="v">R$ 141,60</td></tr>
             <tr><td>− Gastos do dia</td><td class="v neg">-R$ 0,00</td></tr>
-      <tr class="total"><td>= Lucro real</td><td class="v"><b class="">R$ 149,60</b></td></tr>
+      <tr class="total"><td>= Lucro real</td><td class="v"><b class="">R$ 141,60</b></td></tr>
       
     </table>
     <p class="hint">100% das vendas estão sem custo cadastrado. <a href="#custos">Preencher custos</a>.</p>
@@ -6797,18 +6510,18 @@ Leite condensado</textarea></label>
   <section class="card">
     <h2>Por canal</h2>
     <table class="list">
-      <tr><td>Site</td><td class="v">5 ped.</td><td class="v">R$ 336,00</td></tr>
+      <tr><td>Site</td><td class="v">5 ped.</td><td class="v">R$ 328,00</td></tr>
       
     </table>
   </section>
     <section class="card">
     <h2>Caixa</h2>
     <table class="list">
-      <tr><td>Vendido</td><td class="v">R$ 336,00</td></tr>
+      <tr><td>Vendido</td><td class="v">R$ 328,00</td></tr>
       <tr><td>Pago no dia (gastos, motoboys, funcionários)</td><td class="v neg">-R$ 186,40</td></tr>
-      <tr class="total"><td>Sobrou</td><td class="v"><b>R$ 149,60</b></td></tr>
+      <tr class="total"><td>Sobrou</td><td class="v"><b>R$ 141,60</b></td></tr>
     </table>
-    <p class="hint">Lançar ou apagar gastos: tela <a href="#contas">Contas e gastos</a>.</p>
+    <p class="hint">Lançar ou apagar gastos: aba <a href="#contas">Contas</a>.</p>
   </section>
   
 </div>
@@ -6817,28 +6530,18 @@ Leite condensado</textarea></label>
 <section class="scr" id="tela-relatorio-lucro" data-tela="relatorio-lucro" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -6917,15 +6620,15 @@ Leite condensado</textarea></label>
 </div>
 <form method="get" class="card row period">
   <input type="hidden" name="tipo" value="lucro">
-  <label class="time">De<input type="date" name="inicio" value="2026-11-01"></label>
-  <label class="time">Até<input type="date" name="fim" value="2026-11-18"></label>
+  <label class="time">De<input type="date" name="inicio" value="2026-12-01"></label>
+  <label class="time">Até<input type="date" name="fim" value="2026-12-16"></label>
   <button class="primary small">Ver período</button>
 </form>
 
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Lucro real · 1 a 18 de novembro de 2026</h2>
+  <h2 class="period-title">Lucro real · 1 a 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -6935,31 +6638,31 @@ Leite condensado</textarea></label>
 
 
 <div class="kpis">
-  <div class="kpi"><span>Faturamento</span><b>R$ 336,00</b><small>produtos + entregas</small></div>
-  <div class="kpi"><span>Lucro bruto</span><b>R$ 149,60</b><small>margem 44,5%</small></div>
-    <div class="kpi kpi-ok"><span>Lucro real</span><b>R$ 149,60</b><small>margem real 44,5%</small></div>
+  <div class="kpi"><span>Faturamento</span><b>R$ 328,00</b><small>produtos + entregas</small></div>
+  <div class="kpi"><span>Lucro bruto</span><b>R$ 141,60</b><small>margem 43,2%</small></div>
+    <div class="kpi kpi-ok"><span>Lucro real</span><b>R$ 141,60</b><small>margem real 43,2%</small></div>
   
   <div class="kpi"><span>Markup médio</span><b>—</b><small>preço ÷ custo</small></div>
 </div>
 
 
-<p class="notice">Nenhum custo cadastrado ainda: o custo dos produtos é o que você lançou em Contas e gastos como <b>Mercado, Bebidas e Embalagens</b>. Para ver o lucro de cada pizza, preencha a tela <a href="#custos">Custo dos produtos</a>.</p>
+<p class="notice">Nenhum custo cadastrado ainda: o custo dos produtos é o que você lançou em Contas como <b>Mercado, Bebidas e Embalagens</b>. Para ver o lucro de cada pizza, preencha a aba <a href="#custos">Custos</a>.</p>
 
 
 <div class="two">
   <section class="card">
     <h2>De onde vem o lucro</h2>
     <table class="list dre">
-      <tr><td>Produtos vendidos</td><td class="v">R$ 306,00</td><td class="v pct"></td></tr>
+      <tr><td>Produtos vendidos</td><td class="v">R$ 298,00</td><td class="v pct"></td></tr>
       <tr><td>+ Taxas de entrega cobradas</td><td class="v">R$ 30,00</td><td class="v pct"></td></tr>
-      <tr class="total"><td>= Faturamento</td><td class="v">R$ 336,00</td><td class="v pct"></td></tr>
+      <tr class="total"><td>= Faturamento</td><td class="v">R$ 328,00</td><td class="v pct"></td></tr>
       <tr><td>− Descontos (1º pedido, fidelidade)</td><td class="v neg">-R$ 0,00</td><td class="v pct"></td></tr>
-      <tr class="total"><td>= Vendido (o que entrou)</td><td class="v">R$ 336,00</td><td class="v pct">100%</td></tr>
+      <tr class="total"><td>= Vendido (o que entrou)</td><td class="v">R$ 328,00</td><td class="v pct">100%</td></tr>
       <tr><td>− Taxa da maquininha <a href="#custos/taxas" class="hint">(informar)</a></td><td class="v neg">-R$ 0,00</td><td class="v pct">0,0%</td></tr>
-      <tr><td>− Custo dos produtos (CMV) pelas compras</td><td class="v neg">-R$ 186,40</td><td class="v pct">55,5%</td></tr>
-      <tr class="total"><td>= Lucro bruto</td><td class="v">R$ 149,60</td><td class="v pct">44,5%</td></tr>
+      <tr><td>− Custo dos produtos (CMV) pelas compras</td><td class="v neg">-R$ 186,40</td><td class="v pct">56,8%</td></tr>
+      <tr class="total"><td>= Lucro bruto</td><td class="v">R$ 141,60</td><td class="v pct">43,2%</td></tr>
             
-      <tr class="total big"><td>= Lucro real</td><td class="v"><b class="">R$ 149,60</b></td><td class="v pct">44,5%</td></tr>
+      <tr class="total big"><td>= Lucro real</td><td class="v"><b class="">R$ 141,60</b></td><td class="v pct">43,2%</td></tr>
       
     </table>
     
@@ -6968,13 +6671,13 @@ Leite condensado</textarea></label>
   <section class="card">
     <h2>O que esses números querem dizer</h2>
     <dl class="explain">
-      <dt>CMV 60,9%</dt>
-      <dd>De cada R$ 100 em produtos, R$ 61 vão em ingrediente e embalagem. Em pizzaria, o comum é ficar entre 25% e 35%; acima de 40% o preço está baixo ou há desperdício.</dd>
+      <dt>CMV 62,6%</dt>
+      <dd>De cada R$ 100 em produtos, R$ 63 vão em ingrediente e embalagem. Em pizzaria, o comum é ficar entre 25% e 35%; acima de 40% o preço está baixo ou há desperdício.</dd>
       <dt>Markup —</dt>
       <dd>Quantas vezes o preço de venda cobre o custo do produto. Markup 3× = vende por R$ 30 o que custa R$ 10.</dd>
-      <dt>Margem bruta 44,5%</dt>
+      <dt>Margem bruta 43,2%</dt>
       <dd>O que sobra de cada venda depois do produto e da maquininha, para pagar as contas da loja.</dd>
-            <dt>Margem real 44,5%</dt>
+            <dt>Margem real 43,2%</dt>
       <dd>O que sobra de verdade depois de todos os gastos lançados. Delivery saudável fica entre 10% e 20%.</dd>
       <dt>Ponto de equilíbrio</dt>
       <dd>Aparece quando houver vendas com lucro bruto e gastos lançados.</dd>
@@ -6987,28 +6690,18 @@ Leite condensado</textarea></label>
 <section class="scr" id="tela-relatorio-produtos" data-tela="relatorio-produtos" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -7087,15 +6780,15 @@ Leite condensado</textarea></label>
 </div>
 <form method="get" class="card row period">
   <input type="hidden" name="tipo" value="produtos">
-  <label class="time">De<input type="date" name="inicio" value="2026-11-01"></label>
-  <label class="time">Até<input type="date" name="fim" value="2026-11-18"></label>
+  <label class="time">De<input type="date" name="inicio" value="2026-12-01"></label>
+  <label class="time">Até<input type="date" name="fim" value="2026-12-16"></label>
   <button class="primary small">Ver período</button>
 </form>
 
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Produtos (curva ABC) · 1 a 18 de novembro de 2026</h2>
+  <h2 class="period-title">Produtos (curva ABC) · 1 a 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -7124,7 +6817,7 @@ Leite condensado</textarea></label>
       <td>Quatro Queijos</td>
       <td class="v">1,5</td>
       <td class="v">R$ 87,00</td>
-      <td class="v">28,4% <small class="hint">(28%)</small></td>
+      <td class="v">29,2% <small class="hint">(29%)</small></td>
       <td class="v">—</td>
       <td class="v">—</td>
       <td class="v">—</td>
@@ -7136,7 +6829,7 @@ Leite condensado</textarea></label>
       <td>Portuguesa</td>
       <td class="v">1</td>
       <td class="v">R$ 57,00</td>
-      <td class="v">18,6% <small class="hint">(47%)</small></td>
+      <td class="v">19,1% <small class="hint">(48%)</small></td>
       <td class="v">—</td>
       <td class="v">—</td>
       <td class="v">—</td>
@@ -7148,7 +6841,7 @@ Leite condensado</textarea></label>
       <td>Margherita</td>
       <td class="v">1</td>
       <td class="v">R$ 55,00</td>
-      <td class="v">18,0% <small class="hint">(65%)</small></td>
+      <td class="v">18,5% <small class="hint">(67%)</small></td>
       <td class="v">—</td>
       <td class="v">—</td>
       <td class="v">—</td>
@@ -7160,7 +6853,7 @@ Leite condensado</textarea></label>
       <td>Mussarela</td>
       <td class="v">1</td>
       <td class="v">R$ 55,00</td>
-      <td class="v">18,0% <small class="hint">(83%)</small></td>
+      <td class="v">18,5% <small class="hint">(85%)</small></td>
       <td class="v">—</td>
       <td class="v">—</td>
       <td class="v">—</td>
@@ -7172,7 +6865,7 @@ Leite condensado</textarea></label>
       <td>Frango com Catupiry</td>
       <td class="v">0,5</td>
       <td class="v">R$ 28,00</td>
-      <td class="v">9,2% <small class="hint">(92%)</small></td>
+      <td class="v">9,4% <small class="hint">(95%)</small></td>
       <td class="v">—</td>
       <td class="v">—</td>
       <td class="v">—</td>
@@ -7181,10 +6874,10 @@ Leite condensado</textarea></label>
     
     <tr>
       <td><span class="abc-tag abc-c">C</span></td>
-      <td>Refrigerante Lata 350 ml</td>
+      <td>Água 500 ml</td>
       <td class="v">4</td>
-      <td class="v">R$ 24,00</td>
-      <td class="v">7,8% <small class="hint">(100%)</small></td>
+      <td class="v">R$ 16,00</td>
+      <td class="v">5,4% <small class="hint">(100%)</small></td>
       <td class="v">—</td>
       <td class="v">—</td>
       <td class="v">—</td>
@@ -7203,7 +6896,7 @@ Leite condensado</textarea></label>
     <h2>Por linha do cardápio</h2>
     <table class="list">
       <tr><td>Pizzas Tradicionais</td><td class="v">5 un.</td><td class="v">R$ 282,00</td><td class="v"></td></tr>
-      <tr><td>Bebidas</td><td class="v">4 un.</td><td class="v">R$ 24,00</td><td class="v"></td></tr>
+      <tr><td>Bebidas</td><td class="v">4 un.</td><td class="v">R$ 16,00</td><td class="v"></td></tr>
       
     </table>
     <p class="hint">A última coluna é a margem (lucro ÷ vendido) quando há custo.</p>
@@ -7220,28 +6913,18 @@ Leite condensado</textarea></label>
 <section class="scr" id="tela-relatorio-vendas" data-tela="relatorio-vendas" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -7320,15 +7003,15 @@ Leite condensado</textarea></label>
 </div>
 <form method="get" class="card row period">
   <input type="hidden" name="tipo" value="vendas">
-  <label class="time">De<input type="date" name="inicio" value="2026-11-01"></label>
-  <label class="time">Até<input type="date" name="fim" value="2026-11-18"></label>
+  <label class="time">De<input type="date" name="inicio" value="2026-12-01"></label>
+  <label class="time">Até<input type="date" name="fim" value="2026-12-16"></label>
   <button class="primary small">Ver período</button>
 </form>
 
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Vendas por horário e canal · 1 a 18 de novembro de 2026</h2>
+  <h2 class="period-title">Vendas por horário e canal · 1 a 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -7338,10 +7021,10 @@ Leite condensado</textarea></label>
 
 
 <div class="kpis">
-  <div class="kpi"><span>Vendido</span><b>R$ 336,00</b></div>
+  <div class="kpi"><span>Vendido</span><b>R$ 328,00</b></div>
   <div class="kpi"><span>Pedidos</span><b>5</b></div>
   <div class="kpi"><span>Pizzas</span><b>5</b></div>
-  <div class="kpi"><span>Ticket médio</span><b>R$ 67,20</b></div>
+  <div class="kpi"><span>Ticket médio</span><b>R$ 65,60</b></div>
 </div>
 
 <div class="two">
@@ -7351,7 +7034,7 @@ Leite condensado</textarea></label>
     
     <table class="rank">
       
-      <tr><td class="n">08h</td><td><div class="hbar" style="width:100.0%"></div></td><td class="v">5</td><td class="v">R$ 336,00</td></tr>
+      <tr><td class="n">11h</td><td><div class="hbar" style="width:100.0%"></div></td><td class="v">5</td><td class="v">R$ 328,00</td></tr>
       
     </table>
     <p class="hint">Use para escalar mais gente e motoboys no horário de pico.</p>
@@ -7366,7 +7049,7 @@ Leite condensado</textarea></label>
       
       <tr><td class="n">Ter</td><td><div class="hbar" style="width:0.0%"></div></td><td class="v">0 ped.</td><td class="v">R$ 0,00<small class="hint"> /dia</small></td></tr>
       
-      <tr><td class="n">Qua</td><td><div class="hbar" style="width:100.0%"></div></td><td class="v">5 ped.</td><td class="v">R$ 112,00<small class="hint"> /dia</small></td></tr>
+      <tr><td class="n">Qua</td><td><div class="hbar" style="width:100.0%"></div></td><td class="v">5 ped.</td><td class="v">R$ 109,33<small class="hint"> /dia</small></td></tr>
       
       <tr><td class="n">Qui</td><td><div class="hbar" style="width:0.0%"></div></td><td class="v">0 ped.</td><td class="v">R$ 0,00<small class="hint"> /dia</small></td></tr>
       
@@ -7387,15 +7070,15 @@ Leite condensado</textarea></label>
     
     <p class="hint"><b>100%</b> do vendido veio do site.</p>
     <table class="list">
-      <tr><td>Site</td><td class="v">5 ped.</td><td class="v">R$ 336,00</td></tr>
+      <tr><td>Site</td><td class="v">5 ped.</td><td class="v">R$ 328,00</td></tr>
     </table>
     
   </section>
   <section class="card">
     <h2>Bairros que mais pedem</h2>
     <table class="list">
-      <tr><td>Bairro Exemplo 2</td><td class="v">2 ped.</td><td class="v">R$ 142,00</td></tr>
-      <tr><td>Retirada na loja</td><td class="v">1 ped.</td><td class="v">R$ 70,00</td></tr>
+      <tr><td>Bairro Exemplo 2</td><td class="v">2 ped.</td><td class="v">R$ 138,00</td></tr>
+      <tr><td>Retirada na loja</td><td class="v">1 ped.</td><td class="v">R$ 66,00</td></tr>
       <tr><td>Bairro Exemplo 1</td><td class="v">1 ped.</td><td class="v">R$ 63,00</td></tr>
       <tr><td>Centro</td><td class="v">1 ped.</td><td class="v">R$ 61,00</td></tr>
       
@@ -7426,7 +7109,7 @@ Leite condensado</textarea></label>
   <section class="card">
     <h2>Bebidas mais vendidas</h2>
     <table class="list">
-      <tr><td>Refrigerante Lata 350 ml</td><td class="v">4 un.</td></tr>
+      <tr><td>Água 500 ml</td><td class="v">4 un.</td></tr>
       
     </table>
   </section>
@@ -7436,28 +7119,18 @@ Leite condensado</textarea></label>
 <section class="scr" id="tela-relatorio-pagamentos" data-tela="relatorio-pagamentos" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -7536,15 +7209,15 @@ Leite condensado</textarea></label>
 </div>
 <form method="get" class="card row period">
   <input type="hidden" name="tipo" value="pagamentos">
-  <label class="time">De<input type="date" name="inicio" value="2026-11-01"></label>
-  <label class="time">Até<input type="date" name="fim" value="2026-11-18"></label>
+  <label class="time">De<input type="date" name="inicio" value="2026-12-01"></label>
+  <label class="time">Até<input type="date" name="fim" value="2026-12-16"></label>
   <button class="primary small">Ver período</button>
 </form>
 
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Pagamentos e descontos · 1 a 18 de novembro de 2026</h2>
+  <h2 class="period-title">Pagamentos e descontos · 1 a 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -7554,9 +7227,9 @@ Leite condensado</textarea></label>
 
 
 <div class="kpis">
-  <div class="kpi"><span>Vendido</span><b>R$ 336,00</b></div>
+  <div class="kpi"><span>Vendido</span><b>R$ 328,00</b></div>
   <div class="kpi"><span>Taxa da maquininha</span><b class="neg">R$ 0,00</b><small><a href="#custos/taxas">informar as taxas</a></small></div>
-  <div class="kpi"><span>Líquido</span><b>R$ 336,00</b><small>o que fica depois da taxa</small></div>
+  <div class="kpi"><span>Líquido</span><b>R$ 328,00</b><small>o que fica depois da taxa</small></div>
   <div class="kpi"><span>Descontos dados</span><b>R$ 0,00</b><small>0 pedidos</small></div>
 </div>
 
@@ -7567,16 +7240,16 @@ Leite condensado</textarea></label>
   <table class="list">
     <thead><tr><th>Forma</th><th class="v">Pedidos</th><th class="v">Vendido</th><th class="v">%</th><th class="v">Taxa</th><th class="v">Líquido</th></tr></thead>
     
-    <tr><td>Pix</td><td class="v">2</td><td class="v">R$ 133,00</td><td class="v">40%</td>
-      <td class="v">—</td><td class="v"><b>R$ 133,00</b></td></tr>
+    <tr><td>Pix</td><td class="v">2</td><td class="v">R$ 129,00</td><td class="v">39%</td>
+      <td class="v">—</td><td class="v"><b>R$ 129,00</b></td></tr>
     
-    <tr><td>Crédito</td><td class="v">1</td><td class="v">R$ 75,00</td><td class="v">22%</td>
-      <td class="v">—</td><td class="v"><b>R$ 75,00</b></td></tr>
+    <tr><td>Crédito</td><td class="v">1</td><td class="v">R$ 71,00</td><td class="v">22%</td>
+      <td class="v">—</td><td class="v"><b>R$ 71,00</b></td></tr>
     
     <tr><td>Dinheiro</td><td class="v">1</td><td class="v">R$ 67,00</td><td class="v">20%</td>
       <td class="v">—</td><td class="v"><b>R$ 67,00</b></td></tr>
     
-    <tr><td>Débito</td><td class="v">1</td><td class="v">R$ 61,00</td><td class="v">18%</td>
+    <tr><td>Débito</td><td class="v">1</td><td class="v">R$ 61,00</td><td class="v">19%</td>
       <td class="v">—</td><td class="v"><b>R$ 61,00</b></td></tr>
     
   </table>
@@ -7607,28 +7280,18 @@ Leite condensado</textarea></label>
 <section class="scr" id="tela-relatorio-clientes" data-tela="relatorio-clientes" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -7707,15 +7370,15 @@ Leite condensado</textarea></label>
 </div>
 <form method="get" class="card row period">
   <input type="hidden" name="tipo" value="clientes">
-  <label class="time">De<input type="date" name="inicio" value="2026-11-01"></label>
-  <label class="time">Até<input type="date" name="fim" value="2026-11-18"></label>
+  <label class="time">De<input type="date" name="inicio" value="2026-12-01"></label>
+  <label class="time">Até<input type="date" name="fim" value="2026-12-16"></label>
   <button class="primary small">Ver período</button>
 </form>
 
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Clientes · 1 a 18 de novembro de 2026</h2>
+  <h2 class="period-title">Clientes · 1 a 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -7725,8 +7388,8 @@ Leite condensado</textarea></label>
 
 
 <div class="kpis">
-  <div class="kpi"><span>Clientes que compraram</span><b>5</b><small>gasto médio R$ 67,20</small></div>
-  <div class="kpi"><span>Novos</span><b>5</b><small>R$ 336,00</small></div>
+  <div class="kpi"><span>Clientes que compraram</span><b>5</b><small>gasto médio R$ 65,60</small></div>
+  <div class="kpi"><span>Novos</span><b>5</b><small>R$ 328,00</small></div>
   <div class="kpi"><span>Voltaram</span><b>0</b><small>0% dos clientes · R$ 0,00</small></div>
   <div class="kpi "><span>Sumidos</span><b>0</b><small>sem pedir há 30+ dias</small></div>
 </div>
@@ -7741,18 +7404,18 @@ Leite condensado</textarea></label>
   
   <table class="list">
     
-    <tr><td class="n">1</td><td>Carla Dias <small class="hint">(11) 90000-0003</small></td><td class="v">1 ped.</td><td class="v"><b>R$ 75,00</b></td></tr>
+    <tr><td class="n">1</td><td>Carla Dias <small class="hint">(11) 90000-0003</small></td><td class="v">1 ped.</td><td class="v"><b>R$ 71,00</b></td></tr>
     
-    <tr><td class="n">2</td><td>Elisa Prado <small class="hint">(11) 90000-0005</small></td><td class="v">1 ped.</td><td class="v"><b>R$ 70,00</b></td></tr>
+    <tr><td class="n">2</td><td>Fábio Reis <small class="hint">(11) 90000-0006</small></td><td class="v">1 ped.</td><td class="v"><b>R$ 67,00</b></td></tr>
     
-    <tr><td class="n">3</td><td>Fábio Reis <small class="hint">(11) 90000-0006</small></td><td class="v">1 ped.</td><td class="v"><b>R$ 67,00</b></td></tr>
+    <tr><td class="n">3</td><td>Elisa Prado <small class="hint">(11) 90000-0005</small></td><td class="v">1 ped.</td><td class="v"><b>R$ 66,00</b></td></tr>
     
     <tr><td class="n">4</td><td>Hugo Melo <small class="hint">(11) 90000-0008</small></td><td class="v">1 ped.</td><td class="v"><b>R$ 63,00</b></td></tr>
     
     <tr><td class="n">5</td><td>Diego Alves <small class="hint">(11) 90000-0004</small></td><td class="v">1 ped.</td><td class="v"><b>R$ 61,00</b></td></tr>
     
   </table>
-  <p class="hint">Todos os clientes e o histórico: tela <a href="#clientes">Clientes</a>.</p>
+  <p class="hint">Todos os clientes e o histórico: aba <a href="#clientes">Clientes</a>.</p>
   
 </section>
 
@@ -7760,28 +7423,18 @@ Leite condensado</textarea></label>
 <section class="scr" id="tela-relatorio-entregas" data-tela="relatorio-entregas" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -7860,15 +7513,15 @@ Leite condensado</textarea></label>
 </div>
 <form method="get" class="card row period">
   <input type="hidden" name="tipo" value="entregas">
-  <label class="time">De<input type="date" name="inicio" value="2026-11-01"></label>
-  <label class="time">Até<input type="date" name="fim" value="2026-11-18"></label>
+  <label class="time">De<input type="date" name="inicio" value="2026-12-01"></label>
+  <label class="time">Até<input type="date" name="fim" value="2026-12-16"></label>
   <button class="primary small">Ver período</button>
 </form>
 
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Entregas e motoboys · 1 a 18 de novembro de 2026</h2>
+  <h2 class="period-title">Entregas e motoboys · 1 a 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -7895,7 +7548,7 @@ Leite condensado</textarea></label>
     <thead><tr><th>Motoboy</th><th class="v">Saídas</th><th class="v">Entregas</th><th class="v">Km</th><th class="v">Taxas</th></tr></thead>
     <tr><td>Carlos</td><td class="v">1</td><td class="v">1</td><td class="v">0</td><td class="v">R$ 9,00</td></tr>
   </table>
-  <p class="hint">Contam as comandas que saíram no período. Pagamentos: tela <a href="#equipe">Equipe e pagamentos</a>.</p>
+  <p class="hint">Contam as comandas que saíram no período. Pagamentos: aba <a href="#equipe">Equipe</a>.</p>
   
 </section>
 
@@ -7923,28 +7576,18 @@ Leite condensado</textarea></label>
 <section class="scr" id="tela-relatorio-gastos" data-tela="relatorio-gastos" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -8023,15 +7666,15 @@ Leite condensado</textarea></label>
 </div>
 <form method="get" class="card row period">
   <input type="hidden" name="tipo" value="gastos">
-  <label class="time">De<input type="date" name="inicio" value="2026-11-01"></label>
-  <label class="time">Até<input type="date" name="fim" value="2026-11-18"></label>
+  <label class="time">De<input type="date" name="inicio" value="2026-12-01"></label>
+  <label class="time">Até<input type="date" name="fim" value="2026-12-16"></label>
   <button class="primary small">Ver período</button>
 </form>
 
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Gastos e equipe · 1 a 18 de novembro de 2026</h2>
+  <h2 class="period-title">Gastos e equipe · 1 a 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -8042,7 +7685,7 @@ Leite condensado</textarea></label>
 
 <div class="kpis kpis-3">
   <div class="kpi"><span>Gastos</span><b class="neg">R$ 186,40</b><small>1 lançamento</small></div>
-  <div class="kpi"><span>Média por dia</span><b>R$ 10,36</b></div>
+  <div class="kpi"><span>Média por dia</span><b>R$ 11,65</b></div>
   <div class="kpi"><span>Equipe</span><b>R$ 0,00</b><small>motoboys e funcionários</small></div>
 </div>
 
@@ -8059,7 +7702,7 @@ Leite condensado</textarea></label>
     <table class="list">
       <tr><td class="empty">Nenhum pagamento de equipe no período.</td></tr>
     </table>
-    <p class="hint">Pagamentos feitos pelo botão Pagar da tela <a href="#equipe">Equipe e pagamentos</a>.</p>
+    <p class="hint">Pagamentos feitos pelo botão Pagar da aba <a href="#equipe">Equipe</a>.</p>
   </section>
 </div>
 
@@ -8068,10 +7711,10 @@ Leite condensado</textarea></label>
   
   <table class="list">
     
-    <tr><td>18/11</td><td><b>Mercado</b> · Queijo e calabresa no atacado</td><td class="v">R$ 186,40</td></tr>
+    <tr><td>16/12</td><td><b>Mercado</b> · Queijo e calabresa no atacado</td><td class="v">R$ 186,40</td></tr>
     
   </table>
-  <p class="hint">Para lançar ou apagar: tela <a href="#contas">Contas e gastos</a>.</p>
+  <p class="hint">Para lançar ou apagar: aba <a href="#contas">Contas</a>.</p>
   
 </section>
 
@@ -8079,28 +7722,18 @@ Leite condensado</textarea></label>
 <section class="scr" id="tela-relatorio-cancelados" data-tela="relatorio-cancelados" data-title="Relatórios · Pizzaria Modelo" data-nav="relatorios" hidden><template class="trilha"><span>Financeiro</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><b>Relatórios</b></template>
       
       
-      
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>Relatórios</h1>
-          <p class="lead">Vendas, lucro, produtos e gastos de qualquer período. Só entram os pedidos confirmados.</p>
-        </div>
-        
-      </div>
-      
-      
-      
       <details class="help"><summary>Como usar esta tela</summary><div class="help-body">
 <ul>
   <li>Escolha o <b>relatório</b> nos botões de cima e o <b>período</b> (Hoje, Este mês...) ou as datas.</li>
   <li>Só entram os pedidos que você <b>confirmou</b>. Pendentes e cancelados aparecem à parte.</li>
-  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a tela <a href="#custos">Custo dos produtos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
+  <li><b>Lucro real</b> e <b>Produtos</b> ficam completos quando você preenche a aba <a href="#custos">Custos</a> (quanto custa fazer cada pizza e a taxa da maquininha).</li>
   <li><b>Baixar planilha</b> abre no Excel. <b>Imprimir</b> sai na impressora ou vira PDF.</li>
 </ul>
 </div></details>
       
       
 
+<h1>Relatórios</h1>
 
 <nav class="report-kinds no-print" aria-label="Qual relatório">
   
@@ -8179,15 +7812,15 @@ Leite condensado</textarea></label>
 </div>
 <form method="get" class="card row period">
   <input type="hidden" name="tipo" value="cancelados">
-  <label class="time">De<input type="date" name="inicio" value="2026-11-01"></label>
-  <label class="time">Até<input type="date" name="fim" value="2026-11-18"></label>
+  <label class="time">De<input type="date" name="inicio" value="2026-12-01"></label>
+  <label class="time">Até<input type="date" name="fim" value="2026-12-16"></label>
   <button class="primary small">Ver período</button>
 </form>
 
 </div>
 
 <div class="report-head">
-  <h2 class="period-title">Cancelados · 1 a 18 de novembro de 2026</h2>
+  <h2 class="period-title">Cancelados · 1 a 16 de dezembro de 2026</h2>
     <div class="no-print report-actions">
     <a class="button ghost small" href="#" data-fora>Baixar planilha</a>
     <button type="button" class="ghost small" onclick="print()">Imprimir</button>
@@ -8197,8 +7830,8 @@ Leite condensado</textarea></label>
 
 
 <div class="kpis kpis-3">
-  <div class="kpi kpi-bad"><span>Cancelados</span><b>1</b><small>R$ 68,00 · 17% dos pedidos</small></div>
-  <div class="kpi"><span>Ainda pendentes</span><b>2</b><small>R$ 136,00</small></div>
+  <div class="kpi kpi-bad"><span>Cancelados</span><b>1</b><small>R$ 64,00 · 17% dos pedidos</small></div>
+  <div class="kpi"><span>Ainda pendentes</span><b>2</b><small>R$ 132,00</small></div>
   <div class="kpi"><span>Por canal</span><b>Site</b><small>Site: 1</small></div>
 </div>
 <p class="hint">Pendente não entra em nenhum relatório. Confirme ou cancele em <a href="#pedidos">Pedidos</a>.</p>
@@ -8208,7 +7841,7 @@ Leite condensado</textarea></label>
   
   <table class="list">
     
-    <tr><td>#7</td><td>18/11 08:36</td><td>Gabi Nunes</td><td class="v">R$ 68,00</td></tr>
+    <tr><td>#7</td><td>16/12 11:28</td><td>Gabi Nunes</td><td class="v">R$ 64,00</td></tr>
     
   </table>
   

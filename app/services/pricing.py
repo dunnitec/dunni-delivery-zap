@@ -220,6 +220,8 @@ def price_item(tenant, raw):
         "category_id": category.id,
         "category_name": category.name,
         "base_price": base_price,
+        # (categoria, sabor) de cada parte: quem decide se o item entra numa promoção com bebida
+        "promo_refs": [(category.id, combo.id)] if category.kind == "metro" else [(p.category_id, p.id) for p in flavors],
         # combo: cada sabor é 1/n da pizza; meio a meio: 1/n de cada
         "flavors": [(p, Decimal(1) / len(flavors)) for p in flavors],
         "notes": str(raw.get("notes") or "").strip()[:255],

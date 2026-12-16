@@ -229,6 +229,9 @@ def track_steps(order):
 def track(slug, token):
     tenant = get_tenant_or_404(slug)
     order = Order.query.filter_by(tenant_id=tenant.id, track_token=token).first_or_404()
+    from app.services import mercadopago
+
+    mercadopago.sync(tenant, order)  # Pix automático: a página se atualiza sozinha e confirma assim que cair
     show_pix = (order.payment_method == "Pix" and order.channel == "site" and not order.pix_paid_at
                 and order.status != "cancelado" and not order.fee_pending)
     return render_template(

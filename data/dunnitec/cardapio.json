@@ -1,0 +1,46 @@
+{
+  "tenant": {
+    "slug": "dunnitec",
+    "name": "Dunnitec",
+    "address": null,
+    "instagram": null,
+    "whatsapp": null,
+    "schedule_text": null,
+    "accepted_payments": "Dinheiro,Pix,Débito,Crédito",
+    "eta": "40-50 min"
+  },
+  "categories": [],
+  "addons": [],
+  "borders": [],
+  "neighborhoods": [],
+  "hours": {
+    "0": [
+      1080,
+      1380
+    ],
+    "1": [
+      1080,
+      1380
+    ],
+    "2": [
+      1080,
+      1380
+    ],
+    "3": [
+      1080,
+      1380
+    ],
+    "4": [
+      1080,
+      1380
+    ],
+    "5": [
+      1080,
+      1380
+    ],
+    "6": [
+      1080,
+      1380
+    ]
+  }
+}

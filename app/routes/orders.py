@@ -5,13 +5,14 @@ A validação, os preços e a gravação ficam em app/services/order_create.py (
 
 from decimal import Decimal, InvalidOperation
 
-from flask import Blueprint, jsonify, request, url_for
+from flask import Blueprint, current_app, jsonify, request, url_for
 
 from app.extensions import db
-from app.models import PushSubscription
+from app.models import Order, PushSubscription
 from app.routes.public import get_tenant_or_404
 from app.services.coupons import check, public
 from app.services.customers import phone_key
+from app.services import mercadopago
 from app.services.order_create import place_order
 from app.services.pix import for_order
 from app.services.pricing import OrderError
@@ -53,7 +54,15 @@ def create_order(slug):
             sub.customer_id = order.customer_id
             db.session.commit()
     # Pix com o valor exato; com a taxa de entrega “a confirmar” o total ainda não é o final
-    pix = for_order(tenant, order) if order.payment_method == "Pix" and (delivery_fee is not None or not order.delivery) else None
+    pix_now = order.payment_method == "Pix" and (delivery_fee is not None or not order.delivery)
+    if pix_now and order.total > 0 and mercadopago.enabled():
+        try:  # cobrança única no Mercado Pago, confirmada sozinha; se falhar, cai no Pix da chave da loja
+            mercadopago.create_charge(tenant, order, _https(url_for("orders.pix_notification", slug=slug, _external=True)))
+        except mercadopago.ChargeError as e:
+            current_app.logger.error("Pix automático do pedido %s: %s", order.id, e)
+    pix = for_order(tenant, order) if pix_now else None
+    if pix and pix.get("auto"):
+        pix["status_url"] = url_for("orders.pix_status", slug=slug, token=order.track_token)
     return jsonify(
         ok=True,
         order_id=order.id,
@@ -68,5 +77,33 @@ def create_order(slug):
         discount=float(order.discount),
         discount_note=order.discount_note or "",
         track_url=url_for("account.track", slug=slug, token=order.track_token),
-        pix_pending=order.payment_method == "Pix" and bool(tenant.pix_key) and order.delivery and delivery_fee is None,
+        pix_pending=(order.payment_method == "Pix" and bool(tenant.pix_key or mercadopago.enabled())
+                     and order.delivery and delivery_fee is None),
     )
+
+
+def _https(url):
+    """Atrás do proxy do Fly o endereço sai como http; o Mercado Pago só aceita aviso em https."""
+    host = url.split("/")[2] if "//" in url else ""
+    local = host.startswith(("localhost", "127.0.0.1"))
+    return url if local or url.startswith("https://") else "https://" + url.split("://", 1)[-1]
+
+
+@orders_bp.route("/<slug>/api/pedido/<token>/pix")
+def pix_status(slug, token):
+    """A tela do cliente pergunta de tempo em tempo se o Pix já caiu (reserva para quando o aviso atrasa)."""
+    tenant = get_tenant_or_404(slug)
+    order = Order.query.filter_by(tenant_id=tenant.id, track_token=token).first_or_404()
+    paid = mercadopago.sync(tenant, order)
+    return jsonify(paid=bool(paid), expired=mercadopago.expired(order), cancelled=order.status == "cancelado")
+
+
+@orders_bp.route("/<slug>/api/pix/aviso", methods=["POST"])
+def pix_notification(slug):
+    """Aviso do Mercado Pago de que um pagamento mudou. Responde sempre 200: quem decide é a consulta em sync()."""
+    tenant = get_tenant_or_404(slug)
+    body = request.get_json(silent=True) or {}
+    payment_id = request.args.get("data.id") or (body.get("data") or {}).get("id") or request.args.get("id")
+    if (request.args.get("type") or body.get("type") or request.args.get("topic")) in ("payment", None):
+        mercadopago.handle_notification(tenant, payment_id)
+    return jsonify(ok=True)

@@ -19,7 +19,7 @@ class Config:
     # o formulário do painel vale enquanto o login valer (antes vencia em 1 hora com a tela aberta)
     WTF_CSRF_TIME_LIMIT = None
 
-    _db_url = os.environ.get("DATABASE_URL", f"sqlite:///{os.path.join(basedir, 'app.db')}")
+    _db_url = os.environ.get("DATABASE_URL", f"sqlite:///{os.path.join(basedir, 'dunnitec.db')}")
     # Fly.io/Heroku às vezes fornecem "postgres://", o SQLAlchemy exige "postgresql://"
     if _db_url.startswith("postgres://"):
         _db_url = _db_url.replace("postgres://", "postgresql://", 1)
@@ -30,13 +30,24 @@ class Config:
     UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER", os.path.join(basedir, "instance", "uploads"))
     MAX_CONTENT_LENGTH = 15 * 1024 * 1024  # foto de celular de até 15 MB
 
-    DEFAULT_TENANT_SLUG = os.environ.get("DEFAULT_TENANT_SLUG", "demo")
+    DEFAULT_TENANT_SLUG = os.environ.get("DEFAULT_TENANT_SLUG", "dunnitec")
     # vídeo "como pedir" no site (arquivo em UPLOAD_FOLDER); vazio = sem o botão.
     HOWTO_VIDEO = os.environ.get("HOWTO_VIDEO", "")
     # avisos no celular (Web Push): chaves VAPID; sem elas os avisos ficam desligados (services/push.py)
     VAPID_PUBLIC_KEY = os.environ.get("VAPID_PUBLIC_KEY", "")
     VAPID_PRIVATE_KEY = os.environ.get("VAPID_PRIVATE_KEY", "")
-    VAPID_SUBJECT = os.environ.get("VAPID_SUBJECT", "mailto:contato@example.com")
+    VAPID_SUBJECT = os.environ.get("VAPID_SUBJECT", "https://fomio.com.br")
+
+    # Pix automático pelo Mercado Pago (services/mercadopago.py): credencial de produção da conta do dono.
+    # Vazio = Pix pela chave da loja, conferido à mão. Fica nos secrets do Fly, nunca no código.
+    MP_ACCESS_TOKEN = os.environ.get("MP_ACCESS_TOKEN", "")
+    MP_PAYER_DOMAIN = os.environ.get("MP_PAYER_DOMAIN", "fomio.com.br")
+
+    # Atendente virtual do site (services/assistant.py): chave da API da Anthropic, nos secrets do Fly.
+    # Vazio = o chat não aparece. AI_DAILY_LIMIT = teto de respostas por dia (controle de gasto).
+    ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+    AI_MODEL = os.environ.get("AI_MODEL", "claude-opus-5-5")
+    AI_DAILY_LIMIT = int(os.environ.get("AI_DAILY_LIMIT", "300"))
 
     # Nome usado nas mensagens de pedido enviadas via WhatsApp
     SITE_NAME = "Delivery"

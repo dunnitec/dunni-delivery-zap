@@ -19,7 +19,8 @@ def create_app(config_class=Config):
     migrate.init_app(app, db)
     csrf.init_app(app)
 
-    from app.cli import create_admin, create_platform_admin, import_addresses, import_photos, import_static_banners
+    from app.cli import (create_admin, create_platform_admin, import_addresses, import_neighborhoods, import_photos,
+                         import_static_banners)
     from app.routes import admin_manage, coupons, dispatch, finance, loyalty_admin, pos, promos, push_admin  # noqa: F401  (rotas extras do painel, mesmo blueprint)
     from app.routes.admin import admin_bp
     from app.routes.account import account_bp
@@ -45,6 +46,7 @@ def create_app(config_class=Config):
     app.cli.add_command(import_photos)
     app.cli.add_command(import_static_banners)
     app.cli.add_command(import_addresses)
+    app.cli.add_command(import_neighborhoods)
     app.jinja_env.filters.update(item_view=item_view, size_text=size_text, phone=format_phone, any_phone=lambda raw: format_phone(phone_key(raw)) or raw, brl=brl, money_input=money_input, local_time=local_time)
     from app.services.whatsapp import ready_link
 

@@ -22,7 +22,13 @@ const SMALL_PIZZA=/broto|pequen|mini|individual|meia/i;
 const PIZZA_KINDS=["pizza","doce"];
 const isPizzaKind=k=>PIZZA_KINDS.includes(k);
 const sizeName=l=>String(l||"").replace(/\s*\(.*\)\s*$/,"");
-const SITE=Object.assign({show_filter:true,borders_grouped:true,flavor_photos:true,offer_drink:true},DATA.site||{});
+const SITE=Object.assign({show_filter:true,borders_grouped:true,flavor_photos:true,offer_drink:true,allow_pickup:true},DATA.site||{});
+// taxas de entrega (painel → Taxas de entrega): entrega grátis a partir de um valor; bairro fora da lista pode pedir?
+const DLV=Object.assign({free_from:null,outside:true},DATA.delivery||{});
+const freeDel=s=>!!DLV.free_from&&s>=DLV.free_from;
+const hoodOf=name=>DATA.neighborhoods.find(x=>x.name===name);
+const hoodKey=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const PICKUP=SITE.allow_pickup!==false; // loja que só entrega: some a escolha “Retirada” (o servidor também recusa)
 const BIZ=DATA.business||{plural:"Pizzas"};
 
 /* ---------- ilustrações: aparecem quando o item ainda não tem foto ---------- */
@@ -116,7 +122,7 @@ function priceBtn(c,p,label,extra=""){
   return `<td><button type="button" class="pb${v.promo?" promo":""}" data-c="${c.id}" data-p="${p.id}" data-s="${esc(v.label)}"${extra} aria-label="${esc(p.name)}${label!=="Único"?" "+esc(sizeName(v.label)):""}, ${money(v.price)}">${v.regular?`<s>${money(v.regular)}</s>`:""}${money(v.price)}</button></td>`;
 }
 function colHead(l){const m=l.match(/^(.*?)\s*\((.*)\)$/);return `<th scope="col">${esc(m?m[1]:l==="Único"?"Preço":l)}${m?`<small>${esc(m[2])}</small>`:""}</th>`;}
-const itemCell=(c,p,label,desc)=>`<td><div class="fl">${thumb(c,p,label)}<div><b>${esc(p.name)}${promoOf(p)?`<span class="tag">${esc(promoOf(p).promo)}</span>`:""}</b>${desc?`<p>${esc(desc)}</p>`:""}</div></div></td>`;
+const itemCell=(c,p,label,desc)=>`<td><div class="fl">${thumb(c,p,label)}<div><b>${esc(p.name)}${p.featured?`<span class="tag best">Mais vendida</span>`:""}${promoOf(p)?`<span class="tag">${esc(promoOf(p).promo)}</span>`:""}</b>${desc?`<p>${esc(desc)}</p>`:""}</div></div></td>`;
 const CATS=[]; // seções visíveis: {slug, name, count}
 (function build(){
   const box=$("#cats");let html="";
@@ -139,11 +145,13 @@ const CATS=[]; // seções visíveis: {slug, name, count}
       const labels=[...new Set(items.flatMap(p=>p.variants.map(v=>v.label)))];
       sub=c.subtitle||(isPizzaKind(c.kind)?"Toque no preço do tamanho. Dá para fazer meio a meio e escolher a borda.":c.kind==="montar"?"Toque no tamanho para escolher os complementos.":"Toque no preço para montar o item.");
       head=`<th scope="col">${isPizzaKind(c.kind)?"Sabor":"Item"}</th>${labels.map(colHead).join("")}`;
-      rows=items.map(p=>`<tr data-name="${findText(c,p)}">${itemCell(c,p,labels[0],p.description)}${labels.map(l=>priceBtn(c,p,l)).join("")}</tr>`).join("");
+      const ordered=[...items.filter(p=>p.featured),...items.filter(p=>!p.featured)];
+      rows=ordered.map(p=>`<tr data-name="${findText(c,p)}">${itemCell(c,p,labels[0],p.description)}${labels.map(l=>priceBtn(c,p,l)).join("")}</tr>`).join("");
     }
     html+=`<section class="cat${c.banner?" has-photo":""}" id="cat-${c.slug}" data-slug="${c.slug}" aria-labelledby="h-${c.slug}"><div class="cat-h"><div><h2 id="h-${c.slug}">${esc(c.name)}</h2><p>${esc(sub)}</p></div>${c.banner?`<img class="cat-photo" src="${esc(c.banner)}" alt="" loading="lazy">`:""}</div><div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
   });
   box.insertAdjacentHTML("beforeend",html);
+  box.querySelectorAll("tbody tr").forEach(tr=>{if(tr.querySelectorAll(".pb").length===1)tr.classList.add("one");});
   $("#cat-sel").insertAdjacentHTML("beforeend",CATS.map(x=>`<option value="${x.slug}">${esc(x.name)} (${x.count})</option>`).join(""));
   // ao rolar, o seletor mostra a categoria que está na tela (como no iFood)
   if("IntersectionObserver" in window){
@@ -175,7 +183,10 @@ function filterMenu(){
 }
 function clearSearch(keepFocus){const qi=$("#q");qi.value="";filterMenu();if(!keepFocus)qi.focus();}
 $("#cats").addEventListener("click",e=>{
-  const b=e.target.closest(".pb");if(!b)return;
+  // linha com um preço só: tocar em qualquer lugar dela vale como tocar no preço
+  let b=e.target.closest(".pb");
+  if(!b&&!e.target.closest("a,button,input,select,label")){const tr=e.target.closest("tr.one");b=tr&&tr.querySelector(".pb");}
+  if(!b)return;
   const c=DATA.categories.find(x=>x.id===+b.dataset.c),p=c.products.find(x=>x.id===+b.dataset.p),v=p.variants.find(x=>x.label===b.dataset.s);
   if(b.dataset.daily){addDaily(c,p,v);return;}
   if(c.kind==="bebida"){if(CLOSED){toast(CLOSED_MSG);return;}pushDrink(c,p,v,1);renderCart();toast(`${p.name}${v.label!=="Único"?" "+v.label:""} no pedido.`);return;}
@@ -335,26 +346,76 @@ function addItem(){
 }
 
 /* ---------- comanda (pedido) ---------- */
-function subtotal(){return cart.reduce((s,i)=>s+i.price*i.qty,0);}
+// promoção com bebida: 1 bebida do pedido (ou 1 a cada item da promoção) sai pelo preço combinado (as mais caras
+// primeiro). É só a prévia: o servidor faz a mesma conta (services/promotions.py → apply_drinks).
+const DRINK_CATS=DATA.categories.filter(c=>c.kind==="bebida"),DRINK_CAT_IDS=new Set(DRINK_CATS.map(c=>c.id));
+const FLAVOR_CAT={};DATA.categories.forEach(c=>c.products.forEach(p=>{FLAVOR_CAT[p.id]=c.id;}));
+function promoHits(p,i){
+  const t=p.target,c=DATA.categories.find(x=>x.id===i.sel.category_id);
+  if(!t||!c||c.kind==="bebida")return false;
+  if(c.kind==="metro")return t.category_id===c.id&&!t.ids.length&&!t.size;
+  return (!t.size||t.size===i.sel.variant)&&i.sel.flavors.every(f=>FLAVOR_CAT[f]===t.category_id&&(!t.ids.length||t.ids.includes(f)));
+}
+function drinkGifts(){
+  const given={},out={off:0,lines:[],open:[]};
+  PROMOS.filter(p=>p.drink).forEach(p=>{
+    let left=cart.reduce((s,i)=>s+(promoHits(p,i)?i.qty:0),0);if(!left)return;
+    const need=p.drink.min||1;left=p.drink.each?Math.floor(left/need):(left>=need?1:0);if(!left)return;
+    const ids=p.drink.ids,pr=p.drink.price;
+    cart.map((i,idx)=>({i,idx})).filter(({i})=>DRINK_CAT_IDS.has(i.sel.category_id)&&i.price>pr&&(!ids||ids.includes(i.sel.flavors[0])))
+      .sort((a,b)=>b.i.price-a.i.price).forEach(({i,idx})=>{
+        const take=Math.min(i.qty-(given[idx]||0),left);if(take<=0)return;
+        given[idx]=(given[idx]||0)+take;left-=take;out.off+=take*(i.price-pr);
+        out.lines.push({promo:p,title:i.title,qty:take,price:pr});
+      });
+    if(left>0)out.open.push({promo:p,n:left});
+  });
+  out.off=Math.round(out.off*100)/100;return out;
+}
+const cartSum=()=>cart.reduce((s,i)=>s+i.price*i.qty,0);
+function subtotal(){return Math.round((cartSum()-drinkGifts().off)*100)/100;}
+// dentro de “Seu pedido”: a bebida que já entrou na promoção e a que o cliente ainda pode escolher
+function drinkHtml(){
+  if(!cart.length)return "";
+  const g=drinkGifts(),how=p=>p.drink.price?`por ${money(p.drink.price)}`:"grátis";
+  return g.lines.map(l=>`<p class="t-perk ok"><b>${esc(l.promo.name)}</b><span>${l.qty}x ${esc(l.title)} ${l.price?`por ${money(l.price)}${l.qty>1?" cada":""}`:"grátis"}</span></p>`).join("")
+    +g.open.map(o=>`<button type="button" class="t-perk" onclick="closeModal();goCat('${esc((DRINK_CATS[0]||{}).slug||"")}')"><b>${esc(o.promo.name)}</b><span>Você pode levar ${o.n} ${o.n>1?"bebidas":"bebida"} ${how(o.promo)}. Escolher ›</span></button>`).join("");
+}
+const drinkRow=cls=>{const off=drinkGifts().off;return off?`<div class="${cls}"><span>Bebida da promoção</span><span>-${money(off)}</span></div>`:"";};
 const count=()=>cart.reduce((s,i)=>s+i.qty,0);
 function previewFee(){
   if(WD)return 0;
   if(DATA.km)return null;
-  const n=DATA.neighborhoods.find(x=>x.name===PRE_HOOD);return n?n.fee:null;
+  const n=hoodOf(PRE_HOOD);return n?(freeDel(subtotal())?0:n.fee):null;
 }
 function lineDetail(i){return [i.variant&&i.variant!=="Único"?sizeName(i.variant):"",i.border?"Borda "+i.border:"",i.addons?"+ "+i.addons:"",i.extras?(i.sel.picks?i.extras:"Acompanha: "+i.extras):"",i.notes?"Obs.: "+i.notes:""].filter(Boolean).join(" · ");}
 function linesHtml(){
   if(!cart.length)return `<div class="empty"><b>Seu pedido está vazio</b><span>Toque num preço do cardápio para começar.</span></div>`;
   return cart.map((i,idx)=>`<div class="ci"><div class="ci-t"><b>${esc(i.title)}</b>${lineDetail(i)?`<small>${esc(lineDetail(i))}</small>`:""}<span class="lt">${money(i.price*i.qty)}</span></div><span class="b-step"><button type="button" data-q="${idx}" data-d="-1" aria-label="${i.qty>1?"Tirar um":"Remover"} ${esc(i.title)}">${i.qty>1?"−":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M7 7l1 12h8l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</button><output>${i.qty}</output><button type="button" data-q="${idx}" data-d="1" aria-label="Mais um ${esc(i.title)}">+</button></span></div>`).join("");
 }
+// desconto de 1º pedido lembrado dentro do pedido: quem começa a montar sem ver o aviso do topo não perde
+function perkHtml(){
+  if(!DATA.first_order||!cart.length)return "";
+  if(ACC)return ACC.first_order?`<p class="t-perk ok"><b>${esc(ACC.first_order)}</b><span>Já entra no fechamento do pedido.</span></p>`:"";
+  if(!DATA.account_url)return "";
+  return `<button type="button" class="t-perk" onclick="openAccount('cadastro')"><b>${esc(DATA.first_order.text)}</b><span>Crie seu cadastro para ganhar ›</span></button>`;
+}
+function freeHtml(){
+  if(!DLV.free_from||!cart.length||WD)return "";
+  const s=subtotal();
+  return s>=DLV.free_from?`<p class="t-perk ok"><b>Entrega grátis</b><span>Seu pedido passou de ${money(DLV.free_from)}.</span></p>`
+    :`<p class="t-free">Faltam <b>${money(DLV.free_from-s)}</b> para a entrega grátis.</p>`;
+}
 function ticketHtml(){
   const f=previewFee(),s=subtotal(),short=DATA.min_order&&s<DATA.min_order;
-  return `<h2>Seu pedido</h2><p class="sub">${cart.length?`${count()} ${count()===1?"item":"itens"}`:"Entrega ou retirada na loja"}</p>
-  <div class="seg" role="radiogroup" aria-label="Como receber"><label><input type="radio" name="tmode" value="entrega"${WD?"":" checked"}><span>Entrega<small>${esc(DATA.tenant.eta||"")}</small></span></label><label><input type="radio" name="tmode" value="retirada"${WD?" checked":""}><span>Retirada<small>${esc(DATA.tenant.pickup_eta||"")}</small></span></label></div>
+  return `<h2>Seu pedido</h2><p class="sub">${cart.length?`${count()} ${count()===1?"item":"itens"}`:(PICKUP?"Entrega ou retirada na loja":`Entrega${DATA.tenant.eta?" · "+esc(DATA.tenant.eta):""}`)}</p>
+  <div class="seg" role="radiogroup" aria-label="Como receber"${PICKUP?"":" hidden"}><label><input type="radio" name="tmode" value="entrega"${WD?"":" checked"}><span>Entrega<small>${esc(DATA.tenant.eta||"")}</small></span></label><label><input type="radio" name="tmode" value="retirada"${WD?" checked":""}><span>Retirada<small>${esc(DATA.tenant.pickup_eta||"")}</small></span></label></div>
   ${!WD&&!DATA.km&&DATA.neighborhoods.length?`<label class="sr" for="t-hood">Bairro</label><select class="hood" id="t-hood"><option value="">Escolha o bairro para ver a taxa</option>${DATA.neighborhoods.map(n=>`<option value="${esc(n.name)}"${PRE_HOOD===n.name?" selected":""}>${esc(n.name)} · ${money(n.fee)}</option>`).join("")}</select>`:""}
   <div class="t-lines">${linesHtml()}</div>
-  <div class="t-tot"><div class="tr"><span>Subtotal</span><span>${money(s)}</span></div><div class="tr"><span>Entrega</span><span>${WD?"Retirada na loja":DATA.km?"Calculada pelo CEP":f==null?"Escolha o bairro":money(f)}</span></div><div class="tr tot"><span>Total${f==null&&!WD?" (sem entrega)":""}</span><span>${money(s+(f||0))}</span></div>
+  ${drinkHtml()}${perkHtml()}${freeHtml()}
+  <div class="t-tot"><div class="tr"><span>Subtotal</span><span>${money(cartSum())}</span></div>${drinkRow("tr disc")}<div class="tr"><span>Entrega</span><span>${WD?"Retirada na loja":DATA.km?"Calculada pelo CEP":f==null?"Escolha o bairro":f===0?"Grátis":money(f)}</span></div><div class="tr tot"><span>Total${f==null&&!WD?" (sem entrega)":""}</span><span>${money(s+(f||0))}</span></div>
   ${short&&cart.length?`<p class="warn">Faltam ${money(DATA.min_order-s)} para o pedido mínimo de ${money(DATA.min_order)} (sem a entrega).</p>`:""}
+  ${!WD&&cart.length&&hoodOf(PRE_HOOD)&&hoodOf(PRE_HOOD).min&&s<hoodOf(PRE_HOOD).min?`<p class="warn">Para ${esc(PRE_HOOD)} o pedido mínimo é de ${money(hoodOf(PRE_HOOD).min)} (sem a entrega).</p>`:""}
   ${CLOSED?`<p class="warn">${CLOSED_MSG}</p>`:""}</div>
   <button type="button" class="go" data-go-checkout${!cart.length||CLOSED?" disabled":""}>Fechar pedido</button>`;
 }
@@ -403,7 +464,7 @@ function openCheckout(){
   $("#md").innerHTML=`<button type="button" class="x" onclick="closeModal()" aria-label="Fechar">×</button><div class="t"><h2>Fechar pedido</h2><p>${DATA.pix?"Pague pelo Pix aqui no site ou na entrega.":"Pagamento na entrega."} O pedido é enviado pelo WhatsApp.</p></div>
   <form class="body ck" id="ckf" onsubmit="return finish(event)">
     ${ckAccount()}
-    <div class="seg" role="radiogroup" aria-label="Como receber"><label><input type="radio" name="modo" value="entrega"${wd?"":" checked"} onchange="ckMode(false)"><span>Entrega<small>${esc(DATA.tenant.eta||"")}</small></span></label><label><input type="radio" name="modo" value="retirada"${wd?" checked":""} onchange="ckMode(true)"><span>Retirar na loja<small>${esc(DATA.tenant.pickup_eta||"")}</small></span></label></div>
+    <div class="seg" role="radiogroup" aria-label="Como receber"${PICKUP?"":" hidden"}><label><input type="radio" name="modo" value="entrega"${wd?"":" checked"} onchange="ckMode(false)"><span>Entrega<small>${esc(DATA.tenant.eta||"")}</small></span></label><label><input type="radio" name="modo" value="retirada"${wd?" checked":""} onchange="ckMode(true)"><span>Retirar na loja<small>${esc(DATA.tenant.pickup_eta||"")}</small></span></label></div>
     <input type="checkbox" id="ck-wd" hidden${wd?" checked":""}>
     <fieldset class="fs"><legend>Seus dados</legend>
     <label>Nome<input name="nome" required autocomplete="name"></label>
@@ -412,10 +473,11 @@ function openCheckout(){
       <div class="res-pick" role="radiogroup" aria-label="Tipo de endereço">${RESIDENCES.map(([v,l])=>`<label><input type="radio" name="tipo" value="${v}"${v==="casa"?" checked":""} onchange="resChange()"><span>${l}${resFee(v)?`<small>+${money(resFee(v))}</small>`:""}</span></label>`).join("")}</div>
       <label id="predio-box" hidden><span id="predio-lbl">Nome do prédio</span><input name="predio" maxlength="120"></label>
       ${DATA.km?`<label>CEP<input name="cep" id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" oninput="cepInput(this)"></label>
-      <p class="km-info" id="km-info" aria-live="polite">${KM_ASK_CEP}</p>`:""}
+      <p class="km-info" id="km-info" aria-live="polite">${KM_ASK_CEP}</p>`:`<label>CEP (opcional: preenche a rua e o bairro)<input name="cep" id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" oninput="cepFill(this)"></label>
+      <p class="km-info" id="cep-info" role="status" aria-live="polite" hidden></p>`}
       <label>Rua<input name="rua" autocomplete="address-line1"${DATA.km?` onchange="kmQuote()"`:""}></label>
       <div class="r2"><label class="num">Número<input name="num" inputmode="numeric"${DATA.km?` oninput="kmNumberInput()" onchange="kmQuote()"`:""}></label><label>Complemento<input name="comp"></label></div>
-      ${DATA.km?`<label>Bairro<input name="bairro" id="bairro" onchange="kmQuote()"></label>`:`<label>Bairro<select name="bairro" id="bairro" onchange="totals()"><option value="">Selecione…</option>${DATA.neighborhoods.map(n=>`<option value="${esc(n.name)}">${esc(n.name)} — ${money(n.fee)}</option>`).join("")}<option value="__outro__">Outro bairro (taxa a confirmar)</option></select></label>`}
+      ${DATA.km?`<label>Bairro<input name="bairro" id="bairro" onchange="kmQuote()"></label>`:`<label>Bairro${DATA.neighborhoods.length>8?`<input type="search" id="bairro-q" placeholder="Digite para buscar o bairro" autocomplete="off" aria-label="Buscar bairro" oninput="hoodFilter(this.value)">`:""}<select name="bairro" id="bairro" onchange="totals()">${hoodOptions("")}</select></label><p class="hood-note" id="hood-note" role="status" aria-live="polite"></p>`}
       <label>Ponto de referência<input name="ref"></label>
     </fieldset>
     <fieldset class="fs" id="pickup"${wd?"":" hidden"}><legend>Retirada</legend><p class="hint">${esc(DATA.tenant.address||"")}</p></fieldset>
@@ -440,11 +502,25 @@ function pixBox(r){
   if(r.total<=0)return `<div class="pix-box"><p>Nada a pagar: o desconto cobriu o pedido inteiro.</p></div>`;
   if(r.pix_pending)return `<div class="pix-box"><p>Pix: como a taxa de entrega do seu bairro ainda vai ser confirmada, a loja te manda o valor final pelo WhatsApp.</p></div>`;
   if(!r.pix)return "";
-  return `<div class="pix-box"><h4>Pague com Pix</h4><p class="pix-amount">${money(r.pix.amount)}</p>
+  if(r.pix.auto)setTimeout(()=>pixWatch(r.pix.status_url),3000);
+  return `<div class="pix-box" id="pix-box"><h4>Pague com Pix</h4><p class="pix-amount">${money(r.pix.amount)}</p>${r.pix.auto?`<p class="pix-auto" id="pix-auto" role="status" aria-live="polite">Aguardando o pagamento… Assim que você pagar, o pedido é confirmado sozinho.</p>`:""}
     <img class="pix-qr" src="${r.pix.qr}" alt="QR Code do Pix">
     <p class="pix-help">No app do banco: <b>Pix → Ler QR Code</b>. Ou copie o código e use <b>Pix copia e cola</b>:</p>
     <textarea class="pix-code" id="pix-code" readonly rows="3" onclick="this.select()">${esc(r.pix.code)}</textarea>
     <button type="button" class="btn-red pix-copy" onclick="copyPix(this)">Copiar código Pix</button></div>`;
+}
+// Pix automático: pergunta ao servidor se o pagamento caiu, enquanto a tela de pedido feito estiver aberta
+let PIX_TIMER=null;
+function pixWatch(url){
+  clearInterval(PIX_TIMER);let tries=0;
+  PIX_TIMER=setInterval(async()=>{
+    const box=$("#pix-box");if(!box||++tries>450){clearInterval(PIX_TIMER);return;} // some com a janela; para depois de ~30 min
+    try{
+      const j=await (await fetch(url,{cache:"no-store"})).json();
+      if(j.paid){clearInterval(PIX_TIMER);box.classList.add("paid");box.innerHTML=`<h4>Pix recebido ✓</h4><p>Pagamento confirmado. Seu pedido já está confirmado na loja.</p>`;toast("Pix recebido. Pedido confirmado!");navigator.vibrate?.([200,100,200]);}
+      else if(j.expired||j.cancelled){clearInterval(PIX_TIMER);box.innerHTML=`<h4>${j.cancelled?"Pedido cancelado":"O prazo deste Pix acabou"}</h4><p>Não pague este código. Fale com a loja pelo WhatsApp.</p>`;}
+    }catch(e){/* sem conexão: tenta de novo */}
+  },4000);
 }
 function copyPix(btn){
   const ta=$("#pix-code"),ok=()=>{btn.textContent="Código copiado";toast("Código Pix copiado. Cole no app do banco.");};
@@ -461,6 +537,49 @@ function setResidence(tipo,predio){
   r.checked=true;const f=$("#ckf");if(predio&&!f.predio.value)f.predio.value=predio;resChange();
 }
 // bairro: lista (frete por bairro) ou campo de texto (frete por distância)
+// lista de bairros do fechamento, filtrada pelo que o cliente digitou (sem diferenciar acento nem maiúscula)
+function hoodMatches(q){const k=hoodKey(q);return DATA.neighborhoods.filter(n=>!k||hoodKey(n.name).includes(k));}
+function hoodOptions(q,sel=""){
+  const k=hoodKey(q),list=hoodMatches(q);
+  return `<option value="">${k?(list.length?`${list.length} ${list.length===1?"bairro encontrado":"bairros encontrados"}: selecione`:"Nenhum bairro com esse nome"):"Selecione…"}</option>`
+    +list.map(n=>`<option value="${esc(n.name)}"${n.name===sel?" selected":""}>${esc(n.name)} — ${money(n.fee)}</option>`).join("")
+    +(DLV.outside?`<option value="__outro__"${sel==="__outro__"?" selected":""}>Outro bairro (taxa a confirmar)</option>`:"");
+}
+function hoodFilter(q){
+  const b=$("#bairro"),list=hoodMatches(q);
+  b.innerHTML=hoodOptions(q,b.value);
+  if(hoodKey(q)&&list.length===1)b.value=list[0].name; // sobrou um só: já fica escolhido
+  totals();
+}
+function hoodNote(){
+  const note=$("#hood-note"),b=$("#bairro");if(!note||!b||DATA.km)return;
+  const n=hoodOf(b.value),q=$("#bairro-q"),none=q&&hoodKey(q.value)&&!hoodMatches(q.value).length;
+  note.textContent=n&&n.min?`Pedido mínimo para ${n.name}: ${money(n.min)} (sem a entrega).`
+    :!DLV.outside&&(none||!b.value)?"Não achou seu bairro na lista? Ainda não entregamos nele.":"";
+}
+// CEP no fechamento por bairro: busca a rua e o bairro; o cliente só digita o número
+let CEP_RUN="";
+function cepFill(el){
+  const d=el.value.replace(/\D/g,"").slice(0,8);el.value=d.length>5?d.slice(0,5)+"-"+d.slice(5):d;
+  const info=$("#cep-info"),say=(t,c)=>{info.hidden=!t;info.className="km-info"+(c?" "+c:"");info.textContent=t;};
+  if(d.length!==8){CEP_RUN="";say("");return;}
+  if(CEP_RUN===d)return;
+  CEP_RUN=d;say("Buscando o endereço…");
+  fetch(`/${DATA.tenant.slug}/api/cep/${d}`).then(r=>r.json()).then(r=>{
+    if(CEP_RUN!==d)return;const f=$("#ckf");if(!f)return;
+    if(!r.ok){CEP_RUN="";say(r.error||"Não deu para buscar o CEP agora. Preencha a rua e o bairro.","bad");return;}
+    if(!r.found){say("CEP não encontrado. Confira os números ou preencha a rua e o bairro.","bad");return;}
+    if(r.other_city){say(`Este CEP é de ${r.city}/${r.uf}. Confira os números.`,"bad");return;}
+    if(r.street)f.rua.value=r.street;
+    const n=r.neighborhood&&DATA.neighborhoods.find(x=>hoodKey(x.name)===hoodKey(r.neighborhood)),b=$("#bairro"),q=$("#bairro-q");
+    if(n){if(q)q.value="";b.innerHTML=hoodOptions("",n.name);totals();}
+    const where=[r.street,r.neighborhood].filter(Boolean).join(", ")+(r.city?` — ${r.city}/${r.uf}`:"");
+    if(n)say(`${where}. ${r.street?"Agora digite o número.":"Este CEP não tem rua: preencha a rua e o número."}`,"ok");
+    else if(r.neighborhood&&DATA.neighborhoods.length&&!DLV.outside)say(`${where}. Ainda não entregamos neste bairro.`,"bad");
+    else say(`${where}. ${r.street?"Agora escolha o bairro e digite o número.":"Preencha a rua, o bairro e o número."}`);
+    if(r.street&&!f.num.value)f.num.focus();
+  }).catch(()=>{if(CEP_RUN===d){CEP_RUN="";say("Não deu para buscar o CEP agora. Preencha a rua e o bairro.","bad");}});
+}
 function setBairro(v){const b=$("#bairro");if(!v||!b||b.value)return;if(b.tagName!=="SELECT"||[...b.options].some(o=>o.value===v))b.value=v;}
 function fillRemembered(){
   let d=null;try{d=JSON.parse(localStorage.getItem(REMEMBER_KEY)||"null");}catch(e){}
@@ -504,7 +623,7 @@ function kmQuote(){
     KMQ=r;KMQ_KEY=kmKey();
     info.className="km-info"+(r.status==="far"?" bad":r.status==="ok"?" ok":"");
     info.textContent=r.status==="number"?KM_ASK_NUMBER:r.status==="ok"?`Entrega: ${kmText(r.km)} km · ${money(r.fee)}${r.approx?" (aproximado: não achamos este número exato no mapa)":""}`:
-      r.status==="far"?`Este endereço fica a cerca de ${kmText(r.km)} km. Entregamos até ${kmText(DATA.km.max)} km. Você pode retirar na loja.`:
+      r.status==="far"?`Este endereço fica a cerca de ${kmText(r.km)} km. Entregamos até ${kmText(DATA.km.max)} km.${PICKUP?" Você pode retirar na loja.":""}`:
       cep.length===8&&!r.cep_found?"CEP não encontrado. Confira o número ou preencha rua e bairro.":
       "Não achamos este endereço no mapa. A loja confirma a taxa pelo WhatsApp.";
     if(r.status==="number"&&filled)f.num.focus();
@@ -530,38 +649,42 @@ function baseFee(){
 }
 function fee(){
   if($("#ck-wd").checked)return 0;
-  const f=baseFee();return f===null?null:Math.round((f+resFee(resType()))*100)/100;
+  const f=baseFee();if(f!==null&&freeDel(subtotal()))return 0; // entrega grátis: o servidor faz a mesma conta
+  return f===null?null:Math.round((f+resFee(resType()))*100)/100;
 }
 // mesma conta do servidor (services/split.py): partes iguais, os centavos que sobram nas primeiras
 function splitParts(total,n){const c=Math.round(total*100),b=Math.floor(c/n),x=c-b*n;return Array.from({length:n},(_,i)=>(b+(i<x?1:0))/100);}
 function splitText(total,n){const p=splitParts(total,n),x=p.filter(v=>v!==p[n-1]).length;return x?`${x} de ${money(p[0])} e ${n-x} de ${money(p[n-1])}`:`${money(p[0])} cada`;}
 function totals(){
   const box=$("#sum");if(!box)return;
+  hoodNote();
   const f=fee(),s=subtotal(),d=accDiscount(),dv=$("#md [name=dividir]"),n=dv?Number(dv.value):0;
-  box.innerHTML=`<div><span>Subtotal</span><span>${money(s)}</span></div>${d.value?`<div class="disc"><span>Desconto (${esc(d.note)})</span><span>-${money(d.value)}</span></div>`:""}<div><span>Entrega${f&&DATA.km&&KMQ?` (${kmText(KMQ.km)} km)`:""}</span><span>${f===null?(DATA.km&&KMQ&&KMQ.status==="far"?"fora da área":DATA.km&&!$("#ckf [name=num]").value.trim()?"falta o número":"a confirmar"):$("#ck-wd").checked?"retirada":money(f)}</span></div><div class="tt"><span>Total${f===null?" (sem entrega)":""}</span><span>${money(s-d.value+(f||0))}</span></div>${n>1?`<div class="split"><span>Por pessoa (${n})</span><span>${splitText(s-d.value+(f||0),n)}</span></div>`:""}`;
+  box.innerHTML=`<div><span>Subtotal</span><span>${money(cartSum())}</span></div>${drinkRow("disc")}${d.value?`<div class="disc"><span>Desconto (${esc(d.note)})</span><span>-${money(d.value)}</span></div>`:""}<div><span>Entrega${f&&DATA.km&&KMQ?` (${kmText(KMQ.km)} km)`:""}</span><span>${f===null?(DATA.km&&KMQ&&KMQ.status==="far"?"fora da área":DATA.km&&!$("#ckf [name=num]").value.trim()?"falta o número":"a confirmar"):$("#ck-wd").checked?"retirada":f===0?"grátis":money(f)}</span></div><div class="tt"><span>Total${f===null?" (sem entrega)":""}</span><span>${money(s-d.value+(f||0))}</span></div>${n>1?`<div class="split"><span>Por pessoa (${n})</span><span>${splitText(s-d.value+(f||0),n)}</span></div>`:""}`;
 }
 function finish(ev){ev.preventDefault();sendOrder(ev.target);return false;}
 async function sendOrder(f){
   const wd=$("#ck-wd").checked;
   if(!f.nome.value.trim()||!f.tel.value.trim()){toast("Informe nome e telefone.");(f.nome.value.trim()?f.tel:f.nome).focus();return false;}
   if(!wd&&(!f.rua.value||!f.num.value||(!DATA.km&&!f.bairro.value))){toast("Preencha o endereço de entrega.");return false;}
+  const hn=!wd&&!DATA.km?hoodOf(f.bairro.value):null;
+  if(hn&&hn.min&&subtotal()<hn.min){toast(`Para ${hn.name} o pedido mínimo é de ${money(hn.min)} (sem a entrega).`);return false;}
   const pag=($("#ckf [name=pag]:checked")||{}).value||"";
   if(!pag){toast("Escolha a forma de pagamento.");return false;}
   if(!wd&&DATA.km){
     if(kmKey()!==KMQ_KEY||!KMQ_RUN)await kmQuote();else await KMQ_RUN;
-    if(KMQ&&KMQ.status==="far"){toast("Este endereço fica fora da nossa área de entrega. Você pode retirar na loja.");return false;}
+    if(KMQ&&KMQ.status==="far"){toast("Este endereço fica fora da nossa área de entrega."+(PICKUP?" Você pode retirar na loja.":""));return false;}
   }
   const cash=pag==="Dinheiro",troco=cash&&f.troco.value?Number(f.troco.value):null;
   const total=subtotal()-accDiscount().value+(fee()||0);
   if(troco!==null&&troco<total-0.004){toast(`O troco tem que ser para um valor maior que o total (${money(total)}).`);f.troco.focus();return false;}
-  const payload={withdraw:wd,customer_name:f.nome.value,customer_phone:f.tel.value,street:wd?"":f.rua.value,cep:wd||!DATA.km?"":f.cep.value,number:wd?"":f.num.value,complement:wd?"":f.comp.value,residence:wd?"":resType(),building:wd||resType()==="casa"?"":f.predio.value,
+  const payload={withdraw:wd,customer_name:f.nome.value,customer_phone:f.tel.value,street:wd?"":f.rua.value,cep:wd?"":f.cep.value,number:wd?"":f.num.value,complement:wd?"":f.comp.value,residence:wd?"":resType(),building:wd||resType()==="casa"?"":f.predio.value,
     neighborhood:wd?"":(f.bairro.value==="__outro__"?"":f.bairro.value),reference:wd?"":f.ref.value,payment_method:pag,change_for:troco,split_people:f.dividir.value?Number(f.dividir.value):null,coupon:COUPON?COUPON.code:"",use_rewards:usedRewards(),push_endpoint:PUSH_ENDPOINT,client_ref:checkoutRef(),
     items:cart.map(i=>({...i.sel,notes:i.notes,quantity:i.qty,title:i.title,border:i.border,addons_text:i.addons,extras_text:i.extras,unit_price:i.price}))};
   const btn=$("#md .ft .nx");btn.disabled=true;btn.textContent="Enviando…";
   fetch(DATA.order_url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
     .then(r=>r.json()).then(r=>{
       if(!r.ok){toast(r.error||"Erro ao enviar pedido.");btn.disabled=false;btn.textContent="Enviar pelo WhatsApp";return;}
-      $("#md").innerHTML=`<button type="button" class="x" onclick="closeModal()" aria-label="Fechar">×</button><div class="body succ"><h3>Pedido pronto</h3>${r.order_id?`<p class="succ-num">Pedido <b>#${r.ticket}</b> · Total ${money(r.total)}${r.delivery_fee===null?" + entrega a confirmar":""}</p>`:""}${r.discount?`<p class="disc-ok">Desconto de ${money(r.discount)} (${esc(r.discount_note)})</p>`:""}${r.eta?`<p class="eta-box">${esc(r.eta_label)}: <b>${esc(r.eta)}</b></p>`:""}${r.track_url?`<a class="btn-line" href="${r.track_url}">Acompanhar pedido</a>`:""}${pushAskHtml((r.track_url||"").split("/").pop())}${pixBox(r)}<p>${r.pix?"Depois de pagar, abra o WhatsApp para enviar o pedido e o comprovante para a loja.":"Toque abaixo para abrir o WhatsApp com o pedido preenchido e enviar para a loja."}</p><a class="btn-red btn-wa" href="${r.wa_link}" target="_blank" rel="noopener">Abrir o WhatsApp</a></div><div class="ft"><button class="bk wide" type="button" onclick="closeModal()">Fechar</button></div>`;
+      $("#md").innerHTML=`<button type="button" class="x" onclick="closeModal()" aria-label="Fechar">×</button><div class="body succ"><h3>Pedido pronto</h3>${r.order_id?`<p class="succ-num">Pedido <b>#${r.ticket}</b> · Total ${money(r.total)}${r.delivery_fee===null?" + entrega a confirmar":""}</p>`:""}${r.discount?`<p class="disc-ok">Desconto de ${money(r.discount)} (${esc(r.discount_note)})</p>`:""}${r.eta?`<p class="eta-box">${esc(r.eta_label)}: <b>${esc(r.eta)}</b></p>`:""}${r.track_url?`<a class="btn-line" href="${r.track_url}">Acompanhar pedido</a>`:""}${pushAskHtml((r.track_url||"").split("/").pop())}${pixBox(r)}<p>${r.pix&&r.pix.auto?"Pague o Pix acima: o pedido é confirmado sozinho. Se quiser, mande também o pedido pelo WhatsApp.":r.pix?"Depois de pagar, abra o WhatsApp para enviar o pedido e o comprovante para a loja.":"Toque abaixo para abrir o WhatsApp com o pedido preenchido e enviar para a loja."}</p><a class="btn-red btn-wa" href="${r.wa_link}" target="_blank" rel="noopener">Abrir o WhatsApp</a></div><div class="ft"><button class="bk wide" type="button" onclick="closeModal()">Fechar</button></div>`;
       remember(payload);cart=[];REF_CART="";renderCart();accApi("").then(setAcc);if(COUPON)setCoupon(null);
     }).catch(()=>{toast("Falha de conexão. Tente novamente.");btn.disabled=false;btn.textContent="Enviar pelo WhatsApp";});
   return false;
@@ -715,8 +838,8 @@ async function applyCoupon(){
   }catch(e){toast("Falha de conexão. Tente novamente.");}
 }
 function openPromos(){
-  $("#md").innerHTML=`<button type="button" class="x" onclick="closeModal()" aria-label="Fechar">×</button><div class="t"><h2>Promoções de hoje</h2></div><div class="body promos">`+
-    PROMOS.map(p=>`<div class="promo-card">${p.image?`<img src="${esc(p.image)}" alt="">`:""}<div class="promo-body"><span class="tag">${esc(p.badge)}</span><h3>${esc(p.name)}</h3>${p.message?`<p>${esc(p.message)}</p>`:""}<p class="promo-rule">${esc(p.text)}</p>
+  $("#md").innerHTML=`<button type="button" class="x" onclick="closeModal()" aria-label="Fechar">×</button><div class="t"><h2>${PROMOS.length===1?"Promoção de hoje":"Promoções de hoje"}</h2></div><div class="body promos">`+
+    PROMOS.map(p=>`<div class="promo-card">${p.image?`<img src="${esc(p.image)}" alt="">`:""}<div class="promo-body"><span class="tag">${esc(p.badge)}</span><h3>${esc(p.name)}</h3><p${p.message?"":' class="promo-rule"'}>${esc(p.message||p.text)}</p>
       <button type="button" class="btn-red" onclick="closeModal();goCat('${esc(p.category)}')">Ver no cardápio</button></div></div>`).join("")+
     `</div><div class="ft"><button class="bk wide" type="button" onclick="closeModal()">Fechar</button></div>`;
   openSheet();
@@ -741,12 +864,11 @@ if("serviceWorker" in navigator&&DATA.order_url!=="__static__"){
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL_EVT=e;renderAppBar();});
 window.addEventListener("appinstalled",()=>{INSTALL_EVT=null;renderAppBar();toast("App instalado! Procure o ícone na tela do celular.");});
 function iosNeedsInstall(){return IOS&&!STANDALONE;}
-// faixa “Instale o app” acima do cardápio; fechada, volta depois de 7 dias
+// convite para instalar o app: só um link discreto no rodapé (não ocupa o topo do cardápio)
 function renderAppBar(){
   const box=$("#app-bar");if(!box)return;
-  const closed=Number(lsGet("app_bar_fechada")||0);
-  if(!DATA.app||STANDALONE||(Date.now()-closed<7*864e5)||!(INSTALL_EVT||iosNeedsInstall())){box.innerHTML="";return;}
-  box.innerHTML=`<div class="app-bar"><img src="/${SLUG}/icone-96.png" alt="" width="40" height="40"><div class="ab-txt"><b>Instale o app da ${esc(DATA.tenant.name)}</b><small>Peça mais rápido e receba avisos do seu pedido.</small></div><button type="button" class="btn-red" onclick="installApp()">Instalar</button><button type="button" class="ab-x" onclick="lsSet('app_bar_fechada',String(Date.now()));renderAppBar()" aria-label="Fechar">×</button></div>`;
+  if(!DATA.app||STANDALONE||!(INSTALL_EVT||iosNeedsInstall())){box.innerHTML="";return;}
+  box.innerHTML=`<button type="button" class="foot-install" onclick="installApp()">Instalar o app no celular</button>`;
 }
 function installApp(){
   if(INSTALL_EVT){INSTALL_EVT.prompt();INSTALL_EVT.userChoice.finally(()=>{INSTALL_EVT=null;renderAppBar();});}
@@ -808,3 +930,40 @@ function pushAccountHtml(){
 try{COUPON=JSON.parse(localStorage.getItem("cupom_"+DATA.tenant.slug)||"null");}catch(e){COUPON=null;}
 renderOffers();renderCart();renderAppBar();
 accApi("").then(setAcc);
+
+/* ---------- atendente virtual: botão “Dúvidas?” e conversa com a IA (services/assistant.py) ---------- */
+const AI=DATA.assistant,AI_KEY="duvidas_"+DATA.tenant.slug;
+let AI_LOG=[],AI_BUSY=false;
+try{AI_LOG=JSON.parse(sessionStorage.getItem(AI_KEY)||"[]");}catch(e){}
+function aiBubbles(){
+  const hello=`Oi! Sou o atendente virtual da ${DATA.tenant.name}. Posso tirar dúvidas sobre sabores, preços, entrega e promoções.`;
+  return [{role:"assistant",text:hello},...AI_LOG].map(m=>`<div class="ai-msg ${m.role==="user"?"me":"bot"}${m.error?" err":""}">${esc(m.text).replace(/\n/g,"<br>")}</div>`).join("")
+    +(AI_BUSY?`<div class="ai-msg bot wait" aria-label="Respondendo">Digitando…</div>`:"");
+}
+function aiRender(){const b=$("#ai-log");if(!b)return;b.innerHTML=aiBubbles();b.scrollTop=b.scrollHeight;}
+function openChat(){
+  $("#md").innerHTML=`<button type="button" class="x" onclick="closeModal()" aria-label="Fechar">×</button><div class="t"><h2>Dúvidas?</h2><p class="sub">Atendente virtual. O pedido é feito no cardápio.</p></div>
+    <div class="body ai-log" id="ai-log" aria-live="polite"></div>
+    <form class="ft ai-form" onsubmit="aiSend(event)"><input id="ai-in" maxlength="600" autocomplete="off" placeholder="Escreva sua dúvida" aria-label="Sua dúvida"><button class="btn-red" id="ai-go">Enviar</button></form>`;
+  openSheet();aiRender();
+}
+async function aiSend(ev){
+  ev.preventDefault();
+  const inp=$("#ai-in"),text=inp.value.trim();if(!text||AI_BUSY)return;
+  AI_LOG=AI_LOG.filter(m=>!m.error);AI_LOG.push({role:"user",text});inp.value="";AI_BUSY=true;aiRender();
+  let answer={role:"assistant",text:"Falha de conexão. Tente de novo.",error:true};
+  try{
+    const r=await fetch(AI.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:AI_LOG.map(({role,text})=>({role,text}))})});
+    const j=await r.json();
+    answer=j.ok?{role:"assistant",text:j.reply}:{role:"assistant",text:j.error||answer.text,error:true};
+  }catch(e){}
+  AI_BUSY=false;AI_LOG.push(answer);
+  try{sessionStorage.setItem(AI_KEY,JSON.stringify(AI_LOG.filter(m=>!m.error).slice(-12)));}catch(e){}
+  aiRender();const again=$("#ai-in");if(again)again.focus();
+}
+(function aiInit(){
+  if(!AI)return;
+  const b=document.createElement("button");b.type="button";b.className="ai-fab";b.id="ai-fab";b.onclick=openChat;
+  b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Dúvidas?</span>`;
+  document.body.appendChild(b);
+})();

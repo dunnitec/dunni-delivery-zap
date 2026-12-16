@@ -41,10 +41,7 @@
   'mais': '<path d="M12 5v14M5 12h14"/>',
   'fechar': '<path d="M6 6l12 12M18 6 6 18"/>',
   'sair': '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"/>',
-  'seta': '<path d="M9 18l6-6-6-6"/>',
-  'voltar': '<path d="M15 18l-6-6 6-6"/>',
-  'baixar': '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
-  'tv': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'
+  'seta': '<path d="M9 18l6-6-6-6"/>'
 } %}<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ IC[name]|safe }}</svg>{% endmacro %}
 {# menu em 5 grupos: (rótulo, endpoint, ícone, telas que acendem o item, âncora) #}
 {% set nav_groups = [
@@ -131,17 +128,6 @@
       {{ store_pill('top-pill') }}
     </header>
     <main class="main" id="main" tabindex="-1">
-      {# cabeçalho padrão das telas: voltar, título, uma frase do que a tela faz e os botões principais #}
-      {% if self.back()|trim %}<a class="back" href="{% block back %}{% endblock %}">{{ nav_icon('voltar') }}{% block back_label %}Voltar{% endblock %}</a>{% endif %}
-      {% if self.page_title()|trim %}
-      <div class="page-head">
-        <div class="ph-txt">
-          <h1>{% block page_title %}{% endblock %}</h1>
-          {% if self.lead()|trim %}<p class="lead">{% block lead %}{% endblock %}</p>{% endif %}
-        </div>
-        {% if self.head_actions()|trim %}<div class="head-acts">{% block head_actions %}{% endblock %}</div>{% endif %}
-      </div>
-      {% endif %}
       {% for category, message in get_flashed_messages(with_categories=true) %}
       <p class="flash {{ category }}" role="status">{{ message }}</p>
       {% endfor %}

@@ -4,19 +4,22 @@
 <ul>
   <li><b>Adicionar</b>: escreva o nome, coloque o preço de cada tamanho e toque em Adicionar.</li>
   <li><b>Mudar preço</b>: altere o valor na lista e toque em <b>Salvar alterações</b> no fim da lista.</li>
-  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a tela Esgotados.</li>
+  <li>Preço em branco = o item não tem aquele tamanho. Para tirar um item do ar por um tempo, use a aba Estoque.</li>
 </ul>
 {% endblock %}
-{% block back %}{{ url_for('admin.menu') }}{% endblock %}
-{% block back_label %}Voltar para itens e preços{% endblock %}
-{% block page_title %}{{ c.name }}{% endblock %}
-{% block lead %}{% set pizza = c.kind in ('pizza', 'doce') %}{% set picks = c.kind == 'montar' %}{{ kinds[c.kind].label }}{% if c.kind != 'metro' %} · Tamanhos: {% for s in c.sizes() %}{{ s.label }}{% if pizza %} ({{ s.max_flavors }} {{ 'sabor' if s.max_flavors == 1 else 'sabores' }}){% elif picks %} ({{ s.max_flavors }} grátis){% endif %}{{ ', ' if not loop.last }}{% endfor %}{% endif %}{% endblock %}
 {% block content %}
 {% set info = kinds[c.kind] %}
 {% set drink = c.kind == 'bebida' %}
 {% set pizza = c.kind in ('pizza', 'doce') %}
 {% set picks = c.kind == 'montar' %}
 {% set word = 'bebida' if drink else ('sabor' if pizza else 'item') %}
+<a class="back" href="{{ url_for('admin.menu') }}">‹ Voltar para o cardápio</a>
+<div class="page-head">
+  <div>
+    <h1><span aria-hidden="true">{{ info.icon }}</span> {{ c.name }}</h1>
+    <p class="hint">{{ info.label }}{% if c.kind != 'metro' %} · Tamanhos: {% for s in c.sizes() %}{{ s.label }}{% if pizza %} ({{ s.max_flavors }} {{ 'sabor' if s.max_flavors == 1 else 'sabores' }}){% elif picks %} ({{ s.max_flavors }} grátis){% endif %}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</p>
+  </div>
+</div>
 
 {% if c.kind == 'metro' %}
 {# ---------- combo ---------- #}
@@ -121,7 +124,7 @@
   </div>
   <div class="search-bar inline-search"><label class="grow">Procurar<input id="search" type="search" autocomplete="off" data-items=".flavor" data-sections=".none"></label><span id="search-count" class="hint" aria-live="polite"></span></div>
   <form method="post" action="{{ url_for('admin.menu_save', category_id=c.id) }}" data-track>
-    {{ csrf() }}{% if pizza %}<input type="hidden" name="border_field" value="1">{% endif %}{% if daily %}<input type="hidden" name="daily_field" value="1">
+    {{ csrf() }}{% if pizza %}<input type="hidden" name="border_field" value="1"><input type="hidden" name="featured_field" value="1">{% endif %}{% if daily %}<input type="hidden" name="daily_field" value="1">
     <p class="hint"><b>Combo do dia:</b> marque os dias em que o item vale. Nesses dias ele aparece com a foto no topo do site e um toque já põe na cesta; nos outros dias fica fora do site. Ponha uma foto e um preço só. Sem dia marcado, é um item comum.</p>{% endif %}
     {% for p in c.products %}
     <div class="item-row flavor {{ 'off' if not p.active }}" data-name="{{ p.name }} {{ p.description or '' }}">
@@ -141,7 +144,8 @@
           {% else %}<label class="money">Preço {{ label }}<input name="newv-{{ p.id }}-{{ loop.index0 }}" inputmode="decimal" placeholder="não tem"></label>{% endif %}
           {% endfor %}
           <label class="check"><input type="checkbox" name="active-{{ p.id }}" {{ 'checked' if p.active }}> à venda</label>
-          {% if pizza %}<label class="check"><input type="checkbox" name="border-{{ p.id }}" {{ 'checked' if p.accepts_border }}> aceita borda</label>{% endif %}
+          {% if pizza %}<label class="check"><input type="checkbox" name="border-{{ p.id }}" {{ 'checked' if p.accepts_border }}> aceita borda</label>
+          <label class="check" title="Aparece primeiro na lista do site, com o selo “Mais vendida”"><input type="checkbox" name="featured-{{ p.id }}" {{ 'checked' if p.featured }}> mais vendida</label>{% endif %}
           <button class="ghost small danger icon" form="del-{{ p.id }}">Excluir</button>
         </div>
         {% if daily %}{% set pd = p.days() %}
@@ -156,7 +160,7 @@
   </form>
   {% for p in c.products %}
   <form id="del-{{ p.id }}" method="post" action="{{ url_for('admin.product_delete', product_id=p.id) }}"
-        data-msg="Excluir “{{ p.name }}” do cardápio? Se for só por um tempo (acabou o ingrediente), use a tela Esgotados." onsubmit="return confirm(this.dataset.msg)">{{ csrf() }}</form>
+        data-msg="Excluir “{{ p.name }}” do cardápio? Se for só por um tempo (acabou o ingrediente), use a aba Estoque." onsubmit="return confirm(this.dataset.msg)">{{ csrf() }}</form>
   <form id="photo-{{ p.id }}" method="post" action="{{ url_for('admin.photo_upload', product_id=p.id) }}" enctype="multipart/form-data">{{ csrf() }}<input type="hidden" name="back" value="{{ c.id }}"></form>
   {% endfor %}
 </section>

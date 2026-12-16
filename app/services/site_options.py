@@ -18,6 +18,8 @@ DEFAULTS = {
     "show_infobar": True,  # barra “aberto/fechado · entrega · pagamento” embaixo dos banners
     "flavor_photos": True,  # foto de cada sabor na lista de escolher sabores
     "offer_drink": True,  # depois da borda, tela “Quer uma bebida?” com as bebidas do cardápio
+    "allow_pickup": True,  # cliente pode escolher “Retirar na loja” no site (False = só entrega)
+    "ai_chat": True,  # atendente virtual (só aparece com a chave da API configurada; services/assistant.py)
     "ask_more": True,  # antes da bebida, “Quer pedir mais alguma pizza?” (Não: segue para bebida e pagamento)
 }
 LAYOUTS = ("grade", "lista")
@@ -68,6 +70,8 @@ def from_form(form):
         "flavor_photos": "flavor_photos" in form,
         "offer_drink": "offer_drink" in form,
         "ask_more": "ask_more" in form,
+        "allow_pickup": "allow_pickup" in form,
+        "ai_chat": "ai_chat" in form,
     }
 
 

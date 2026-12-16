@@ -9,15 +9,17 @@
   <li>Toque em <b>Ativar som</b> uma vez para ouvir um aviso quando chegar pedido novo (o celular precisa ficar nesta tela).</li>
 </ul>
 {% endblock %}
-{% block page_title %}Pedidos{% endblock %}
-{% block lead %}O pedido entra aqui quando o cliente clica em finalizar. Confirme quando a mensagem chegar no WhatsApp; cancele os que nunca chegaram.{% endblock %}
-{% block head_actions %}<a class="button ghost" href="{{ url_for('admin.pickup_tv') }}" target="_blank" rel="noopener" title="Abra numa TV ou monitor da loja: mostra os pedidos de retirada preparando e prontos">{{ nav_icon('tv') }}Tela de retirada (TV)</a>
-<a class="button primary" href="{{ url_for('admin.order_new') }}">{{ nav_icon('mais') }}Novo pedido (balcão, mesa, telefone)</a>{% endblock %}
 {% block content %}
-<div id="live" class="live card" data-poll="{{ url_for('admin.orders_poll') }}" data-latest="{{ latest_id }}">
-  <button type="button" class="sound ghost small">Ativar som de novos pedidos</button>
+<div class="page-head">
+  <h1>Pedidos</h1>
+  <a class="button primary" href="{{ url_for('admin.order_new') }}">+ Novo pedido (balcão, mesa, telefone)</a>
+  <a class="button ghost" href="{{ url_for('admin.pickup_tv') }}" target="_blank" rel="noopener" title="Abra numa TV ou monitor da loja: mostra os pedidos de retirada preparando e prontos">📺 Tela de retirada (TV)</a>
+</div>
+<div id="live" class="live card" data-poll="{{ url_for('admin.orders_poll') }}" data-latest="{{ latest_id }}" data-autoprint="{{ 1 if tenant.auto_print else 0 }}">
+  <button type="button" class="sound ghost small">🔕 Ativar som de novos pedidos</button>
   <span class="live-status" role="status" aria-live="polite">A lista atualiza sozinha a cada 15 segundos.</span>
 </div>
+<p class="hint">O pedido entra aqui quando o cliente clica em finalizar. Confirme quando a mensagem chegar no WhatsApp; cancele os que nunca chegaram.</p>
 <div class="filters">
   <a href="{{ url_for('admin.orders') }}" class="{{ 'cur' if not status }}">Todos</a>
   {% for key, label in statuses.items() %}<a href="{{ url_for('admin.orders', status=key) }}" class="{{ 'cur' if status == key }}">{{ label }}</a>{% endfor %}
@@ -50,7 +52,9 @@
   {% if o.payment_method == 'Pix' and o.channel == 'site' and o.status != 'cancelado' %}
   <form method="post" action="{{ url_for('admin.order_pix', order_id=o.id) }}" class="pix-line">
     {{ csrf() }}<input type="hidden" name="filter" value="{{ status or '' }}">
-    {% if o.pix_paid_at %}<span class="tag tag-pix-ok">✓ Pix recebido</span> <button class="link small">desfazer</button>
+    {% if o.pix_paid_at and o.pix_charge_id %}<span class="tag tag-pix-ok">✓ Pix recebido (confirmado pelo Mercado Pago)</span>
+    {% elif o.pix_paid_at %}<span class="tag tag-pix-ok">✓ Pix recebido</span> <button class="link small">desfazer</button>
+    {% elif o.pix_charge_id %}<span class="tag tag-pix">Pix automático: aguardando o cliente pagar{% if o.pix_expires_at and o.pix_expires_at < now_utc %} (prazo vencido){% endif %}</span> <button class="link small" title="Use só se o cliente pagou por fora">marcar como recebido</button>
     {% else %}<span class="tag tag-pix">Pix pelo site: confira no app do banco</span> <button class="primary small">Pix recebido</button>{% endif %}
   </form>
   {% endif %}

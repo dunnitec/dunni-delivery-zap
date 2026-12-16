@@ -95,12 +95,14 @@ h1{font:800 26px var(--display);font-stretch:118%;margin:0}
   </div>
 
   {% if pix %}
-  <section class="card pix">
-    <b>Pague com Pix: {{ o.total|brl }}</b>
+  <section class="card pix" id="pix-card">
+    {% if pix.auto and pix.expired %}<b>O prazo deste Pix acabou</b><p>Não pague este código. Fale com a pizzaria pelo WhatsApp para combinar o pagamento.</p>{% else %}
+    <b>Pague com Pix: {{ o.total|brl }}</b>{% if pix.auto %}<p>Assim que você pagar, o pedido é confirmado sozinho. Não precisa mandar comprovante.</p>{% endif %}
     <img src="{{ pix.qr }}" alt="QR Code do Pix">
     <textarea id="pix-code" readonly rows="3" onclick="this.select()">{{ pix.code }}</textarea>
     <button class="btn btn-pix" onclick="navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(document.getElementById('pix-code').value).then(()=>this.textContent='Código copiado ✓'):(document.getElementById('pix-code').select(),document.execCommand('copy'),this.textContent='Código copiado ✓')">Copiar código Pix</button>
-    <p class="note">Depois de pagar, mande o comprovante no WhatsApp da loja.</p>
+    {% if not pix.auto %}<p class="note">Depois de pagar, mande o comprovante no WhatsApp da loja.</p>{% endif %}
+    {% endif %}
   </section>
   {% endif %}
 
@@ -133,8 +135,12 @@ h1{font:800 26px var(--display);font-stretch:118%;margin:0}
     const timer = setInterval(async () => {
       try {
         const html = await (await fetch(location.href, { cache: "no-store" })).text();
-        const fresh = new DOMParser().parseFromString(html, "text/html").getElementById("live");
+        const doc = new DOMParser().parseFromString(html, "text/html"), fresh = doc.getElementById("live");
         if (!fresh) return;
+        // Pix pago (ou prazo vencido): a caixa do Pix some ou muda junto com a situação do pedido
+        const pixNow = document.getElementById("pix-card"), pixFresh = doc.getElementById("pix-card");
+        if (pixNow && !pixFresh) pixNow.remove();
+        else if (pixNow && pixFresh && !pixNow.contains(document.activeElement) && pixNow.innerHTML !== pixFresh.innerHTML) pixNow.innerHTML = pixFresh.innerHTML;
         const becameReady = isReady(fresh) && !isReady(live);
         live.innerHTML = fresh.innerHTML;
         if (becameReady) {  // ficou pronto: vibra e avisa no título da aba

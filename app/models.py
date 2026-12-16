@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from app.extensions import db
+from app.extensions import db, name_order
 
 MIN_PASSWORD_LENGTH = 8
 
@@ -148,9 +148,15 @@ class Tenant(db.Model):
     km_near_price = db.Column(db.Numeric(8, 2))
     km_max = db.Column(db.Numeric(6, 1))  # entrega até X km; vazio = sem limite
     # acréscimo na entrega por tipo de endereço (o motoboy sobe no prédio / passa pela portaria); vazio = sem acréscimo
+    # taxas de entrega (aba Taxas de entrega): entrega grátis a partir de um valor de pedido e o que fazer
+    # com bairro que não está na lista (True = aceita e combina a taxa pelo WhatsApp; False = não entrega)
+    free_delivery_from = db.Column(db.Numeric(8, 2))
+    deliver_outside = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
     fee_apartment = db.Column(db.Numeric(8, 2))
     fee_condo = db.Column(db.Numeric(8, 2))
     site_options = db.Column(db.Text)  # JSON: como o site aparece e funciona (services/site_options.py)
+    # coluna antiga dos planos: não é mais usada, fica só para não mexer no banco desta instalação
+    plan = db.Column(db.String(20), nullable=False, default="completo", server_default="completo")
     # plataforma (só /plataforma/ muda): loja no ar ou suspensa
     active = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
     platform_notes = db.Column(db.Text)  # anotações internas: contato, valor combinado, vencimento
@@ -219,7 +225,7 @@ class Category(db.Model):
             "choice_options": split_options(self.combo_choice_options),
         }
 
-    products = db.relationship("Product", backref="category", lazy=True, order_by="Product.name")
+    products = db.relationship("Product", backref="category", lazy=True, order_by=lambda: name_order(Product.name))
 
 
 class Product(db.Model):
@@ -236,6 +242,8 @@ class Product(db.Model):
     active = db.Column(db.Boolean, default=True)
     # calzone, esfiha...: o cliente não escolhe borda; numa meio a meio com este sabor também não
     accepts_border = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
+    # “mais vendida”: aparece primeiro na categoria, com o selo (o dono marca em Cardápio)
+    featured = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
     # combo do dia: dias da semana em que vale ("5,6" = sexta e sábado; 0 = domingo). Nesses dias aparece na
     # faixa de fotos do topo do site (um toque põe na cesta); nos outros dias fica fora do site. Vazio = item comum.
     daily_days = db.Column(db.String(20))
@@ -314,6 +322,7 @@ class Neighborhood(db.Model):
     name = db.Column(db.String(120), nullable=False)
     fee = db.Column(db.Numeric(8, 2), nullable=False)
     active = db.Column(db.Boolean, default=True)
+    min_order = db.Column(db.Numeric(8, 2))  # pedido mínimo deste bairro (sem a entrega); vazio = só o mínimo da loja
 
 
 class AddressPoint(db.Model):
@@ -459,7 +468,11 @@ class Order(db.Model):
         return groups(self.total, self.split_people) if self.split_people else []
     delivered_at = db.Column(db.DateTime)
     ready_at = db.Column(db.DateTime)  # retirada: quando a loja avisou o cliente que a pizza está pronta
-    pix_paid_at = db.Column(db.DateTime)  # dono confirmou que o Pix caiu na conta
+    pix_paid_at = db.Column(db.DateTime)  # Pix caiu: o dono confirmou ou o Mercado Pago avisou
+    # Pix automático (services/mercadopago.py): cobrança do pedido no Mercado Pago
+    pix_charge_id = db.Column(db.String(40), index=True)  # número do pagamento no Mercado Pago
+    pix_code = db.Column(db.Text)  # “copia e cola” da cobrança
+    pix_expires_at = db.Column(db.DateTime)  # até quando a cobrança pode ser paga
     confirmed_at = db.Column(db.DateTime)  # quando a loja confirmou (acompanhamento do pedido)
     track_token = db.Column(db.String(32), unique=True, index=True)  # link de acompanhamento para o cliente
     discount = db.Column(db.Numeric(8, 2), nullable=False, default=0, server_default="0")  # 1º pedido + fidelidade
@@ -630,7 +643,7 @@ class Promotion(db.Model):
     category_id = db.Column(db.Integer, db.ForeignKey("categories.id", name="fk_promotions_category_id"), nullable=False)
     product_ids = db.Column(db.Text)  # JSON com os sabores escolhidos; vazio = todos da categoria
     size_label = db.Column(db.String(60))  # tamanho; vazio = todos
-    discount_type = db.Column(db.String(10), nullable=False, default="percent")  # percent | price
+    discount_type = db.Column(db.String(10), nullable=False, default="percent")  # percent | price | none (só a bebida)
     value = db.Column(db.Numeric(10, 2), nullable=False)  # % de desconto ou o preço promocional
     weekdays = db.Column(db.String(20))  # "2,4" (0 = domingo); vazio = todos os dias
     starts_on = db.Column(db.Date)
@@ -638,6 +651,12 @@ class Promotion(db.Model):
     active = db.Column(db.Boolean, nullable=False, default=True)  # False = pausada pelo dono
     show_popup = db.Column(db.Boolean, nullable=False, default=True)
     image = db.Column(db.String(255))  # imagem opcional do aviso (UPLOAD_FOLDER)
+    # bebida na promoção: 1 bebida do pedido sai por drink_price (0 = grátis); com drink_each, 1 a cada item da promoção
+    drink_mode = db.Column(db.String(10))  # vazio = sem bebida | all = qualquer bebida | some = só as de drink_ids
+    drink_ids = db.Column(db.Text)  # JSON com as bebidas escolhidas (drink_mode = some)
+    drink_price = db.Column(db.Numeric(10, 2))
+    drink_each = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())  # False = só 1 por pedido
+    drink_min = db.Column(db.Integer, nullable=False, default=1, server_default="1")  # itens da promoção para valer a bebida
     created_at = db.Column(db.DateTime, default=utcnow)
 
     category = db.relationship("Category")
@@ -647,6 +666,9 @@ class Promotion(db.Model):
 
     def weekday_list(self):
         return [int(d) for d in (self.weekdays or "").split(",") if d.strip().isdigit()]
+
+    def drink_id_list(self):
+        return json.loads(self.drink_ids) if self.drink_ids else []
 
 
 class Courier(db.Model):

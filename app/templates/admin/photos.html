@@ -1,14 +1,14 @@
 {% extends "admin/base.html" %}
-{% block title %}Fotos dos itens{% endblock %}
+{% block title %}Fotos{% endblock %}
 {% block help %}
 <ul>
   <li>Toque em <b>Pôr foto</b> e escolha a foto do celular. O site ajusta o tamanho sozinho.</li>
   <li>A foto aparece ao lado do nome quando o cliente escolhe o sabor.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Fotos dos itens{% endblock %}
-{% block lead %}A foto aparece ao lado do nome quando o cliente escolhe o item. Pode mandar a foto do celular: o site reduz o tamanho sozinho.{% endblock %}
 {% block content %}
+<h1>Fotos dos sabores</h1>
+<p class="hint">A foto aparece ao lado do nome quando o cliente escolhe o sabor. Pode mandar a foto do celular: o site reduz o tamanho sozinho.</p>
 <div class="card search-bar">
   <label class="grow">Buscar sabor<input id="search" type="search" placeholder="Digite parte do nome" autocomplete="off"
          data-items=".photo-item" data-sections="section.cat-card"></label>

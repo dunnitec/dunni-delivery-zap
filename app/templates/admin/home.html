@@ -4,13 +4,12 @@
 <p>Esta é a primeira tela do painel. Aqui você vê se a loja está recebendo pedidos e o resumo do dia.</p>
 <ul>
   <li><b>Fechar agora</b>: o site para de aceitar pedidos na hora (bom para feriado ou imprevisto). Fica fechado até você abrir de novo.</li>
-  <li><b>Voltar a seguir o horário</b>: o site abre e fecha sozinho, no horário cadastrado em Loja e horário.</li>
-  <li>Os números de hoje contam só os pedidos que você <b>confirmou</b> na tela Pedidos.</li>
+  <li><b>Voltar a seguir o horário</b>: o site abre e fecha sozinho, no horário da aba Loja.</li>
+  <li>Os números de hoje contam só os pedidos que você <b>confirmou</b> na aba Pedidos.</li>
 </ul>
 {% endblock %}
-{% block page_title %}Início{% endblock %}
-{% block lead %}A situação da loja agora, o fechamento de hoje e o que precisa de atenção.{% endblock %}
 {% block content %}
+<h1>Início</h1>
 
 <section class="card store-now {{ 'is-open' if store_open else 'is-closed' }}" data-open="{{ 1 if store_open else 0 }}">
   <p class="big-status">A loja está <b>{{ 'ABERTA' if store_open else 'FECHADA' }}</b> para pedidos</p>
@@ -58,7 +57,7 @@
   <a class="card tile {{ 'attention' if sold_out }}" href="{{ url_for('admin.stock') }}">
     <span class="tile-num">{{ sold_out }}</span>
     <span>{{ 'item esgotado' if sold_out == 1 else 'itens esgotados' }} (fora do site)</span>
-    <span class="tile-link">Ir para Esgotados ›</span>
+    <span class="tile-link">Ir para o Estoque ›</span>
   </a>
     <a class="card tile {{ 'promo-on' if promos_running }}" href="{{ url_for('admin.promos') }}">
     <span class="tile-num">{{ promos_running }}</span>

@@ -30,13 +30,16 @@ from app.services.coupons import amount_off as coupon_off
 from app.services.coupons import check as check_coupon
 from app.services.coupons import normalize as normalize_coupon
 from app.services.customers import has_real_name, phone_key, upsert_customer
-from app.services.delivery import calculate_fee
+from app.services.delivery import find_hood, free_delivery, outside_allowed
 from app.services.costs import Menu, cost_of
 from app.services.geo import cep_digits, quote, km_on
 from app.services.hours import eta_range_text, is_open, local_time, wait_minutes, work_day
 from app.services.loyalty import card, discounts, first_order_eligible
 from app.services.money import brl
 from app.services.pricing import OrderError, price_item
+from app.services.promotions import apply_drinks
+from app.services.promotions import running as running_promos
+from app.services.site_options import options as site_options
 from app.services.split import people as split_people
 from app.services.whatsapp import build_order_message
 
@@ -134,10 +137,12 @@ def place_order(tenant, p, channel="site", account=None):
 
     # entrega só existe no site e no telefone; balcão e mesa são sempre no local
     withdraw = bool(p.get("withdraw")) if channel in ("site", "telefone") else True
+    if withdraw and from_site and not site_options(tenant)["allow_pickup"]:
+        raise OrderError("Esta loja só faz entrega. Informe o endereço para receber o pedido.")
     if not withdraw and not (_text(p, "street", 200) and _text(p, "number", 20)):
         raise OrderError("Informe o endereço de entrega.")
 
-    cart = [price_item(tenant, it) for it in items]
+    cart = apply_drinks(running_promos(tenant), [price_item(tenant, it) for it in items])
     subtotal = sum((line["line_total"] for line in cart), Decimal("0"))
     if from_site and tenant.min_order and subtotal < tenant.min_order:
         raise OrderError(f"O pedido mínimo é de {brl(tenant.min_order)} (sem a entrega).")
@@ -158,8 +163,12 @@ def place_order(tenant, p, channel="site", account=None):
                                 " Para entregar mesmo assim, digite a taxa combinada."))
         delivery_fee = manual if manual is not None else q["fee"]
     else:
-        fee, found = calculate_fee(tenant.id, neighborhood)
-        delivery_fee = fee if found else manual
+        hood = find_hood(tenant.id, neighborhood)
+        if not hood and from_site and not outside_allowed(tenant):
+            raise OrderError("Ainda não entregamos neste bairro. Escolha um bairro da lista.")
+        if hood and from_site and hood.min_order and subtotal < hood.min_order:
+            raise OrderError(f"Para {hood.name} o pedido mínimo é de {brl(hood.min_order)} (sem a entrega).")
+        delivery_fee = Decimal(str(hood.fee)) if hood else manual
         if tenant.store_lat is not None:  # a taxa é do bairro, mas o cupom mostra os km até o cliente
             try:
                 distance = quote(tenant, cep or "", _text(p, "street", 200), neighborhood, _text(p, "number", 20))["km"]
@@ -170,6 +179,8 @@ def place_order(tenant, p, channel="site", account=None):
     extra = residence_fee(tenant, residence)
     if extra and delivery_fee is not None and manual is None:  # taxa digitada no painel já é a combinada
         delivery_fee += extra
+    if not withdraw and delivery_fee is not None and manual is None and free_delivery(tenant, subtotal):
+        delivery_fee = Decimal("0")  # entrega grátis a partir de um valor (aba Taxas de entrega)
     discount, discount_note, first_order, used_programs = Decimal("0"), "", False, []
     wanted = p.get("use_rewards") if isinstance(p.get("use_rewards"), list) else []
     holder = account if from_site and account and account.phone_key == key else None
